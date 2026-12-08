@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
-import { Compass, Calendar, Award } from 'lucide-react-native';
+import { View, Text, StyleSheet, ScrollView, ActivityIndicator, TouchableOpacity } from 'react-native';
+import { Compass, Calendar, Award, ArrowLeft } from 'lucide-react-native';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { familyService, MemberTrajectory } from '../lib/familyService';
+import { navigateBackOrHome } from '../utils/navigationHelper';
 import { RADIUS, SPACE, RAMA_ACCENTS } from '../theme/tokens';
 import { contentMax } from '../theme/layout';
 
@@ -17,7 +18,7 @@ const UNIT_LABELS: Record<string, string> = {
   grupo: 'Jefatura / Grupo',
 };
 
-export default function MisCaminosScreen({ route }: any) {
+export default function MisCaminosScreen({ route, navigation }: any) {
   const { user } = useAuth();
   const { theme, primaryColor } = useTheme();
   const targetId = route?.params?.profileId || user?.id;
@@ -47,6 +48,14 @@ export default function MisCaminosScreen({ route }: any) {
   return (
     <View style={[styles.container, { backgroundColor: theme.bg }]}>
       <ScrollView contentContainerStyle={[styles.scroll, contentMax]}>
+        <TouchableOpacity
+          onPress={() => navigateBackOrHome(navigation, user?.role)}
+          style={[styles.backBtn, { backgroundColor: theme.cardBg, borderColor: theme.border }]}
+          accessibilityRole="button"
+        >
+          <ArrowLeft size={16} color={theme.text} />
+          <Text style={{ fontSize: 13, fontWeight: '700', color: theme.text }}>Volver</Text>
+        </TouchableOpacity>
         <View style={[styles.hero, { backgroundColor: theme.cardBg, borderColor: theme.border }]}>
           <Compass size={26} color={theme.accentText} />
           <View style={{ flex: 1 }}>
@@ -114,6 +123,7 @@ export default function MisCaminosScreen({ route }: any) {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   scroll: { padding: SPACE.lg, gap: 12 },
+  backBtn: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: RADIUS.md, borderWidth: 1 },
   hero: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: RADIUS.lg, borderWidth: 1 },
   title: { fontSize: 20, fontWeight: '800' },
   subtitle: { fontSize: 13, marginTop: 2, lineHeight: 18 },

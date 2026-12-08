@@ -2,15 +2,15 @@
   "metadata": {
     "project": "Plan Progresivo Scout ASV",
     "version": "3.0.0-full-system",
-    "generatedAt": "2026-12-08T14:46:53.268Z",
+    "generatedAt": "2026-12-08T15:04:54.244Z",
     "generator": "scripts/graphify.js (Full-System AST/Regex Analyzer)",
     "summary": {
       "totalCommunities": 8,
-      "totalNodes": 151,
+      "totalNodes": 152,
       "totalEdges": 147,
       "totalHyperedges": 4,
       "totalScreens": 32,
-      "totalComponents": 43,
+      "totalComponents": 44,
       "totalContexts": 3,
       "totalServices": 34,
       "totalCatalogs": 12,
@@ -135,8 +135,8 @@
       "file": "src/navigation/AppNavigator.tsx",
       "role": "Routes unauthenticated users to Login/Register and authenticated users by role (scout -> DrawerNavigator, scouter -> ScouterDashboard, jefe_grupo -> JefeDashboard, comisionados/nacional/admin -> ComisionadoDashboard) plus shared screens.",
       "exists": true,
-      "lines": 321,
-      "bytes": 15071,
+      "lines": 323,
+      "bytes": 15151,
       "exports": [
         "hasPendingVerify",
         "AppNavigator"
@@ -999,8 +999,8 @@
       "route": "Register",
       "role": "Multi-role user registration (Scout, Scouter, Jefe de Grupo, Comisionado) with Region, District, Group, and Unit selectors.",
       "exists": true,
-      "lines": 792,
-      "bytes": 31437,
+      "lines": 823,
+      "bytes": 32926,
       "exports": [
         "RegisterScreen"
       ],
@@ -1113,8 +1113,8 @@
       "route": "MisCaminos",
       "role": "Read-only historical trajectory timeline (Fase A2): displays a Scout journey across Manada, Tropa, Caminantes, Clan, and adult roles from member_trajectories.",
       "exists": true,
-      "lines": 133,
-      "bytes": 6014,
+      "lines": 143,
+      "bytes": 6708,
       "exports": [
         "MisCaminosScreen"
       ],
@@ -1125,6 +1125,7 @@
         "../context/AuthContext",
         "../context/ThemeContext",
         "../lib/familyService",
+        "../utils/navigationHelper",
         "../theme/tokens",
         "../theme/layout"
       ],
@@ -3294,6 +3295,35 @@
       ],
       "imports": [
         "../data/progressionTemplate"
+      ],
+      "supabaseTables": [],
+      "supabaseBuckets": [],
+      "realtimeChannels": [],
+      "storageKeys": []
+    },
+    {
+      "id": "UnitTransferModal.tsx",
+      "label": "UnitTransferModal.tsx",
+      "type": "component",
+      "community": "reusable_components",
+      "file": "src/components/UnitTransferModal.tsx",
+      "role": "Unit transfer state-machine modal (Fase A2): Jefatura proposes/cancels/annuls, destination Scouter accepts.",
+      "exists": true,
+      "lines": 223,
+      "bytes": 8818,
+      "exports": [
+        "UnitTransferModal"
+      ],
+      "imports": [
+        "react",
+        "react-native",
+        "lucide-react-native",
+        "../context/AuthContext",
+        "../context/ThemeContext",
+        "../lib/transferService",
+        "../types/progression",
+        "../theme/tokens",
+        "./ui"
       ],
       "supabaseTables": [],
       "supabaseBuckets": [],

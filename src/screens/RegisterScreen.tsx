@@ -167,6 +167,7 @@ export default function RegisterScreen({ navigation }: any) {
   const [name, setName]         = useState('');
   const [cedula, setCedula]     = useState('');
   const [sex, setSex]           = useState<'M' | 'F'>('M');
+  const [accountRole, setAccountRole] = useState<'scout' | 'representante'>('scout');
   const [email, setEmail]       = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -250,8 +251,8 @@ export default function RegisterScreen({ navigation }: any) {
             name: name.trim(),
             cedula: cedula.trim(),
             email: emailToUse,
-            role: 'scout',
-            unit: assignedUnit,
+            role: accountRole,
+            unit: accountRole === 'representante' ? 'grupo' : assignedUnit,
             group_name: assignedGroup,
             region: selectedRegion,
             district: assignedDistrict,
@@ -267,8 +268,8 @@ export default function RegisterScreen({ navigation }: any) {
           name: name.trim(),
           cedula: cedula.trim(),
           email: emailToUse,
-          role: 'scout',
-          unit: assignedUnit,
+          role: accountRole,
+          unit: accountRole === 'representante' ? 'grupo' : assignedUnit,
           group_name: assignedGroup,
           region: selectedRegion,
           district: assignedDistrict,
@@ -434,6 +435,36 @@ export default function RegisterScreen({ navigation }: any) {
             onChangeText={(v) => { setCedula(v); setFormError(null); }} 
             keyboardType="default"
           />
+        </View>
+
+        <View style={styles.formGroup}>
+          <Text style={[styles.label, dynamicStyles.label]}>Tipo de cuenta <Text style={styles.required}>*</Text></Text>
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            {([
+              { id: 'scout', label: 'Joven Scout' },
+              { id: 'representante', label: 'Representante' },
+            ] as const).map(opt => {
+              const active = accountRole === opt.id;
+              return (
+                <TouchableOpacity
+                  key={opt.id}
+                  onPress={() => setAccountRole(opt.id)}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: active }}
+                  style={[
+                    styles.input,
+                    dynamicStyles.input,
+                    { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 11 },
+                    active && { backgroundColor: colors.primary, borderColor: colors.primary },
+                  ]}
+                >
+                  <Text style={{ fontWeight: '700', fontSize: 14, color: active ? colors.onPrimary : theme.text }}>
+                    {opt.label}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
         </View>
 
         <View style={styles.formGroup}>

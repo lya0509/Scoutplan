@@ -82,6 +82,8 @@ const linking: any = {
       CatalogSelector: 'catalogo',
       CertificateUpload: 'mis-certificados',
       ScoutFullProfile: 'perfil-completo',
+      MisCaminos: 'mis-caminos',
+      RepresentanteDashboard: 'representante',
       QuarterlyPlan: 'plan-trimestral-standalone',
       TemporalDrive: 'drive-fotos-standalone',
       FichaMedica: 'ficha-medica-standalone',
