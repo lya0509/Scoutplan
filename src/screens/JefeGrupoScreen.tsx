@@ -495,7 +495,7 @@ export default function JefeGrupoScreen({ navigation }: any) {
             onPress={() => navigation.navigate('ScoutFullProfile', { scoutId: member.id })}
           >
             <Text style={styles.profileBtnText}>Ver Perfil</Text>
-            <ChevronRight size={14} color="white" />
+            <ChevronRight size={14} color={colors.onPrimary} />
           </TouchableOpacity>
         </View>
 
@@ -547,7 +547,7 @@ export default function JefeGrupoScreen({ navigation }: any) {
         onPress={() => setShowAddEventModal(true)}
         activeOpacity={0.8}
       >
-        <Plus size={18} color="#ffffff" />
+        <Plus size={18} color={colors.onPrimary} />
         <Text style={styles.primaryActionBtnText}>+ Nueva Actividad / Asamblea</Text>
       </TouchableOpacity>
 
@@ -1036,7 +1036,7 @@ export default function JefeGrupoScreen({ navigation }: any) {
                   style={[styles.exportBtn, { flex: 1, backgroundColor: primaryColor }]}
                   onPress={() => exportCensoPdf(filteredCensoMembers, user?.group_name || 'Grupo Scout')}
                 >
-                  <Printer size={15} color="white" />
+                  <Printer size={15} color={colors.onPrimary} />
                   <Text style={styles.exportBtnText}>Descargar PDF</Text>
                 </TouchableOpacity>
               </View>
@@ -1061,7 +1061,7 @@ export default function JefeGrupoScreen({ navigation }: any) {
                     ]}
                     onPress={() => setCensoUnitFilter(item.id)}
                   >
-                    <Text style={[styles.filterTagText, { color: theme.subText }, censoUnitFilter === item.id && { color: 'white', fontWeight: 'bold' }]}>
+                    <Text style={[styles.filterTagText, { color: theme.subText }, censoUnitFilter === item.id && { color: colors.onPrimary, fontWeight: 'bold' }]}>
                       {item.label}
                     </Text>
                   </TouchableOpacity>
@@ -1351,10 +1351,10 @@ export default function JefeGrupoScreen({ navigation }: any) {
                   onPress={handleBatchApprove}
                   disabled={approvingBatch}
                 >
-                  {approvingBatch ? <ActivityIndicator color="white" /> : (
+                  {approvingBatch ? <ActivityIndicator color={colors.onPrimary} /> : (
                     <>
-                      <CheckCircle2 size={16} color="white" style={{ marginRight: 6 }} />
-                      <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12 }}>
+                      <CheckCircle2 size={16} color={colors.onPrimary} style={{ marginRight: 6 }} />
+                      <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12 }}>
                         Aprobar Todas las {semaforoCounts.pending} Membresías Pendientes en Lote
                       </Text>
                     </>
@@ -1408,7 +1408,7 @@ export default function JefeGrupoScreen({ navigation }: any) {
                     style={{ backgroundColor: primaryColor, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 }} 
                     onPress={() => setSemaforoStatusFilter('all')}
                   >
-                    <Text style={{ fontSize: 12, color: 'white', fontWeight: 'bold' }}>✕ Ver Todos ({allMembers.length})</Text>
+                    <Text style={{ fontSize: 12, color: colors.onPrimary, fontWeight: 'bold' }}>✕ Ver Todos ({allMembers.length})</Text>
                   </TouchableOpacity>
                 )}
               </View>
@@ -1557,7 +1557,7 @@ export default function JefeGrupoScreen({ navigation }: any) {
                   handleSaveMembershipDate();
                 }}
               >
-                <Text style={{ color: 'white', fontWeight: 'bold' }}>Validar Membresía</Text>
+                <Text style={{ color: colors.onPrimary, fontWeight: 'bold' }}>Validar Membresía</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -1612,7 +1612,7 @@ export default function JefeGrupoScreen({ navigation }: any) {
                     <Text style={[
                       modalStyles.scopeChipText,
                       { color: theme.subText },
-                      eventUnit === item.id && { color: 'white', fontWeight: 'bold' }
+                      eventUnit === item.id && { color: colors.onPrimary, fontWeight: 'bold' }
                     ]}>
                       {item.label}
                     </Text>
@@ -1671,7 +1671,7 @@ export default function JefeGrupoScreen({ navigation }: any) {
                 onPress={handleSaveEvent}
                 disabled={savingEvent}
               >
-                {savingEvent ? <ActivityIndicator color="white" /> : <Text style={modalStyles.saveBtnText}>Publicar en Calendario</Text>}
+                {savingEvent ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={modalStyles.saveBtnText}>Publicar en Calendario</Text>}
               </TouchableOpacity>
 
               <TouchableOpacity

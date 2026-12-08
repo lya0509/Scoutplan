@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
+import { colors } from '../theme/colors';
 import {
   View, Text, StyleSheet, TouchableOpacity, TextInput, ScrollView, Modal, ActivityIndicator, useWindowDimensions,
 } from 'react-native';
@@ -402,7 +403,7 @@ function EditPersonModal({ person, roles, canMove, groups, onClose, onSaved }: {
 
           {editable && (
             <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor, marginTop: 14 }]} onPress={() => save()} disabled={saving} accessibilityRole="button">
-              {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>Guardar cambios</Text>}
+              {saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.primaryText}>Guardar cambios</Text>}
             </TouchableOpacity>
           )}
         </View>
@@ -534,7 +535,7 @@ function GroupsTab({ groups, people, onChanged, onShowPeople, missingTable }: {
     <View style={{ gap: 12 }}>
       {!missingTable && !showForm && (
         <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor }]} onPress={() => setShowForm(true)} accessibilityRole="button">
-          <Plus size={18} color="#fff" />
+          <Plus size={18} color={colors.onPrimary} />
           <Text style={styles.primaryText}>Nuevo grupo</Text>
         </TouchableOpacity>
       )}
@@ -598,7 +599,7 @@ function GroupsTab({ groups, people, onChanged, onShowPeople, missingTable }: {
               <Text style={{ color: theme.subText, fontWeight: '700' }}>Cancelar</Text>
             </TouchableOpacity>
             <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor, flex: 2 }]} onPress={create} disabled={saving}>
-              {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>Crear grupo</Text>}
+              {saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.primaryText}>Crear grupo</Text>}
             </TouchableOpacity>
           </View>
         </View>

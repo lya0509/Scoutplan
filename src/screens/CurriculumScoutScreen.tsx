@@ -524,8 +524,8 @@ export default function CurriculumScoutScreen({ route, navigation }: any) {
             </TouchableOpacity>
             {isViewOnlyForScouter && (
               <View style={styles.scouterBadge}>
-                <Shield size={12} color="white" style={{ marginRight: 4 }} />
-                <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12 }}>Modo Scouter</Text>
+                <Shield size={12} color={colors.onPrimary} style={{ marginRight: 4 }} />
+                <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12 }}>Modo Scouter</Text>
               </View>
             )}
           </View>
@@ -573,8 +573,8 @@ export default function CurriculumScoutScreen({ route, navigation }: any) {
                 </Text>
                 {!isViewOnlyForScouter && (
                   <TouchableOpacity style={styles.uploadPhotoBtn} onPress={handlePickPhoto}>
-                    <Camera size={12} color="white" style={{ marginRight: 4 }} />
-                    <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12 }}>Cargar Foto</Text>
+                    <Camera size={12} color={colors.onPrimary} style={{ marginRight: 4 }} />
+                    <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12 }}>Cargar Foto</Text>
                   </TouchableOpacity>
                 )}
               </View>
@@ -601,7 +601,7 @@ export default function CurriculumScoutScreen({ route, navigation }: any) {
                   <ActivityIndicator size="small" color={colors.primary} style={{ marginLeft: 8 }} />
                 ) : (
                   <View style={{ backgroundColor: colors.primary, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, marginLeft: 8 }}>
-                    <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12 }}>Sincronizar</Text>
+                    <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12 }}>Sincronizar</Text>
                   </View>
                 )}
               </TouchableOpacity>
@@ -638,13 +638,13 @@ export default function CurriculumScoutScreen({ route, navigation }: any) {
                     style={[styles.natChip, nationality === 'V' && { backgroundColor: colors.primary }]}
                     onPress={() => !isViewOnlyForScouter && setNationality('V')}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: nationality === 'V' ? 'white' : theme.text }}>V</Text>
+                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: nationality === 'V' ? colors.onPrimary : theme.text }}>V</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={[styles.natChip, nationality === 'E' && { backgroundColor: colors.primary }]}
                     onPress={() => !isViewOnlyForScouter && setNationality('E')}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: nationality === 'E' ? 'white' : theme.text }}>E</Text>
+                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: nationality === 'E' ? colors.onPrimary : theme.text }}>E</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -740,13 +740,13 @@ export default function CurriculumScoutScreen({ route, navigation }: any) {
                     style={[styles.checkBtn, isStudying && { backgroundColor: colors.primary }]}
                     onPress={() => !isViewOnlyForScouter && setIsStudying(true)}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: isStudying ? 'white' : theme.text }}>SÍ</Text>
+                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: isStudying ? colors.onPrimary : theme.text }}>SÍ</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={[styles.checkBtn, !isStudying && { backgroundColor: colors.primary }]}
                     onPress={() => !isViewOnlyForScouter && setIsStudying(false)}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: !isStudying ? 'white' : theme.text }}>NO</Text>
+                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: !isStudying ? colors.onPrimary : theme.text }}>NO</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -788,13 +788,13 @@ export default function CurriculumScoutScreen({ route, navigation }: any) {
                     style={[styles.checkBtn, isWorking && { backgroundColor: colors.primary }]}
                     onPress={() => !isViewOnlyForScouter && setIsWorking(true)}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: isWorking ? 'white' : theme.text }}>SÍ</Text>
+                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: isWorking ? colors.onPrimary : theme.text }}>SÍ</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={[styles.checkBtn, !isWorking && { backgroundColor: colors.primary }]}
                     onPress={() => !isViewOnlyForScouter && setIsWorking(false)}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: !isWorking ? 'white' : theme.text }}>NO</Text>
+                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: !isWorking ? colors.onPrimary : theme.text }}>NO</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -847,13 +847,13 @@ export default function CurriculumScoutScreen({ route, navigation }: any) {
                     style={[styles.swimChip, canSwim && { backgroundColor: colors.primary }]}
                     onPress={() => !isViewOnlyForScouter && setCanSwim(true)}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: canSwim ? 'white' : theme.text }}>SÍ</Text>
+                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: canSwim ? colors.onPrimary : theme.text }}>SÍ</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={[styles.swimChip, !canSwim && { backgroundColor: colors.primary }]}
                     onPress={() => !isViewOnlyForScouter && setCanSwim(false)}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: !canSwim ? 'white' : theme.text }}>NO</Text>
+                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: !canSwim ? colors.onPrimary : theme.text }}>NO</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -926,7 +926,7 @@ export default function CurriculumScoutScreen({ route, navigation }: any) {
                       style={[styles.unitCheckChip, isChecked && { backgroundColor: colors.primary }]}
                       onPress={() => !isViewOnlyForScouter && setUnitsBelonged(prev => ({ ...prev, [u.key]: !(prev as any)[u.key] }))}
                     >
-                      <Text style={{ fontSize: 12, fontWeight: 'bold', color: isChecked ? 'white' : theme.text }}>
+                      <Text style={{ fontSize: 12, fontWeight: 'bold', color: isChecked ? colors.onPrimary : theme.text }}>
                         {isChecked ? '✓ ' : ' '}{u.title}
                       </Text>
                     </TouchableOpacity>
@@ -1010,8 +1010,8 @@ export default function CurriculumScoutScreen({ route, navigation }: any) {
                   style={styles.addMiniBtn}
                   onPress={() => setWorkshopsList(prev => [...prev, { title: '', date: '', director: '' }])}
                 >
-                  <Plus size={12} color="white" />
-                  <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12, marginLeft: 2 }}>Agregar</Text>
+                  <Plus size={12} color={colors.onPrimary} />
+                  <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12, marginLeft: 2 }}>Agregar</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -1065,8 +1065,8 @@ export default function CurriculumScoutScreen({ route, navigation }: any) {
                   style={styles.addMiniBtn}
                   onPress={() => setDistinctionsList(prev => [...prev, { title: '', date: '' }])}
                 >
-                  <Plus size={12} color="white" />
-                  <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12, marginLeft: 2 }}>Agregar</Text>
+                  <Plus size={12} color={colors.onPrimary} />
+                  <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12, marginLeft: 2 }}>Agregar</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -1108,8 +1108,8 @@ export default function CurriculumScoutScreen({ route, navigation }: any) {
                   style={styles.addMiniBtn}
                   onPress={() => setEventsList(prev => [...prev, { title: '', role: '', date: '' }])}
                 >
-                  <Plus size={12} color="white" />
-                  <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12, marginLeft: 2 }}>Agregar</Text>
+                  <Plus size={12} color={colors.onPrimary} />
+                  <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12, marginLeft: 2 }}>Agregar</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -1163,8 +1163,8 @@ export default function CurriculumScoutScreen({ route, navigation }: any) {
                   style={styles.addMiniBtn}
                   onPress={() => setWorldProgramsList(prev => [...prev, { title: '', role: '', date: '' }])}
                 >
-                  <Plus size={12} color="white" />
-                  <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12, marginLeft: 2 }}>Agregar</Text>
+                  <Plus size={12} color={colors.onPrimary} />
+                  <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12, marginLeft: 2 }}>Agregar</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -1242,7 +1242,7 @@ const styles = liveStyles(() => StyleSheet.create({
   title: { fontSize: 17, fontWeight: 'bold', marginTop: 2 },
   scouterBadge: { backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 },
   exportHeaderBtn: { backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8 },
-  exportHeaderBtnText: { color: 'white', fontWeight: 'bold', fontSize: 12 },
+  exportHeaderBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 12 },
   changesBanner: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(245, 158, 11, 0.12)', padding: 8, borderRadius: 8, marginTop: 8 },
   headerInner: { maxWidth: 850, width: '100%', alignSelf: 'center' },
 
@@ -1261,7 +1261,7 @@ const styles = liveStyles(() => StyleSheet.create({
   unitCheckChip: { width: 90, height: 36, borderRadius: 8, borderWidth: 1, borderColor: '#d1d5db', justifyContent: 'center', alignItems: 'center' },
   addMiniBtn: { backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
   saveBtn: { backgroundColor: '#059669', paddingVertical: 14, borderRadius: 16, alignItems: 'center' },
-  saveBtnText: { color: 'white', fontWeight: 'bold', fontSize: 14 },
+  saveBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 14 },
   bottomExportBtn: { backgroundColor: colors.primary, paddingVertical: 14, borderRadius: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  bottomExportBtnText: { color: 'white', fontWeight: 'bold', fontSize: 15 }
+  bottomExportBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 15 }
 }));

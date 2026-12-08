@@ -54,7 +54,7 @@ const styles = liveStyles(() => StyleSheet.create({
   text: { fontSize: 15, color: '#475569', textAlign: 'center', marginTop: 8, marginBottom: 20, maxWidth: 360, lineHeight: 21 },
   btn: { minWidth: 220, minHeight: 46, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginTop: 10, paddingHorizontal: 20 },
   primary: { backgroundColor: colors.primary },
-  primaryText: { color: '#ffffff', fontWeight: '700', fontSize: 15 },
+  primaryText: { color: colors.onPrimary, fontWeight: '700', fontSize: 15 },
   secondary: { borderWidth: 1, borderColor: '#cbd5e1', backgroundColor: '#ffffff' },
   secondaryText: { color: '#334155', fontWeight: '700', fontSize: 15 },
 }));

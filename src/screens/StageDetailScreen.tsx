@@ -992,7 +992,7 @@ export default function StageDetailScreen({ route, navigation }: any) {
                               <View>
                                 {!!cert.level && (
                                   <View style={{ alignSelf: 'flex-start', backgroundColor: colors.primary, paddingHorizontal: 5, paddingVertical: 1, borderRadius: 4, marginBottom: 3 }}>
-                                    <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12 }}>{cert.level.toUpperCase()}</Text>
+                                    <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12 }}>{cert.level.toUpperCase()}</Text>
                                   </View>
                                 )}
                                 <Text style={[modalStyles.gridCertTitle, { color: theme.text }]} numberOfLines={2}>
@@ -1058,7 +1058,7 @@ export default function StageDetailScreen({ route, navigation }: any) {
                           </Text>
                           {!!cert.level && (
                             <View style={{ backgroundColor: colors.primary, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8 }}>
-                              <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12 }}>
+                              <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12 }}>
                                 {cert.level.toUpperCase()}
                               </Text>
                             </View>

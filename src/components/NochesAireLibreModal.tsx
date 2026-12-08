@@ -225,7 +225,7 @@ export function NochesAireLibreModal({
                   onPress={() => setShowAddForm(prev => !prev)}
                   activeOpacity={0.8}
                 >
-                  <Plus size={18} color="white" style={{ marginRight: 6 }} />
+                  <Plus size={18} color={colors.onPrimary} style={{ marginRight: 6 }} />
                   <Text style={styles.addBtnText}>
                     {showAddForm ? 'Ocultar Formulario ▲' : 'Registrar Campamento / Noches ▼'}
                   </Text>

@@ -124,7 +124,7 @@ export default function CancioneroScreen({ navigation }: any) {
             ]}
             onPress={() => setCategory(c.id)}
           >
-            <Text style={[styles.catChipText, { color: theme.subText }, category === c.id && { color: 'white', fontWeight: 'bold' }]}>
+            <Text style={[styles.catChipText, { color: theme.subText }, category === c.id && { color: colors.onPrimary, fontWeight: 'bold' }]}>
               {c.label}
             </Text>
           </TouchableOpacity>

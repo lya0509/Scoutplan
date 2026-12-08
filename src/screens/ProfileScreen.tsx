@@ -157,7 +157,7 @@ function ProfileProgress({ pct, isDarkMode = false }: { pct: number; isDarkMode?
     <View style={[progStyles.wrapper, { backgroundColor: isDarkMode ? '#18181b' : 'white', borderColor: isDarkMode ? '#27272a' : 'transparent', borderWidth: isDarkMode ? 1 : 0 }]}>
       <View style={progStyles.top}>
         <Text style={[progStyles.label, { color: isDarkMode ? '#ffffff' : '#333333' }]}>Completitud del perfil</Text>
-        <Text style={[progStyles.pct, { color: barColor }]}>{pct}%</Text>
+        <Text style={[progStyles.pct, { color: pct === 100 ? '#16a34a' : colors.accentText }]}>{pct}%</Text>
       </View>
       <View style={[progStyles.barBg, { backgroundColor: isDarkMode ? '#27272a' : '#eee' }]}>
         <View style={[progStyles.barFill, { width: `${pct}%`, backgroundColor: barColor }]} />
@@ -444,7 +444,7 @@ export default function ProfileScreen({ navigation }: any) {
         <Text style={[styles.email, { color: theme.subText }]}>{user?.email}</Text>
         <View style={styles.badgeRow}>
           <View style={styles.unitBadge}>
-            <Text style={[styles.unitBadgeText, { color: '#ffffff' }]}>
+            <Text style={[styles.unitBadgeText, { color: colors.onPrimary }]}>
               {(user?.unit || 'Manada').toUpperCase()}
             </Text>
           </View>
@@ -478,8 +478,8 @@ export default function ProfileScreen({ navigation }: any) {
             style={[styles.carnetTriggerBtn, { backgroundColor: colors.primary }]}
             onPress={() => setShowCarnetModal(true)}
           >
-            <ShieldCheck size={18} color="white" style={{ marginRight: 6 }} />
-            <Text style={[styles.carnetTriggerText, { color: 'white' }]}>
+            <ShieldCheck size={18} color={colors.onPrimary} style={{ marginRight: 6 }} />
+            <Text style={[styles.carnetTriggerText, { color: colors.onPrimary }]}>
               VER Y DESCARGAR CARNET SCOUT OFICIAL ✓
             </Text>
           </TouchableOpacity>
@@ -686,7 +686,7 @@ export default function ProfileScreen({ navigation }: any) {
                 <Text style={{ color: '#888' }}>Cancelar</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={confirmPhone} style={{ backgroundColor: colors.primary, padding: 10, borderRadius: 8 }}>
-                <Text style={{ color: 'white', fontWeight: 'bold' }}>Guardar</Text>
+                <Text style={{ color: colors.onPrimary, fontWeight: 'bold' }}>Guardar</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -708,7 +708,7 @@ export default function ProfileScreen({ navigation }: any) {
                 <Text style={{ color: '#888' }}>Cancelar</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={confirmCedula} style={{ backgroundColor: colors.primary, padding: 10, borderRadius: 8 }}>
-                <Text style={{ color: 'white', fontWeight: 'bold' }}>Guardar</Text>
+                <Text style={{ color: colors.onPrimary, fontWeight: 'bold' }}>Guardar</Text>
               </TouchableOpacity>
             </View>
           </View>

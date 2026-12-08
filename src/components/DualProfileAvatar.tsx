@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { colors } from '../theme/colors';
 import {
   View,
   Text,
@@ -47,7 +48,7 @@ export function DualProfileAvatar({
   isOwn = false,
   groupName,
 }: Props) {
-  const { isDarkMode, primaryColor } = useTheme();
+  const { isDarkMode, primaryColor, theme } = useTheme();
 
   // Siempre empieza en la foto scout (la institucional). La personal solo en su pestaña.
   const [activeTab, setActiveTab] = useState<'scout' | 'custom'>('scout');
@@ -148,7 +149,7 @@ export function DualProfileAvatar({
           >
             <Text style={[
               styles.tabPillText,
-              { color: activeTab === 'scout' ? '#ffffff' : (isDarkMode ? '#a1a1aa' : '#64748b') },
+              { color: activeTab === 'scout' ? theme.onPrimary : (isDarkMode ? '#a1a1aa' : '#64748b') },
               activeTab === 'scout' && styles.tabPillTextActive
             ]}>
               Foto Scout {scoutAvatarUrl ? '✓' : ''}
@@ -227,7 +228,7 @@ export function DualProfileAvatar({
               onPress={() => handlePickImage(activeTab)}
               activeOpacity={0.85}
             >
-              <Camera size={13} color="#ffffff" />
+              <Camera size={13} color={colors.onPrimary} />
             </TouchableOpacity>
           )}
         </TouchableOpacity>
@@ -271,8 +272,8 @@ export function DualProfileAvatar({
               onPress={() => handlePickImage(activeTab)}
               activeOpacity={0.8}
             >
-              <Upload size={13} color="#ffffff" style={{ marginRight: 6 }} />
-              <Text style={styles.uploadBtnText}>
+              <Upload size={13} color={colors.onPrimary} style={{ marginRight: 6 }} />
+              <Text style={[styles.uploadBtnText, { color: activeTab === 'scout' ? theme.onPrimary : '#ffffff' }]}>
                 {currentPhotoUrl
                   ? (activeTab === 'scout' ? 'Cambiar Foto Scout' : 'Cambiar Foto Personal')
                   : (activeTab === 'scout' ? 'Subir Foto Scout' : 'Subir Foto Personal')}
@@ -429,7 +430,7 @@ export function DualProfileAvatar({
               onPress={() => setActiveTab(prev => prev === 'scout' ? 'custom' : 'scout')}
               activeOpacity={0.8}
             >
-              <RefreshCw size={15} color="white" />
+              <RefreshCw size={15} color={colors.onPrimary} />
               <Text style={styles.zoomActionBtnText}>
                 {activeTab === 'scout' ? 'Ver Foto Personal ✨' : 'Ver Foto Scout ⚜️'}
               </Text>

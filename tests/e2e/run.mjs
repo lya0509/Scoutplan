@@ -63,6 +63,10 @@ const PLAN = {
     [`scouter-revision?scoutId=${PROFILES.scout.id}&stageId=expedicionario&scoutName=Joven%20Prueba`, /Editar requisitos/],
     [`scouter-revision?scoutId=${PROFILES.scout.id}&stageId=descubridor&scoutName=Joven%20Prueba`, /Etapa bloqueada/],
   ],
+  // Manada: acento amarillo con letra oscura. Se mide el contraste también en modo claro.
+  lobato: SCOUT_ROUTES
+    .filter(([r]) => !/plan-trimestral|catalogo\?/.test(r))
+    .map(([r, re]) => [r, r === 'inicio' ? /¡Hola, Lobato/ : r === 'etapa/expedicionario' ? /Expedicionario|Etapa/ : re]),
   jefe_grupo: [
     ['jefe-grupo', /Panel Jefe de Grupo/],
     ['administracion', /Roles|Miembros|Administración/i],
@@ -188,10 +192,11 @@ async function checkRoutes(browser, role, base) {
       if (!st.found) bad(`${label}: no apareció ${expect}`);
       else if (st.spinners) bad(`${label}: se queda cargando (${st.spinners} rueda(s) tras ${st.ms} ms)`);
       else if (errors.length) bad(`${label}: error de JavaScript: ${errors[0]}`);
-      else if (dark) {
+      else if (dark || role === 'lobato') {
         const low = (await page.evaluate(contrastAudit)).filter(i => i.ratio < 3);
-        if (low.length) bad(`${label}: ${low.length} texto(s) ilegibles en modo oscuro, p. ej. «${low[0].text}» (contraste ${low[0].ratio.toFixed(2)})`);
+        if (low.length) bad(`${label}: ${low.length} texto(s) ilegibles en modo ${dark ? 'oscuro' : 'claro'}, p. ej. «${low[0].text}» (contraste ${low[0].ratio.toFixed(2)})`);
         else ok(`${label} (${st.ms} ms, contraste OK)`);
+        if (low.length && process.env.E2E_CONTRASTE) for (const i of low) console.log(`      · «${i.text}» ${i.ratio.toFixed(2)} ${i.color} sobre ${i.bg}`);
       } else ok(`${label} (${st.ms} ms)`);
       if (results[results.length - 1][0] === 'fail') await shot(page, `${role}-${dark ? 'oscuro' : 'claro'}-${route}`);
     }

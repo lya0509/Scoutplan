@@ -136,11 +136,11 @@ function SelectorGrid({ options, selected, onSelect, isDarkMode }: {
             onPress={() => onSelect(isSelected ? '' : opt.id)}
             activeOpacity={0.7}
           >
-            {isSelected && <CheckCircle size={13} color="white" style={{ marginRight: 5 }} />}
+            {isSelected && <CheckCircle size={13} color={colors.onPrimary} style={{ marginRight: 5 }} />}
             <Text style={[
               chipStyles.chipText, 
               { color: isDarkMode ? '#a1a1aa' : '#555' },
-              isSelected && { color: 'white', fontWeight: 'bold' }
+              isSelected && { color: colors.onPrimary, fontWeight: 'bold' }
             ]}>
               {opt.label}
             </Text>
@@ -704,7 +704,7 @@ const styles = liveStyles(() => StyleSheet.create({
     alignItems: 'center', marginTop: 28,
     shadowColor: colors.primary, shadowOpacity: 0.3, shadowRadius: 10, elevation: 5,
   },
-  submitButtonText: { color: 'white', fontWeight: 'bold', fontSize: 16, letterSpacing: 1.5 },
+  submitButtonText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 16, letterSpacing: 1.5 },
   backButton: { alignItems: 'center', marginTop: 20, padding: 10 },
   backButtonText: { fontSize: 14, textDecorationLine: 'underline' },
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'center', alignItems: 'center', padding: 20 },
@@ -719,7 +719,7 @@ const modalStyles = liveStyles(() => StyleSheet.create({
   btnSecondary: { flex: 1, paddingVertical: 12, backgroundColor: '#f1f5f9', borderRadius: 12, alignItems: 'center' },
   btnSecondaryText: { color: '#64748b', fontWeight: 'bold', fontSize: 13 },
   btnPrimary: { flex: 1, paddingVertical: 12, backgroundColor: colors.primary, borderRadius: 12, alignItems: 'center' },
-  btnPrimaryText: { color: 'white', fontWeight: 'bold', fontSize: 13 },
+  btnPrimaryText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 13 },
 }));
 
 const pickerStyles = liveStyles(() => StyleSheet.create({

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { colors } from '../theme/colors';
 import {
   View,
   Text,
@@ -202,7 +203,7 @@ export function ActividadesPersonalesModal({
               <View style={{ marginTop: 14 }}>
                 {!showForm ? (
                   <TouchableOpacity style={[styles.addBtn, { backgroundColor: primaryColor }]} onPress={() => setShowForm(true)} activeOpacity={0.85}>
-                    <Plus size={18} color="#fff" />
+                    <Plus size={18} color={colors.onPrimary} />
                     <Text style={styles.addBtnText}>Agregar actividad</Text>
                   </TouchableOpacity>
                 ) : (

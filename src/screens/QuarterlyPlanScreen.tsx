@@ -1172,7 +1172,7 @@ export default function QuarterlyPlanScreen({ navigation, route }: any) {
                 <Text style={[
                   styles.quarterTabCardText,
                   { color: theme.subText },
-                  isActive && { color: 'white', fontWeight: 'bold' }
+                  isActive && { color: colors.onPrimary, fontWeight: 'bold' }
                 ]}>
                   {q.shortName}
                 </Text>
@@ -1423,7 +1423,7 @@ export default function QuarterlyPlanScreen({ navigation, route }: any) {
                       <Text style={[
                         styles.areaChipText,
                         { color: theme.subText },
-                        isChecked && { color: 'white', fontWeight: 'bold' }
+                        isChecked && { color: colors.onPrimary, fontWeight: 'bold' }
                       ]}>
                         {isChecked ? '✓ ' : '✗ '}{area.label}
                       </Text>
@@ -1536,7 +1536,7 @@ export default function QuarterlyPlanScreen({ navigation, route }: any) {
                               style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: colors.primary, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8 }}
                               onPress={() => handleNavigateToPrograma(act)}
                             >
-                              <Text style={{ fontSize: 12, color: 'white', fontWeight: 'bold' }}>Ficha de Programa</Text>
+                              <Text style={{ fontSize: 12, color: colors.onPrimary, fontWeight: 'bold' }}>Ficha de Programa</Text>
                             </TouchableOpacity>
                           </View>
                         </View>
@@ -1756,7 +1756,7 @@ export default function QuarterlyPlanScreen({ navigation, route }: any) {
                               }}
                               onPress={() => handleNavigateToPrograma(act)}
                             >
-                              <Text style={{ fontSize: 12, color: 'white', fontWeight: 'bold' }}>Ficha de Programa</Text>
+                              <Text style={{ fontSize: 12, color: colors.onPrimary, fontWeight: 'bold' }}>Ficha de Programa</Text>
                             </TouchableOpacity>
                           </TouchableOpacity>
                         ))

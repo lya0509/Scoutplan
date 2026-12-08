@@ -646,7 +646,7 @@ const styles = liveStyles(() => StyleSheet.create({
   instructionText: { fontSize: 14, marginBottom: 20, fontStyle: 'italic', textAlign: 'center' },
   banner: { borderWidth: 1, borderRadius: 12, padding: 12, marginBottom: 16, gap: 10 },
   editBtn: { alignSelf: 'flex-start', paddingVertical: 8, paddingHorizontal: 14, borderRadius: 12 },
-  editBtnText: { color: 'white', fontWeight: 'bold', fontSize: 13 },
+  editBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 13 },
   reqRow: { 
     flexDirection: 'row', alignItems: 'center', 
     padding: 16, borderRadius: 16, marginBottom: 8, gap: 12,

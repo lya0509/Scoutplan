@@ -184,7 +184,7 @@ export default function ComisionadoDashboardScreen({ navigation }: any) {
     }
     if (isRegional) {
       return {
-        icon: <MapPin size={18} color="#ffffff" />,
+        icon: <MapPin size={18} color={colors.onPrimary} />,
         title: `COMISIÓN REGIONAL: ${regionLabel(user?.region).replace(/^Región /, '').toUpperCase()}`,
         subtitle: 'Supervisión de Distritos y Grupos Scouts Regionales',
         themeColor: '#059669'
@@ -435,7 +435,7 @@ export default function ComisionadoDashboardScreen({ navigation }: any) {
                               style={[styles.viewProfileBtn, { backgroundColor: primaryColor }]}
                               onPress={() => navigation.navigate('ScoutFullProfile', { scoutId: m.id })}
                             >
-                              <Text style={{ color: 'white', fontSize: 12, fontWeight: 'bold' }}>Perfil</Text>
+                              <Text style={{ color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' }}>Perfil</Text>
                             </TouchableOpacity>
                           </View>
                         ))}

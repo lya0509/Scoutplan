@@ -660,7 +660,7 @@ const styles = liveStyles(() => StyleSheet.create({
   headerTitle: { fontSize: 18, fontWeight: 'bold' },
   headerSub: { fontSize: 12, marginTop: 2, maxWidth: 280 },
   createBtn: { backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 12, flexShrink: 0 },
-  createBtnText: { color: 'white', fontSize: 12, fontWeight: 'bold' },
+  createBtnText: { color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' },
 
   backLinkBtn: { marginBottom: 14 },
   albumHeaderCard: { padding: 16, borderRadius: 16, borderWidth: 1, marginBottom: 16 },
@@ -670,7 +670,7 @@ const styles = liveStyles(() => StyleSheet.create({
   timerBadgeInline: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fef3c7', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8, alignSelf: 'flex-start', marginTop: 4 },
   timerBadgeText: { fontSize: 12, fontWeight: 'bold', color: '#d97706' },
   uploadPhotosBtn: { backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 12, borderRadius: 12, marginTop: 14 },
-  uploadPhotosBtnText: { color: 'white', fontWeight: 'bold', fontSize: 13 },
+  uploadPhotosBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 13 },
 
   sectionHeading: { fontSize: 15, fontWeight: 'bold', marginBottom: 12 },
   emptyCard: { padding: 30, borderRadius: 16, borderWidth: 1, alignItems: 'center', marginTop: 10 },
@@ -687,7 +687,7 @@ const styles = liveStyles(() => StyleSheet.create({
   photoCard: { flexBasis: 160, flexGrow: 1, maxWidth: 230, height: 160, borderRadius: 16, borderWidth: 1, overflow: 'hidden', backgroundColor: '#000' },
   photoThumb: { width: '100%', height: '100%' },
   photoInfoOverlay: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: 'rgba(0,0,0,0.6)', padding: 6 },
-  photoUploader: { color: 'white', fontSize: 12, fontWeight: 'bold' }
+  photoUploader: { color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' }
 }));
 
 const modalStyles = liveStyles(() => StyleSheet.create({
@@ -699,7 +699,7 @@ const modalStyles = liveStyles(() => StyleSheet.create({
   input: { borderRadius: 12, borderWidth: 1, padding: 12, fontSize: 13 },
   daysChip: { paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12, borderWidth: 1 },
   submitBtn: { backgroundColor: colors.primary, paddingVertical: 14, borderRadius: 16, alignItems: 'center', marginTop: 20 },
-  submitBtnText: { color: 'white', fontWeight: 'bold', fontSize: 14 },
+  submitBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 14 },
 
   fullPhotoOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.92)', justifyContent: 'center', alignItems: 'center' },
   closeFullPhotoBtn: { position: 'absolute', top: 40, right: 20, zIndex: 10 },

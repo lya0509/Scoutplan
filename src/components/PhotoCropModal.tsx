@@ -2,6 +2,7 @@
 // Arrastrar para mover, pellizcar (o la barra / botones) para acercar, girar de 90 en 90.
 // El resultado es una imagen cuadrada JPEG (data URL) lista para subir.
 import React, { useEffect, useRef, useState } from 'react';
+import { colors } from '../theme/colors';
 import {
   Modal, View, Text, StyleSheet, TouchableOpacity, Image, PanResponder,
   ActivityIndicator, useWindowDimensions, Platform,
@@ -225,7 +226,7 @@ export function PhotoCropModal({ visible, source, title = 'Ajustar foto', output
             <View style={[styles.thumb, { left: `${pct * 100}%`, borderColor: primaryColor }]} />
           </View>
           <TouchableOpacity onPress={() => apply(zoom + 0.25, offset)} style={styles.iconBtn} accessibilityLabel="Acercar">
-            <ZoomIn size={20} color="#fff" />
+            <ZoomIn size={20} color={colors.onPrimary} />
           </TouchableOpacity>
         </View>
 
@@ -245,7 +246,7 @@ export function PhotoCropModal({ visible, source, title = 'Ajustar foto', output
             disabled={!natural || saving}
             accessibilityLabel="Usar foto"
           >
-            {saving ? <ActivityIndicator color="#fff" size="small" /> : <Check size={16} color="#fff" />}
+            {saving ? <ActivityIndicator color={colors.onPrimary} size="small" /> : <Check size={16} color={colors.onPrimary} />}
             <Text style={styles.actionText}>Usar foto</Text>
           </TouchableOpacity>
         </View>

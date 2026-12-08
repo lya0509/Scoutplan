@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { colors } from '../theme/colors';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, ActivityIndicator, ScrollView } from 'react-native';
 import { KeyRound, Eye, EyeOff, LogOut } from 'lucide-react-native';
 import { supabase } from '../lib/supabaseClient';
@@ -91,7 +92,7 @@ export default function NuevaContrasenaScreen() {
         {error && <Text style={styles.error} accessibilityLiveRegion="polite">{error}</Text>}
 
         <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor }]} onPress={save} disabled={saving} accessibilityRole="button">
-          {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>Guardar contraseña</Text>}
+          {saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.primaryText}>Guardar contraseña</Text>}
         </TouchableOpacity>
         <TouchableOpacity style={[styles.secondary, { borderColor: theme.border }]} onPress={() => signOut()} accessibilityRole="button">
           <LogOut size={17} color={theme.subText} />

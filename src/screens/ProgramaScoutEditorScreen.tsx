@@ -772,10 +772,10 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
             disabled={saving}
           >
             {saving ? (
-              <ActivityIndicator size="small" color="#ffffff" />
+              <ActivityIndicator size="small" color={colors.onPrimary} />
             ) : (
               <>
-                <Save size={16} color="#ffffff" style={{ marginRight: 6 }} />
+                <Save size={16} color={colors.onPrimary} style={{ marginRight: 6 }} />
                 <Text style={styles.saveHeaderBtnText}>Guardar</Text>
               </>
             )}
@@ -926,7 +926,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                 activeOpacity={0.8}
               >
                 <Users size={13} color={isSinodal ? '#ffffff' : theme.subText} style={{ marginRight: 4 }} />
-                <Text style={[styles.sinodalToggleText, isSinodal ? { color: '#ffffff', fontWeight: 'bold' } : { color: theme.subText }]}>
+                <Text style={[styles.sinodalToggleText, isSinodal ? { color: colors.onPrimary, fontWeight: 'bold' } : { color: theme.subText }]}>
                   {isSinodal ? 'Sinodal: Activada' : '¿Actividad Sinodal?'}
                 </Text>
               </TouchableOpacity>
@@ -975,7 +975,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                     Rama: <Text style={{ fontWeight: 'bold' }}>{unit.toUpperCase()}</Text>
                   </Text>
                   <View style={[styles.fixedUnitBadge, { backgroundColor: primaryColor }]}>
-                    <Text style={{ color: '#ffffff', fontSize: 12, fontWeight: 'bold' }}>Tu Unidad</Text>
+                    <Text style={{ color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' }}>Tu Unidad</Text>
                   </View>
                 </View>
               )
@@ -1002,7 +1002,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                         <Text
                           style={[
                             styles.unitChipText,
-                            isSelected ? { color: '#ffffff', fontWeight: 'bold' } : { color: theme.text }
+                            isSelected ? { color: colors.onPrimary, fontWeight: 'bold' } : { color: theme.text }
                           ]}
                         >
                           {isMyUnit ? `${u.toUpperCase()}` : isSelected ? `✓ ${u.toUpperCase()}` : u.toUpperCase()}
@@ -1219,7 +1219,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                         style={[styles.btnPickOfficial, { backgroundColor: primaryColor }]}
                         onPress={() => setIndicatorPickerArea(area.key)}
                       >
-                        <Search size={14} color="#ffffff" style={{ marginRight: 6 }} />
+                        <Search size={14} color={colors.onPrimary} style={{ marginRight: 6 }} />
                         <Text style={styles.btnPickOfficialText}>Buscar en Catálogo Oficial ASV</Text>
                       </TouchableOpacity>
                     </View>
@@ -1235,7 +1235,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
           <View style={styles.labelWithAction}>
             <Text style={[styles.sectionHeading, { color: theme.accentText }]}>5. Cronograma de Actividades</Text>
             <TouchableOpacity style={[styles.addScheduleBtn, { backgroundColor: primaryColor }]} onPress={handleAddScheduleRow}>
-              <Plus size={14} color="#ffffff" style={{ marginRight: 4 }} />
+              <Plus size={14} color={colors.onPrimary} style={{ marginRight: 4 }} />
               <Text style={styles.addScheduleBtnText}>Agregar Actividad</Text>
             </TouchableOpacity>
           </View>
@@ -1307,7 +1307,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     {isBeingReordered ? (
                       <View style={[styles.reorderingBanner, { backgroundColor: primaryColor }]}>
-                        <Text style={{ color: '#ffffff', fontSize: 12, fontWeight: 'bold' }}>En movimiento</Text>
+                        <Text style={{ color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' }}>En movimiento</Text>
                       </View>
                     ) : (
                       <Text style={{ fontSize: 12, color: theme.subText }}>Arrastra #{index + 1} para mover</Text>
@@ -1330,7 +1330,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                           style={[styles.movePositionBtn, { backgroundColor: primaryColor }]}
                           onPress={() => handleMoveScheduleItem(index, 'up')}
                         >
-                          <ChevronUp size={14} color="#ffffff" />
+                          <ChevronUp size={14} color={colors.onPrimary} />
                           <Text style={styles.movePositionBtnText}>Mover arriba (#{index})</Text>
                         </TouchableOpacity>
                       )}
@@ -1339,7 +1339,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                           style={[styles.movePositionBtn, { backgroundColor: primaryColor }]}
                           onPress={() => handleMoveScheduleItem(index, 'down')}
                         >
-                          <ChevronDown size={14} color="#ffffff" />
+                          <ChevronDown size={14} color={colors.onPrimary} />
                           <Text style={styles.movePositionBtnText}>Mover abajo (#{index + 2})</Text>
                         </TouchableOpacity>
                       )}
@@ -1469,10 +1469,10 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
           activeOpacity={0.85}
         >
           {saving ? (
-            <ActivityIndicator size="small" color="#ffffff" />
+            <ActivityIndicator size="small" color={colors.onPrimary} />
           ) : (
             <>
-              <Save size={18} color="#ffffff" style={{ marginRight: 8 }} />
+              <Save size={18} color={colors.onPrimary} style={{ marginRight: 8 }} />
               <Text style={styles.mainSaveBtnText}>Guardar y Validar Programa Scout</Text>
             </>
           )}
@@ -1581,7 +1581,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
               style={[styles.discardBtn, { backgroundColor: primaryColor }]}
               onPress={() => setShowDiscardConfirmModal(false)}
             >
-              <Text style={[styles.discardBtnText, { color: '#ffffff' }]}>Seguir editando</Text>
+              <Text style={[styles.discardBtnText, { color: colors.onPrimary }]}>Seguir editando</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -1658,7 +1658,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                       </View>
                     </View>
                     <View style={{ width: 20, height: 20, borderRadius: 8, borderWidth: 1.5, borderColor: previewGuias ? primaryColor : theme.subText, backgroundColor: previewGuias ? primaryColor : 'transparent', justifyContent: 'center', alignItems: 'center' }}>
-                      {previewGuias && <Check size={13} color="#ffffff" />}
+                      {previewGuias && <Check size={13} color={colors.onPrimary} />}
                     </View>
                   </TouchableOpacity>
                 </View>
@@ -1723,7 +1723,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                 <Text style={[styles.timePickerTabSub, timePickerTab === 'start' ? { color: '#ffffffcc' } : { color: theme.subText }]}>
                   Inicio
                 </Text>
-                <Text style={[styles.timePickerTabMain, timePickerTab === 'start' ? { color: '#ffffff' } : { color: theme.text }]}>
+                <Text style={[styles.timePickerTabMain, timePickerTab === 'start' ? { color: colors.onPrimary } : { color: theme.text }]}>
                   {String(startHour).padStart(2, '0')}:{String(startMinute).padStart(2, '0')} {startAmPm.toUpperCase()}
                 </Text>
               </TouchableOpacity>
@@ -1738,7 +1738,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                 <Text style={[styles.timePickerTabSub, timePickerTab === 'end' ? { color: '#ffffffcc' } : { color: theme.subText }]}>
                   Fin
                 </Text>
-                <Text style={[styles.timePickerTabMain, timePickerTab === 'end' ? { color: '#ffffff' } : { color: theme.text }]}>
+                <Text style={[styles.timePickerTabMain, timePickerTab === 'end' ? { color: colors.onPrimary } : { color: theme.text }]}>
                   {String(endHour).padStart(2, '0')}:{String(endMinute).padStart(2, '0')} {endAmPm.toUpperCase()}
                 </Text>
               </TouchableOpacity>
@@ -1770,7 +1770,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                   >
                     <Text style={[
                       styles.amPmBtnText,
-                      (timePickerTab === 'start' ? startAmPm : endAmPm) === 'am' ? { color: '#ffffff' } : { color: theme.text }
+                      (timePickerTab === 'start' ? startAmPm : endAmPm) === 'am' ? { color: colors.onPrimary } : { color: theme.text }
                     ]}>AM</Text>
                   </TouchableOpacity>
 
@@ -1786,7 +1786,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                   >
                     <Text style={[
                       styles.amPmBtnText,
-                      (timePickerTab === 'start' ? startAmPm : endAmPm) === 'pm' ? { color: '#ffffff' } : { color: theme.text }
+                      (timePickerTab === 'start' ? startAmPm : endAmPm) === 'pm' ? { color: colors.onPrimary } : { color: theme.text }
                     ]}>PM</Text>
                   </TouchableOpacity>
                 </View>
@@ -1812,7 +1812,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                           else setEndHour(h);
                         }}
                       >
-                        <Text style={[styles.hourCircleText, isSelected ? { color: '#ffffff', fontWeight: 'bold' } : { color: theme.text }]}>
+                        <Text style={[styles.hourCircleText, isSelected ? { color: colors.onPrimary, fontWeight: 'bold' } : { color: theme.text }]}>
                           {h}
                         </Text>
                       </TouchableOpacity>
@@ -1870,7 +1870,7 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                           else setEndMinute(m);
                         }}
                       >
-                        <Text style={[styles.minuteChipText, isSelected ? { color: '#ffffff', fontWeight: 'bold' } : { color: theme.text }]}>
+                        <Text style={[styles.minuteChipText, isSelected ? { color: colors.onPrimary, fontWeight: 'bold' } : { color: theme.text }]}>
                           :{String(m).padStart(2, '0')}
                         </Text>
                       </TouchableOpacity>
@@ -1925,8 +1925,8 @@ export default function ProgramaScoutEditorScreen({ route, navigation }: any) {
                 style={[styles.timePickerApplyBtn, { backgroundColor: primaryColor }]}
                 onPress={handleSaveSelectedTime}
               >
-                <Check size={16} color="#ffffff" style={{ marginRight: 6 }} />
-                <Text style={{ color: '#ffffff', fontWeight: 'bold', fontSize: 13 }}>Aplicar Horario</Text>
+                <Check size={16} color={colors.onPrimary} style={{ marginRight: 6 }} />
+                <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 13 }}>Aplicar Horario</Text>
               </TouchableOpacity>
             </View>
           </View>

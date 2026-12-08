@@ -716,7 +716,7 @@ export default function ScouterDashboardScreen({ navigation }: any) {
                             setShowMembershipModal(true);
                           }}
                         >
-                          <Text style={{ color: 'white', fontSize: 12, fontWeight: 'bold' }}>
+                          <Text style={{ color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' }}>
                             {mStatus === 'none' || mStatus === 'rejected' ? '📅 Asignar' : '✏️ Editar'}
                           </Text>
                         </TouchableOpacity>
@@ -1126,7 +1126,7 @@ const styles = liveStyles(() => StyleSheet.create({
     borderBottomLeftRadius: 28, borderBottomRightRadius: 28,
   },
   headerGreeting: { color: 'rgba(255,255,255,0.75)', fontSize: 14 },
-  headerName: { color: 'white', fontSize: 26, fontWeight: 'bold', marginTop: 2 },
+  headerName: { color: colors.onPrimary, fontSize: 26, fontWeight: 'bold', marginTop: 2 },
   unitBadge: {
     backgroundColor: 'rgba(255,255,255,0.2)', alignSelf: 'flex-start',
     paddingHorizontal: 12, paddingVertical: 4, borderRadius: 20, marginTop: 8,
@@ -1150,14 +1150,14 @@ const panelStyles = liveStyles(() => StyleSheet.create({
   headerTitle: { fontSize: 16, fontWeight: 'bold' },
   headerRight: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   addCipBtn: { backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12 },
-  addCipBtnText: { color: 'white', fontSize: 12, fontWeight: 'bold' },
+  addCipBtnText: { color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' },
   badge: { backgroundColor: colors.primary, width: 22, height: 22, borderRadius: 12, justifyContent: 'center', alignItems: 'center' },
   badgeText: { color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' },
   body: { paddingHorizontal: 16, paddingBottom: 12, borderTopWidth: 1 },
   empty: { color: '#aaa', textAlign: 'center', padding: 20, fontStyle: 'italic' },
   memberRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 14 },
   avatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.primary, justifyContent: 'center', alignItems: 'center', marginTop: 2 },
-  avatarText: { color: 'white', fontWeight: 'bold', fontSize: 18 },
+  avatarText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 18 },
   memberName: { fontSize: 16, fontWeight: 'bold' },
   memberSub: { fontSize: 12, marginTop: 2, marginBottom: 6 },
   stagesRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
@@ -1169,11 +1169,11 @@ const panelStyles = liveStyles(() => StyleSheet.create({
   profileBtnText: { fontSize: 13, fontWeight: '600' },
   activityRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12 },
   dateBox: { borderRadius: 12, width: 52, paddingVertical: 8, alignItems: 'center' },
-  dateMonth: { color: 'white', fontSize: 12, fontWeight: 'bold' },
-  dateDay: { color: 'white', fontSize: 20, fontWeight: '900' },
+  dateMonth: { color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' },
+  dateDay: { color: colors.onPrimary, fontSize: 20, fontWeight: '900' },
   activityTitle: { fontSize: 15, fontWeight: 'bold', marginBottom: 2 },
   cipPulseBadge: { backgroundColor: '#ef4444', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8 },
-  cipPulseText: { color: 'white', fontSize: 12, fontWeight: 'bold' },
+  cipPulseText: { color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' },
   activityDesc: { fontSize: 12, marginBottom: 4 },
   unitTag: { alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8 },
   unitTagText: { fontSize: 12, fontWeight: 'bold', letterSpacing: 0.5 },
@@ -1195,5 +1195,5 @@ const modalStyles = liveStyles(() => StyleSheet.create({
   scopeChip: { paddingHorizontal: 10, paddingVertical: 8, borderRadius: 12, borderWidth: 1 },
   scopeChipText: { fontSize: 12 },
   saveBtn: { backgroundColor: colors.primary, paddingVertical: 14, borderRadius: 12, alignItems: 'center', marginTop: 24, marginBottom: 30 },
-  saveBtnText: { color: 'white', fontWeight: 'bold', fontSize: 15 }
+  saveBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 15 }
 }));

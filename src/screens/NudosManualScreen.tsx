@@ -204,7 +204,7 @@ export default function NudosManualScreen({ navigation }: any) {
                 <Text
                   style={[
                     styles.sectionTabText,
-                    { color: isActive ? '#ffffff' : theme.text, fontWeight: isActive ? 'bold' : '600' }
+                    { color: isActive ? theme.onPrimary : theme.text, fontWeight: isActive ? 'bold' : '600' }
                   ]}
                 >
                   {sec.label}
@@ -234,7 +234,7 @@ export default function NudosManualScreen({ navigation }: any) {
             activeOpacity={0.8}
           >
             <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: colors.primary, justifyContent: 'center', alignItems: 'center' }}>
-              <Award size={20} color="#ffffff" />
+              <Award size={20} color={colors.onPrimary} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={{ fontSize: 12, fontWeight: '800', color: isDarkMode ? colors.accentText : colors.accentText }}>
@@ -625,7 +625,7 @@ export default function NudosManualScreen({ navigation }: any) {
                               <Text
                                 style={[
                                   modalStyles.visualStepPillText,
-                                  { color: isActive ? '#ffffff' : theme.text }
+                                  { color: isActive ? theme.onPrimary : theme.text }
                                 ]}
                               >
                                 Paso {vs.stepNumber}
@@ -837,7 +837,7 @@ export default function NudosManualScreen({ navigation }: any) {
                           style={{ marginTop: 10, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 8, backgroundColor: primaryColor }}
                           onPress={() => setModalTab('visual')}
                         >
-                          <Text style={{ color: '#ffffff', fontSize: 12, fontWeight: 'bold' }}>Ver Esquema Visual</Text>
+                          <Text style={{ color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' }}>Ver Esquema Visual</Text>
                         </TouchableOpacity>
                       </View>
                     )}

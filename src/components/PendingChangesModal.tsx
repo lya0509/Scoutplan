@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { colors } from '../theme/colors';
 import { View, Text, StyleSheet, Modal, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
 import { X, RefreshCw, AlertTriangle, Clock, WifiOff, CheckCircle, Trash2 } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
@@ -202,8 +203,8 @@ export default function PendingChangesModal({ visible, onClose }: Props) {
                 style={[styles.primaryBtn, { backgroundColor: theme.primary, opacity: canSend ? 1 : 0.5 }]}
               >
                 {busy || status.syncing
-                  ? <ActivityIndicator size="small" color="#fff" />
-                  : <RefreshCw size={16} color="#fff" />}
+                  ? <ActivityIndicator size="small" color={colors.onPrimary} />
+                  : <RefreshCw size={16} color={colors.onPrimary} />}
                 <Text style={styles.primaryBtnText}>
                   {failed.length > 0 ? 'Reintentar todo' : 'Enviar ahora'}
                 </Text>

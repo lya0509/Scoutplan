@@ -285,7 +285,7 @@ export default function HelpFloatingFAB() {
                 <Text style={styles.labelText}>Guía de Inicio (Paso a Paso)</Text>
               </View>
               <View style={[styles.miniFab, { backgroundColor: colors.primary }]}>
-                <Compass size={18} color="white" />
+                <Compass size={18} color={colors.onPrimary} />
               </View>
             </TouchableOpacity>
 
@@ -295,7 +295,7 @@ export default function HelpFloatingFAB() {
                 <Text style={styles.labelText}>Preguntas Frecuentes</Text>
               </View>
               <View style={[styles.miniFab, { backgroundColor: colors.primary }]}>
-                <BookOpen size={18} color="white" />
+                <BookOpen size={18} color={colors.onPrimary} />
               </View>
             </TouchableOpacity>
 
@@ -591,5 +591,5 @@ const styles = liveStyles(() => StyleSheet.create({
   mediaPreviewImg: { width: 140, height: 90, borderRadius: 8 },
 
   sendReportBtn: { backgroundColor: '#ef4444', flexDirection: 'row', justifyContent: 'center', alignItems: 'center', paddingVertical: 14, borderRadius: 12 },
-  sendReportBtnText: { color: 'white', fontWeight: 'bold', fontSize: 14 }
+  sendReportBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 14 }
 }));

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { colors } from '../theme/colors';
 import {
   View,
   Text,
@@ -171,7 +172,7 @@ export function MembershipRecordsModal({ visible, onClose, member, mode }: Props
                 onPress={() => setShowForm(true)}
                 accessibilityRole="button"
               >
-                <Receipt size={18} color="#fff" />
+                <Receipt size={18} color={colors.onPrimary} />
                 <Text style={styles.primaryBtnText}>Subir comprobante de pago</Text>
               </TouchableOpacity>
             )}
@@ -242,7 +243,7 @@ export function MembershipRecordsModal({ visible, onClose, member, mode }: Props
                     <Text style={[styles.secondaryBtnText, { color: theme.text }]}>Cancelar</Text>
                   </TouchableOpacity>
                   <TouchableOpacity style={[styles.saveBtn, { backgroundColor: primaryColor }]} onPress={handleSave} disabled={saving}>
-                    {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryBtnText}>Guardar comprobante</Text>}
+                    {saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.primaryBtnText}>Guardar comprobante</Text>}
                   </TouchableOpacity>
                 </View>
               </View>

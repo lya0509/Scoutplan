@@ -285,7 +285,7 @@ export function VidaGrupoModal({
                     borderRadius: 12,
                   }}
                 >
-                  <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12 }}>
+                  <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12 }}>
                     {Math.min(100, Math.round((entries.length / requiredCount) * 100))}%
                   </Text>
                 </View>
@@ -301,7 +301,7 @@ export function VidaGrupoModal({
                     onPress={() => setShowAddForm(true)}
                     activeOpacity={0.8}
                   >
-                    <Plus size={18} color="white" />
+                    <Plus size={18} color={colors.onPrimary} />
                     <Text style={styles.openFormBtnText}>
                       {isPeregrinaje
                         ? '+ Registrar Nuevo Peregrinaje'
@@ -448,7 +448,7 @@ export function VidaGrupoModal({
                       activeOpacity={0.85}
                     >
                       {saving ? (
-                        <ActivityIndicator color="white" size="small" />
+                        <ActivityIndicator color={colors.onPrimary} size="small" />
                       ) : (
                         <Text style={styles.saveBtnText}>Guardar Registro</Text>
                       )}

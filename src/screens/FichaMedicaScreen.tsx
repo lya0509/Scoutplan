@@ -524,8 +524,8 @@ export default function FichaMedicaScreen({ route, navigation }: any) {
             </TouchableOpacity>
             {isViewOnlyForScouter && (
               <View style={styles.scouterBadge}>
-                <Shield size={12} color="white" style={{ marginRight: 4 }} />
-                <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12 }}>Modo Scouter</Text>
+                <Shield size={12} color={colors.onPrimary} style={{ marginRight: 4 }} />
+                <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12 }}>Modo Scouter</Text>
               </View>
             )}
           </View>
@@ -548,7 +548,7 @@ export default function FichaMedicaScreen({ route, navigation }: any) {
                   style={[styles.tab, active && styles.tabActive]}
                   onPress={() => setActiveTab(tab.key)}
                 >
-                  <Text style={[styles.tabText, { color: active ? 'white' : theme.text }]}>{tab.label}</Text>
+                  <Text style={[styles.tabText, { color: active ? colors.onPrimary : theme.text }]}>{tab.label}</Text>
                 </TouchableOpacity>
               );
             })}
@@ -601,13 +601,13 @@ export default function FichaMedicaScreen({ route, navigation }: any) {
                     style={[styles.natChip, nationality === 'V' && { backgroundColor: colors.primary }]}
                     onPress={() => !isViewOnlyForScouter && setNationality('V')}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: nationality === 'V' ? 'white' : theme.text }}>V</Text>
+                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: nationality === 'V' ? colors.onPrimary : theme.text }}>V</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={[styles.natChip, nationality === 'E' && { backgroundColor: colors.primary }]}
                     onPress={() => !isViewOnlyForScouter && setNationality('E')}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: nationality === 'E' ? 'white' : theme.text }}>E</Text>
+                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: nationality === 'E' ? colors.onPrimary : theme.text }}>E</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -646,13 +646,13 @@ export default function FichaMedicaScreen({ route, navigation }: any) {
                     style={[styles.genderChip, gender === 'Masculino' && { backgroundColor: colors.primary, borderColor: colors.primary }]}
                     onPress={() => !isViewOnlyForScouter && setGender('Masculino')}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: gender === 'Masculino' ? 'white' : theme.text }}>MASCULINO</Text>
+                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: gender === 'Masculino' ? colors.onPrimary : theme.text }}>MASCULINO</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={[styles.genderChip, gender === 'Femenino' && { backgroundColor: colors.primary, borderColor: colors.primary }]}
                     onPress={() => !isViewOnlyForScouter && setGender('Femenino')}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: gender === 'Femenino' ? 'white' : theme.text }}>FEMENINO</Text>
+                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: gender === 'Femenino' ? colors.onPrimary : theme.text }}>FEMENINO</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -753,7 +753,7 @@ export default function FichaMedicaScreen({ route, navigation }: any) {
                   ]}
                   onPress={() => !isViewOnlyForScouter && setBloodType(type)}
                 >
-                  <Text style={{ fontSize: 13, fontWeight: 'bold', color: bloodType === type ? 'white' : theme.text }}>
+                  <Text style={{ fontSize: 13, fontWeight: 'bold', color: bloodType === type ? colors.onPrimary : theme.text }}>
                     {type}
                   </Text>
                 </TouchableOpacity>
@@ -769,7 +769,7 @@ export default function FichaMedicaScreen({ route, navigation }: any) {
                     style={[styles.chip, bloodPressure === press && { backgroundColor: colors.primary }]}
                     onPress={() => !isViewOnlyForScouter && setBloodPressure(press as any)}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: bloodPressure === press ? 'white' : theme.text }}>{press}</Text>
+                    <Text style={{ fontSize: 12, fontWeight: 'bold', color: bloodPressure === press ? colors.onPrimary : theme.text }}>{press}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
@@ -800,8 +800,8 @@ export default function FichaMedicaScreen({ route, navigation }: any) {
               </View>
               {!isViewOnlyForScouter && (
                 <TouchableOpacity style={styles.uploadSigBtn} onPress={handlePickSignature}>
-                  <Camera size={14} color="white" style={{ marginRight: 4 }} />
-                  <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12 }}>Cargar Firma sin Fondo</Text>
+                  <Camera size={14} color={colors.onPrimary} style={{ marginRight: 4 }} />
+                  <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12 }}>Cargar Firma sin Fondo</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -834,7 +834,7 @@ const styles = liveStyles(() => StyleSheet.create({
   title: { fontSize: 17, fontWeight: 'bold', marginTop: 2 },
   scouterBadge: { backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 },
   exportHeaderBtn: { backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8 },
-  exportHeaderBtnText: { color: 'white', fontWeight: 'bold', fontSize: 12 },
+  exportHeaderBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 12 },
   changesBanner: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(245, 158, 11, 0.12)', padding: 8, borderRadius: 8, marginTop: 8 },
   headerInner: { maxWidth: 850, width: '100%', alignSelf: 'center' },
   tabBar: { flexDirection: 'row', borderRadius: 12, padding: 4, marginTop: 10, gap: 4 },
@@ -854,7 +854,7 @@ const styles = liveStyles(() => StyleSheet.create({
   signaturePreviewBox: { width: 140, height: 60, borderRadius: 8, borderWidth: 1, justifyContent: 'center', alignItems: 'center', overflow: 'hidden' },
   uploadSigBtn: { backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8 },
   saveBtn: { backgroundColor: '#059669', paddingVertical: 14, borderRadius: 16, alignItems: 'center' },
-  saveBtnText: { color: 'white', fontWeight: 'bold', fontSize: 14 },
+  saveBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 14 },
   bottomExportBtn: { backgroundColor: colors.primary, paddingVertical: 14, borderRadius: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  bottomExportBtnText: { color: 'white', fontWeight: 'bold', fontSize: 15 }
+  bottomExportBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 15 }
 }));

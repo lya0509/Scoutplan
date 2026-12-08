@@ -1,5 +1,6 @@
 // Elegir indicadores de logro oficiales (ASV) de un área de crecimiento, o escribir uno propio.
 import React, { useEffect, useState } from 'react';
+import { colors } from '../../theme/colors';
 import { View, Text, TouchableOpacity, Modal, ScrollView, TextInput } from 'react-native';
 import { Trash2, Search, CheckCircle, Plus } from 'lucide-react-native';
 import { useTheme } from '../../context/ThemeContext';
@@ -103,7 +104,7 @@ export function IndicatorPickerModal({ area, units, unitsLabel, stages, selected
                 }
               }}
             >
-              <Plus size={16} color="#ffffff" />
+              <Plus size={16} color={colors.onPrimary} />
             </TouchableOpacity>
           </View>
 

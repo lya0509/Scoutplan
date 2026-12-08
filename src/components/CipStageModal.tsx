@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { colors } from '../theme/colors';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, ScrollView, Modal, ActivityIndicator } from 'react-native';
 import { X, Flag, ShieldCheck, CheckSquare, Square, Clock } from 'lucide-react-native';
 import { useAuth } from '../context/AuthContext';
@@ -194,7 +195,7 @@ function OldCipForm({ stageId, req, nivel, onDone, onCancel }: { stageId: string
           <Text style={{ color: theme.subText, fontWeight: '700' }}>Cancelar</Text>
         </TouchableOpacity>
         <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor, flex: 2, opacity: ley ? 1 : 0.6 }]} onPress={send} disabled={saving}>
-          {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>Enviar a mi Scouter</Text>}
+          {saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.primaryText}>Enviar a mi Scouter</Text>}
         </TouchableOpacity>
       </View>
     </View>

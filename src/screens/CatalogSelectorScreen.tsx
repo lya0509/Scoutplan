@@ -337,7 +337,7 @@ export default function CatalogSelectorScreen({ route, navigation }: any) {
               <Text style={[
                 styles.chipText,
                 { color: subTextColor },
-                selectedArea === area && { color: 'white', fontWeight: 'bold' }
+                selectedArea === area && { color: colors.onPrimary, fontWeight: 'bold' }
               ]}>
                 {area === 'TODAS' ? 'TODAS LAS CATEGORÍAS' : area}
               </Text>
@@ -494,12 +494,12 @@ const styles = liveStyles(() => StyleSheet.create({
   bottomBar: { padding: 16, borderTopWidth: 1 },
   saveAcceptBtn: { backgroundColor: '#16a34a', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 14, borderRadius: 16 },
   saveAcceptBtnPartial: { backgroundColor: colors.primary },
-  saveAcceptBtnText: { color: 'white', fontWeight: 'bold', fontSize: 14, letterSpacing: 0.5 },
+  saveAcceptBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 14, letterSpacing: 0.5 },
 
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'center', alignItems: 'center', padding: 20 },
   modalCard: { width: '100%', maxWidth: 360, borderRadius: 20, padding: 24, alignItems: 'center' },
   modalTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 6 },
   modalDesc: { fontSize: 14, textAlign: 'center', lineHeight: 20, marginBottom: 20 },
   modalBtn: { backgroundColor: colors.primary, paddingVertical: 12, paddingHorizontal: 30, borderRadius: 12 },
-  modalBtnText: { color: 'white', fontWeight: 'bold', fontSize: 14 }
+  modalBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 14 }
 }));

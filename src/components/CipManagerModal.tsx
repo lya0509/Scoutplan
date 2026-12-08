@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { colors } from '../theme/colors';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, ScrollView, Modal, ActivityIndicator } from 'react-native';
 import { X, Plus, Flag, ChevronLeft, CheckSquare, Square, ShieldCheck } from 'lucide-react-native';
 import { useAuth } from '../context/AuthContext';
@@ -159,7 +160,7 @@ export default function CipManagerModal({ visible, onClose, members }: Props) {
         <NewCipForm onCancel={() => setShowForm(false)} onCreated={() => { setShowForm(false); load(); }} />
       ) : (
         <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor }]} onPress={() => setShowForm(true)} accessibilityRole="button">
-          <Plus size={18} color="#fff" />
+          <Plus size={18} color={colors.onPrimary} />
           <Text style={styles.primaryText}>Nuevo CIP</Text>
         </TouchableOpacity>
       )}
@@ -281,7 +282,7 @@ function NewCipForm({ onCancel, onCreated }: { onCancel: () => void; onCreated: 
           <Text style={{ color: theme.subText, fontWeight: '700' }}>Cancelar</Text>
         </TouchableOpacity>
         <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor, flex: 2 }]} onPress={save} disabled={saving}>
-          {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>Crear CIP</Text>}
+          {saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.primaryText}>Crear CIP</Text>}
         </TouchableOpacity>
       </View>
     </View>

@@ -403,8 +403,8 @@ export default function CertificateUploadScreen({ route, navigation }: any) {
               }}
               onPress={() => setViewMode('grid')}
             >
-              <LayoutGrid size={15} color={viewMode === 'grid' ? 'white' : (isDarkMode ? '#a1a1aa' : '#64748b')} />
-              <Text style={{ fontSize: 12, fontWeight: 'bold', color: viewMode === 'grid' ? 'white' : (isDarkMode ? '#a1a1aa' : '#64748b') }}>
+              <LayoutGrid size={15} color={viewMode === 'grid' ? colors.onPrimary : (isDarkMode ? '#a1a1aa' : '#64748b')} />
+              <Text style={{ fontSize: 12, fontWeight: 'bold', color: viewMode === 'grid' ? colors.onPrimary : (isDarkMode ? '#a1a1aa' : '#64748b') }}>
                 Cuadrícula
               </Text>
             </TouchableOpacity>
@@ -421,8 +421,8 @@ export default function CertificateUploadScreen({ route, navigation }: any) {
               }}
               onPress={() => setViewMode('list')}
             >
-              <List size={15} color={viewMode === 'list' ? 'white' : (isDarkMode ? '#a1a1aa' : '#64748b')} />
-              <Text style={{ fontSize: 12, fontWeight: 'bold', color: viewMode === 'list' ? 'white' : (isDarkMode ? '#a1a1aa' : '#64748b') }}>
+              <List size={15} color={viewMode === 'list' ? colors.onPrimary : (isDarkMode ? '#a1a1aa' : '#64748b')} />
+              <Text style={{ fontSize: 12, fontWeight: 'bold', color: viewMode === 'list' ? colors.onPrimary : (isDarkMode ? '#a1a1aa' : '#64748b') }}>
                 Lista
               </Text>
             </TouchableOpacity>
@@ -789,7 +789,7 @@ export default function CertificateUploadScreen({ route, navigation }: any) {
                     <Text style={[
                       modalStyles.chipBtnText,
                       { color: theme.subText },
-                      category === cat.id && { color: 'white', fontWeight: 'bold' }
+                      category === cat.id && { color: colors.onPrimary, fontWeight: 'bold' }
                     ]}>
                       {cat.name}
                     </Text>
@@ -814,7 +814,7 @@ export default function CertificateUploadScreen({ route, navigation }: any) {
                         <Text style={[
                           modalStyles.chipBtnText,
                           { color: theme.subText },
-                          area === a.id && { color: 'white', fontWeight: 'bold' }
+                          area === a.id && { color: colors.onPrimary, fontWeight: 'bold' }
                         ]}>
                           {a.name}
                         </Text>
@@ -871,7 +871,7 @@ export default function CertificateUploadScreen({ route, navigation }: any) {
                           <Text style={[
                             modalStyles.itemPillText,
                             { color: theme.subText },
-                            title === item && { color: 'white', fontWeight: 'bold' }
+                            title === item && { color: colors.onPrimary, fontWeight: 'bold' }
                           ]}>
                             {item}
                           </Text>
@@ -925,7 +925,7 @@ export default function CertificateUploadScreen({ route, navigation }: any) {
                         <Text style={[
                           modalStyles.itemPillText,
                           { color: theme.subText },
-                          title === prog && { color: 'white', fontWeight: 'bold' }
+                          title === prog && { color: colors.onPrimary, fontWeight: 'bold' }
                         ]}>
                           {prog}
                         </Text>
@@ -952,7 +952,7 @@ export default function CertificateUploadScreen({ route, navigation }: any) {
                         <Text style={[
                           modalStyles.itemPillText,
                           { color: theme.subText },
-                          title === item && { color: 'white', fontWeight: 'bold' }
+                          title === item && { color: colors.onPrimary, fontWeight: 'bold' }
                         ]}>
                           {item}
                         </Text>
@@ -979,7 +979,7 @@ export default function CertificateUploadScreen({ route, navigation }: any) {
                         <Text style={[
                           modalStyles.itemPillText,
                           { color: theme.subText },
-                          title === curso && { color: 'white', fontWeight: 'bold' }
+                          title === curso && { color: colors.onPrimary, fontWeight: 'bold' }
                         ]}>
                           {curso}
                         </Text>
@@ -1143,7 +1143,7 @@ export default function CertificateUploadScreen({ route, navigation }: any) {
                 activeOpacity={0.8}
               >
                 <View style={{ width: 22, height: 22, borderRadius: 8, backgroundColor: syncWithCurriculum ? colors.primary : 'transparent', borderWidth: 1.5, borderColor: syncWithCurriculum ? colors.primary : theme.subText, justifyContent: 'center', alignItems: 'center', marginRight: 10 }}>
-                  {syncWithCurriculum && <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 12 }}>✓</Text>}
+                  {syncWithCurriculum && <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12 }}>✓</Text>}
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontSize: 13, fontWeight: 'bold', color: theme.text }}>
@@ -1274,28 +1274,28 @@ const styles = liveStyles(() => StyleSheet.create({
     paddingHorizontal: 16,
     borderRadius: 12,
   },
-  uploadBtnText: { color: 'white', fontWeight: 'bold', fontSize: 14 },
+  uploadBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 14 },
 
   filterSection: { paddingVertical: 10 },
   filterScroll: { paddingHorizontal: 16, gap: 8 },
   filterChip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20, backgroundColor: '#e2e8f0' },
   filterChipActive: { backgroundColor: colors.primary },
   filterChipText: { fontSize: 12, fontWeight: '600', color: '#475569' },
-  filterChipTextActive: { color: 'white', fontWeight: 'bold' },
+  filterChipTextActive: { color: colors.onPrimary, fontWeight: 'bold' },
 
   certCard: { borderRadius: 16, padding: 18, marginBottom: 14, borderWidth: 1, elevation: 2 },
   certCardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   catBadgeRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 6 },
-  catBadgeText: { fontSize: 12, fontWeight: 'bold', color: '#ffffff', backgroundColor: colors.primary, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8 },
+  catBadgeText: { fontSize: 12, fontWeight: 'bold', color: colors.onPrimary, backgroundColor: colors.primary, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8 },
   levelBadge: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8 },
-  levelBadgeText: { color: 'white', fontSize: 12, fontWeight: 'bold' },
+  levelBadgeText: { color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' },
   certTitle: { fontSize: 16, fontWeight: 'bold', marginTop: 2 },
   certArea: { fontSize: 12, marginTop: 4 },
   actionIconBtn: { padding: 8, backgroundColor: 'rgba(0,0,0,0.04)', borderRadius: 20 },
   imagePreviewWrapper: { marginTop: 14, borderRadius: 12, overflow: 'hidden', height: 160, position: 'relative' },
   previewImage: { width: '100%', height: '100%' },
   zoomHintOverlay: { position: 'absolute', bottom: 8, right: 8, backgroundColor: 'rgba(0,0,0,0.7)', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 },
-  zoomHintText: { color: 'white', fontSize: 12, fontWeight: 'bold' },
+  zoomHintText: { color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' },
 
   emptyCard: { borderRadius: 16, padding: 36, alignItems: 'center', borderWidth: 1, marginTop: 20 },
   emptyTitle: { fontSize: 17, fontWeight: 'bold', marginBottom: 6 },
@@ -1337,7 +1337,7 @@ const viewerStyles = liveStyles(() => StyleSheet.create({
   noImageCard: { height: 150, justifyContent: 'center', alignItems: 'center' },
   btnActionRow: { flexDirection: 'row', gap: 10, marginTop: 12, marginBottom: 20 },
   downloadBtn: { flex: 1, backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 14, borderRadius: 16 },
-  downloadBtnText: { color: 'white', fontWeight: 'bold', fontSize: 15 },
+  downloadBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 15 },
   deleteActionBtn: { backgroundColor: '#fee2e2', paddingHorizontal: 16, paddingVertical: 14, borderRadius: 16, justifyContent: 'center', alignItems: 'center' }
 }));
 
@@ -1361,5 +1361,5 @@ const modalStyles = liveStyles(() => StyleSheet.create({
   previewText: { fontSize: 12, fontWeight: 'bold', marginBottom: 4 },
   previewImg: { width: '100%', height: 120, borderRadius: 8 },
   saveSubmitBtn: { backgroundColor: colors.primary, paddingVertical: 16, borderRadius: 16, alignItems: 'center', marginTop: 24, marginBottom: 30 },
-  saveSubmitText: { color: 'white', fontWeight: 'bold', fontSize: 15 }
+  saveSubmitText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 15 }
 }));

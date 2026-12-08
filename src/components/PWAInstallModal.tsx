@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { colors } from '../theme/colors';
 import {
   View,
   Text,
@@ -123,7 +124,7 @@ export function PWAInstallModal({ visible, onClose }: Props) {
                     onPress={handleNativeInstall}
                     activeOpacity={0.85}
                   >
-                    <Download size={20} color="#ffffff" style={{ marginRight: 8 }} />
+                    <Download size={20} color={colors.onPrimary} style={{ marginRight: 8 }} />
                     <Text style={styles.primaryInstallBtnText}>Instalar Aplicación Ahora (1-Clic)</Text>
                   </TouchableOpacity>
                 ) : isIOS ? (

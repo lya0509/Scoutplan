@@ -347,5 +347,5 @@ const styles = liveStyles(() => StyleSheet.create({
   fullItem: { flexBasis: '100%' },
   saveBtn: { backgroundColor: '#10b981', paddingVertical: 14, borderRadius: 16, alignItems: 'center' },
   exportBtn: { backgroundColor: colors.primary, paddingVertical: 14, borderRadius: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  btnText: { color: 'white', fontWeight: 'bold', fontSize: 14 },
+  btnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 14 },
 }));

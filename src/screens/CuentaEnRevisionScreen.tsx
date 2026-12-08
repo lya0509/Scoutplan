@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { colors } from '../theme/colors';
 import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView } from 'react-native';
 import { Hourglass, RefreshCw, LogOut, XCircle } from 'lucide-react-native';
 import { useAuth } from '../context/AuthContext';
@@ -56,7 +57,7 @@ export default function CuentaEnRevisionScreen() {
         </View>
 
         <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor }]} onPress={check} disabled={checking} accessibilityRole="button">
-          {checking ? <ActivityIndicator color="#fff" /> : <RefreshCw size={18} color="#fff" />}
+          {checking ? <ActivityIndicator color={colors.onPrimary} /> : <RefreshCw size={18} color={colors.onPrimary} />}
           <Text style={styles.primaryText}>{checking ? 'Revisando…' : 'Ya me aprobaron, revisar de nuevo'}</Text>
         </TouchableOpacity>
 

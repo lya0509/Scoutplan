@@ -39,10 +39,10 @@ export const MOTION = {
 /** Zona mínima que se puede tocar. */
 export const TOUCH_MIN = 44;
 
-/** Color de acento de partida por rama. Son los colores oficiales, oscurecidos lo justo
- *  para que la letra blanca sobre el botón se lea. */
+/** Color de acento de partida por rama. Tropa, Comunidad y Clan van oscurecidos lo justo para
+ *  que la letra blanca se lea; Manada es amarillo y lleva letra oscura (ver `onColor`). */
 export const RAMA_ACCENTS: Record<string, string> = {
-  manada: '#a85d00', // ámbar oscuro: el amarillo oficial (#ffb300) no deja leer la letra blanca
+  manada: '#ffb300', // amarillo oficial (decidido por el dueño 2026-11-17): lleva letra oscura (onColor)
   tropa: '#2e7d32',
   comunidad: '#1565c0',
   clan: '#d32f2f',

@@ -266,8 +266,8 @@ export default function DocumentosScreen({ navigation, route }: any) {
           <View style={styles.headerIconCircle}>
             <BookOpen size={28} color="#ffffff" />
           </View>
-          <Text style={styles.headerTitle}>Biblioteca y Documentos Scout</Text>
-          <Text style={styles.headerSubtitle}>
+          <Text style={[styles.headerTitle, { color: isDarkMode ? '#ffffff' : theme.onPrimary }]}>Biblioteca y Documentos Scout</Text>
+          <Text style={[styles.headerSubtitle, { color: isDarkMode ? 'rgba(255,255,255,0.85)' : theme.onPrimary }]}>
             Consulta y descarga todas las Guías de Insignias, Manuales de Campismo y Reglamentos Oficiales de la ASV.
           </Text>
         </View>
@@ -310,7 +310,7 @@ export default function DocumentosScreen({ navigation, route }: any) {
                   accessibilityRole="button"
                   style={[styles.offlinePanelBtn, { backgroundColor: bulk ? (isDarkMode ? '#3f3f46' : '#e5e7eb') : primaryColor }]}
                 >
-                  <Text style={{ fontSize: 12, fontWeight: '800', color: bulk ? theme.text : '#ffffff' }}>
+                  <Text style={{ fontSize: 12, fontWeight: '800', color: bulk ? theme.text : theme.onPrimary }}>
                     {bulk ? 'Detener' : offlineCount >= allPdfUrls.length ? 'Actualizar' : 'Descargar todas'}
                   </Text>
                 </TouchableOpacity>
@@ -351,7 +351,7 @@ export default function DocumentosScreen({ navigation, route }: any) {
             activeOpacity={0.8}
           >
             <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.primary, justifyContent: 'center', alignItems: 'center' }}>
-              <Award size={24} color="#ffffff" />
+              <Award size={24} color={colors.onPrimary} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={{ fontSize: 15, fontWeight: '800', color: isDarkMode ? colors.accentText : colors.accentText }}>
@@ -396,7 +396,7 @@ export default function DocumentosScreen({ navigation, route }: any) {
                   style={[
                     styles.categoryPillText,
                     {
-                      color: isSelected ? '#ffffff' : theme.text,
+                      color: isSelected ? theme.onPrimary : theme.text,
                       fontWeight: isSelected ? 'bold' : '500',
                     },
                   ]}
@@ -467,7 +467,7 @@ export default function DocumentosScreen({ navigation, route }: any) {
                       style={[
                         styles.categoryPillText,
                         {
-                          color: isSubSelected ? '#ffffff' : theme.text,
+                          color: isSubSelected ? theme.onPrimary : theme.text,
                           fontWeight: isSubSelected ? '700' : '500',
                           fontSize: 12,
                         },
@@ -549,8 +549,8 @@ export default function DocumentosScreen({ navigation, route }: any) {
                       onPress={() => handleDownloadSpecialty(spec)}
                       activeOpacity={0.8}
                     >
-                      <Download size={16} color="#ffffff" style={{ marginRight: 6 }} />
-                      <Text style={styles.downloadBtnText}>Descargar PDF</Text>
+                      <Download size={16} color={colors.onPrimary} style={{ marginRight: 6 }} />
+                      <Text style={[styles.downloadBtnText, { color: theme.onPrimary }]}>Descargar PDF</Text>
                     </TouchableOpacity>
                   </View>
                   {renderOfflineToggle(spec.pdfUrl)}
@@ -634,8 +634,8 @@ export default function DocumentosScreen({ navigation, route }: any) {
                     onPress={() => handleDownloadDoc(doc)}
                     activeOpacity={0.8}
                   >
-                    <Download size={16} color="#ffffff" style={{ marginRight: 6 }} />
-                    <Text style={styles.downloadBtnText}>Descargar PDF</Text>
+                    <Download size={16} color={colors.onPrimary} style={{ marginRight: 6 }} />
+                    <Text style={[styles.downloadBtnText, { color: theme.onPrimary }]}>Descargar PDF</Text>
                   </TouchableOpacity>
                 </View>
                 {renderOfflineToggle(doc.pdfUrl)}
@@ -698,7 +698,7 @@ export default function DocumentosScreen({ navigation, route }: any) {
                   if (selectedDoc) handleDownloadDoc(selectedDoc);
                 }}
               >
-                <Download size={16} color="#ffffff" style={{ marginRight: 6 }} />
+                <Download size={16} color={colors.onPrimary} style={{ marginRight: 6 }} />
                 <Text style={styles.viewerActionPrimaryText}>Descargar a tu Dispositivo</Text>
               </TouchableOpacity>
             </View>

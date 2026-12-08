@@ -524,7 +524,7 @@ const styles = liveStyles(() => StyleSheet.create({
   avatarRow: { flexDirection: 'row', alignItems: 'center' },
   scoutName: { fontSize: 20, fontWeight: 'bold' },
   badgePill: { backgroundColor: colors.primary, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 12, alignSelf: 'flex-start', marginVertical: 4 },
-  badgePillText: { color: 'white', fontSize: 12, fontWeight: 'bold' },
+  badgePillText: { color: colors.onPrimary, fontSize: 12, fontWeight: 'bold' },
   scoutSub: { fontSize: 13 },
   infoDivider: { height: 1, marginVertical: 16 },
   detailsGrid: { marginTop: 12 },
@@ -569,7 +569,7 @@ const viewerStyles = liveStyles(() => StyleSheet.create({
   noImageCard: { height: 150, justifyContent: 'center', alignItems: 'center' },
   btnActionRow: { flexDirection: 'row', gap: 10, marginTop: 12, marginBottom: 20 },
   downloadBtn: { flex: 1, backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 14, borderRadius: 16 },
-  downloadBtnText: { color: 'white', fontWeight: 'bold', fontSize: 15 },
+  downloadBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 15 },
   deleteActionBtn: { backgroundColor: '#fee2e2', paddingHorizontal: 16, paddingVertical: 14, borderRadius: 16, justifyContent: 'center', alignItems: 'center' }
 }));
 

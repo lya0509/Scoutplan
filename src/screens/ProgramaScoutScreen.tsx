@@ -394,7 +394,7 @@ export default function ProgramaScoutScreen({ navigation }: any) {
               style={[styles.createBtn, { backgroundColor: primaryColor }]}
               onPress={handleOpenNewProgramModal}
             >
-              <Plus size={16} color="#ffffff" style={{ marginRight: 4 }} />
+              <Plus size={16} color={colors.onPrimary} style={{ marginRight: 4 }} />
               <Text style={styles.createBtnText}>Nuevo Programa</Text>
             </TouchableOpacity>
           )}
@@ -436,7 +436,7 @@ export default function ProgramaScoutScreen({ navigation }: any) {
                   <Text
                     style={[
                       styles.unitTabChipText,
-                      selectedUnitFilter === tab.id ? { color: '#ffffff', fontWeight: 'bold' } : { color: theme.text }
+                      selectedUnitFilter === tab.id ? { color: colors.onPrimary, fontWeight: 'bold' } : { color: theme.text }
                     ]}
                   >
                     {tab.label}
@@ -501,7 +501,7 @@ export default function ProgramaScoutScreen({ navigation }: any) {
               <Text
                 style={[
                   styles.unitTabChipText,
-                  statusFilter === 'todos' ? { color: '#ffffff', fontWeight: 'bold' } : { color: theme.text }
+                  statusFilter === 'todos' ? { color: colors.onPrimary, fontWeight: 'bold' } : { color: theme.text }
                 ]}
               >
                 Todos ({unitFilteredProgramas.length})
@@ -537,8 +537,8 @@ export default function ProgramaScoutScreen({ navigation }: any) {
                 style={[styles.emptyCreateBtn, { backgroundColor: primaryColor }]}
                 onPress={() => navigation.navigate('ProgramaScoutEditor')}
               >
-                <Plus size={16} color="#ffffff" style={{ marginRight: 6 }} />
-                <Text style={{ color: '#ffffff', fontWeight: 'bold' }}>Crear Programa Ahora</Text>
+                <Plus size={16} color={colors.onPrimary} style={{ marginRight: 6 }} />
+                <Text style={{ color: colors.onPrimary, fontWeight: 'bold' }}>Crear Programa Ahora</Text>
               </TouchableOpacity>
             )}
           </View>
@@ -643,8 +643,8 @@ export default function ProgramaScoutScreen({ navigation }: any) {
                       style={[styles.actionBtn, { backgroundColor: primaryColor }]}
                       onPress={() => setPreviewPrograma(item)}
                     >
-                      <Eye size={14} color="#ffffff" style={{ marginRight: 6 }} />
-                      <Text style={[styles.actionBtnText, { color: '#ffffff' }]}>Ver PDF</Text>
+                      <Eye size={14} color={colors.onPrimary} style={{ marginRight: 6 }} />
+                      <Text style={[styles.actionBtnText, { color: colors.onPrimary }]}>Ver PDF</Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity
@@ -783,7 +783,7 @@ export default function ProgramaScoutScreen({ navigation }: any) {
                   activeOpacity={0.8}
                 >
                   <View style={[styles.choiceIconBadge, { backgroundColor: colors.primary }]}>
-                    <Sparkles size={22} color="#ffffff" />
+                    <Sparkles size={22} color={colors.onPrimary} />
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.choiceCardTitle, { color: isDarkMode ? colors.accentText : colors.accentText }]}>
@@ -875,7 +875,7 @@ export default function ProgramaScoutScreen({ navigation }: any) {
                           style={[styles.createBtn, { backgroundColor: colors.primary, marginTop: 18 }]}
                           onPress={handleChooseExtraordinary}
                         >
-                          <Sparkles size={16} color="#ffffff" style={{ marginRight: 6 }} />
+                          <Sparkles size={16} color={colors.onPrimary} style={{ marginRight: 6 }} />
                           <Text style={styles.createBtnText}>Crear Actividad Extraordinaria</Text>
                         </TouchableOpacity>
                       </View>
@@ -922,7 +922,7 @@ export default function ProgramaScoutScreen({ navigation }: any) {
                               </Text>
                             </View>
                             <View style={[styles.selectActBtn, { backgroundColor: primaryColor }]}>
-                              <Text style={{ color: '#ffffff', fontWeight: 'bold', fontSize: 12 }}>Elaborar →</Text>
+                              <Text style={{ color: colors.onPrimary, fontWeight: 'bold', fontSize: 12 }}>Elaborar →</Text>
                             </View>
                           </TouchableOpacity>
                         ))}

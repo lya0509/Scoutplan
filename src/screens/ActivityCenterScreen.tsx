@@ -169,7 +169,7 @@ export default function ActivityCenterScreen({ navigation }: any) {
               <Text style={[
                 styles.chipText,
                 { color: theme.subText },
-                selectedSubArea === area && { color: 'white', fontWeight: 'bold' }
+                selectedSubArea === area && { color: colors.onPrimary, fontWeight: 'bold' }
               ]}>
                 {area === 'TODAS' ? 'TODAS LAS CATEGORÍAS' : area}
               </Text>
@@ -201,7 +201,7 @@ export default function ActivityCenterScreen({ navigation }: any) {
                   styles.badgeTag, 
                   { backgroundColor: activeTab === 'basicas' ? '#16a34a' : colors.primary }
                 ]}>
-                  <Bookmark size={12} color="white" style={{ marginRight: 4 }} />
+                  <Bookmark size={12} color={colors.onPrimary} style={{ marginRight: 4 }} />
                   <Text style={styles.badgeTagText}>
                     {activeTab === 'basicas' ? 'BÁSICA' : 'OPCIONAL'}
                   </Text>
@@ -247,7 +247,7 @@ const styles = liveStyles(() => StyleSheet.create({
   tabBtn: { flex: 1, paddingVertical: 10, borderRadius: 12, alignItems: 'center' },
   tabBtnActive: { backgroundColor: colors.primary },
   tabText: { fontSize: 14, fontWeight: '600', color: '#64748b' },
-  tabTextActive: { color: '#ffffff', fontWeight: 'bold' },
+  tabTextActive: { color: colors.onPrimary, fontWeight: 'bold' },
 
   searchWrapper: {
     flexDirection: 'row',
