@@ -63,6 +63,10 @@ const PLAN = {
     [`scouter-revision?scoutId=${PROFILES.scout.id}&stageId=expedicionario&scoutName=Joven%20Prueba`, /Editar requisitos/],
     [`scouter-revision?scoutId=${PROFILES.scout.id}&stageId=descubridor&scoutName=Joven%20Prueba`, /Etapa bloqueada/],
   ],
+  // Manada: acento amarillo con letra oscura. Se mide el contraste también en modo claro.
+  lobato: SCOUT_ROUTES
+    .filter(([r]) => !/plan-trimestral|catalogo\?/.test(r))
+    .map(([r, re]) => [r, r === 'inicio' ? /¡Hola, Lobato/ : r === 'etapa/expedicionario' ? /Expedicionario|Etapa/ : re]),
   jefe_grupo: [
     ['jefe-grupo', /Panel Jefe de Grupo/],
     ['administracion', /Roles|Miembros|Administración/i],
@@ -121,7 +125,9 @@ const bad = (m) => { console.log('  ✘', m); results.push(['fail', m]); fails++
 
 async function newContext(browser, profile, { dark = false, expired = false, userDataDir } = {}) {
   const STORAGE_KEY = supabaseStorageKey();
-  const opts = { viewport: { width: 400, height: 860 }, serviceWorkers: 'allow' };
+  // reducedMotion: las animaciones de entrada dejan el texto medio transparente un instante y la
+  // medición de contraste lo contaba como ilegible; con «menos movimiento» la app no anima.
+  const opts = { viewport: { width: 400, height: 860 }, serviceWorkers: 'allow', reducedMotion: 'reduce' };
   const context = userDataDir
     ? await chromium.launchPersistentContext(userDataDir, { executablePath: findChromium(), headless: true, ...opts })
     : await browser.newContext(opts);
@@ -186,10 +192,11 @@ async function checkRoutes(browser, role, base) {
       if (!st.found) bad(`${label}: no apareció ${expect}`);
       else if (st.spinners) bad(`${label}: se queda cargando (${st.spinners} rueda(s) tras ${st.ms} ms)`);
       else if (errors.length) bad(`${label}: error de JavaScript: ${errors[0]}`);
-      else if (dark) {
+      else if (dark || role === 'lobato') {
         const low = (await page.evaluate(contrastAudit)).filter(i => i.ratio < 3);
-        if (low.length) bad(`${label}: ${low.length} texto(s) ilegibles en modo oscuro, p. ej. «${low[0].text}» (contraste ${low[0].ratio.toFixed(2)})`);
+        if (low.length) bad(`${label}: ${low.length} texto(s) ilegibles en modo ${dark ? 'oscuro' : 'claro'}, p. ej. «${low[0].text}» (contraste ${low[0].ratio.toFixed(2)})`);
         else ok(`${label} (${st.ms} ms, contraste OK)`);
+        if (low.length && process.env.E2E_CONTRASTE) for (const i of low) console.log(`      · «${i.text}» ${i.ratio.toFixed(2)} ${i.color} sobre ${i.bg}`);
       } else ok(`${label} (${st.ms} ms)`);
       if (results[results.length - 1][0] === 'fail') await shot(page, `${role}-${dark ? 'oscuro' : 'claro'}-${route}`);
     }
@@ -260,7 +267,7 @@ async function checkProgramaEditor(browser, base) {
     // Fecha: abrir el calendario y elegir «Próx. Sábado»
     await page.getByText(/^(\d{4}-\d{2}-\d{2}|Seleccionar fecha\.\.\.)$/).first().click();
     await page.getByText('Seleccionar Fecha', { exact: true }).waitFor({ timeout: 5000 });
-    await page.getByText('⚜️ Próx. Sábado').click();
+    await page.getByText('Próx. Sábado').click();
     const d = new Date(); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7));
     const sat = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     await page.getByText(sat, { exact: true }).first().waitFor({ timeout: 5000 })

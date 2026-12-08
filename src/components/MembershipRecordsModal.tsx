@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { colors } from '../theme/colors';
 import {
   View,
   Text,
@@ -171,7 +172,7 @@ export function MembershipRecordsModal({ visible, onClose, member, mode }: Props
                 onPress={() => setShowForm(true)}
                 accessibilityRole="button"
               >
-                <Receipt size={18} color="#fff" />
+                <Receipt size={18} color={colors.onPrimary} />
                 <Text style={styles.primaryBtnText}>Subir comprobante de pago</Text>
               </TouchableOpacity>
             )}
@@ -242,7 +243,7 @@ export function MembershipRecordsModal({ visible, onClose, member, mode }: Props
                     <Text style={[styles.secondaryBtnText, { color: theme.text }]}>Cancelar</Text>
                   </TouchableOpacity>
                   <TouchableOpacity style={[styles.saveBtn, { backgroundColor: primaryColor }]} onPress={handleSave} disabled={saving}>
-                    {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryBtnText}>Guardar comprobante</Text>}
+                    {saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.primaryBtnText}>Guardar comprobante</Text>}
                   </TouchableOpacity>
                 </View>
               </View>
@@ -353,18 +354,18 @@ const styles = StyleSheet.create({
   closeBtn: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   primaryBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, minHeight: 46 },
   primaryBtnText: { color: '#fff', fontWeight: '700', fontSize: 14.5 },
-  form: { borderRadius: 14, borderWidth: 1, padding: 14 },
+  form: { borderRadius: 16, borderWidth: 1, padding: 14 },
   label: { fontSize: 12, fontWeight: '800', letterSpacing: 0.3, marginBottom: 6 },
-  input: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14 },
+  input: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14 },
   chip: { borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 8, minHeight: 40, justifyContent: 'center' },
   pickBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderWidth: 1.5, borderStyle: 'dashed', borderRadius: 12, minHeight: 56, marginBottom: 12 },
-  preview: { width: '100%', height: 180, borderRadius: 10, borderWidth: 1, backgroundColor: '#00000010' },
+  preview: { width: '100%', height: 180, borderRadius: 12, borderWidth: 1, backgroundColor: '#00000010' },
   formActions: { flexDirection: 'row', gap: 10, marginTop: 14 },
   secondaryBtn: { flex: 1, borderWidth: 1, borderRadius: 12, alignItems: 'center', justifyContent: 'center', minHeight: 44 },
   secondaryBtnText: { fontWeight: '700', fontSize: 14 },
   saveBtn: { flex: 2, borderRadius: 12, alignItems: 'center', justifyContent: 'center', minHeight: 44 },
-  empty: { borderWidth: 1, borderStyle: 'dashed', borderRadius: 14, padding: 18, alignItems: 'center', gap: 8 },
-  yearCard: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 10 },
+  empty: { borderWidth: 1, borderStyle: 'dashed', borderRadius: 16, padding: 18, alignItems: 'center', gap: 8 },
+  yearCard: { borderWidth: 1, borderRadius: 16, padding: 14, gap: 10 },
   yearTitle: { fontSize: 18, fontWeight: '900' },
   histRow: { flexDirection: 'row', gap: 8, alignItems: 'flex-start' },
   receiptRow: { flexDirection: 'row', gap: 12, alignItems: 'center', borderRadius: 12, padding: 10 },

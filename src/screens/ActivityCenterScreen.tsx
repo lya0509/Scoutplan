@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { liveStyles } from '../theme/liveStyles';
 import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity } from 'react-native';
 import { colors } from '../theme/colors';
 import { Search, Moon, Sun, Bookmark, ArrowLeft } from 'lucide-react-native';
@@ -168,7 +169,7 @@ export default function ActivityCenterScreen({ navigation }: any) {
               <Text style={[
                 styles.chipText,
                 { color: theme.subText },
-                selectedSubArea === area && { color: 'white', fontWeight: 'bold' }
+                selectedSubArea === area && { color: colors.onPrimary, fontWeight: 'bold' }
               ]}>
                 {area === 'TODAS' ? 'TODAS LAS CATEGORÍAS' : area}
               </Text>
@@ -200,7 +201,7 @@ export default function ActivityCenterScreen({ navigation }: any) {
                   styles.badgeTag, 
                   { backgroundColor: activeTab === 'basicas' ? '#16a34a' : colors.primary }
                 ]}>
-                  <Bookmark size={12} color="white" style={{ marginRight: 4 }} />
+                  <Bookmark size={12} color={colors.onPrimary} style={{ marginRight: 4 }} />
                   <Text style={styles.badgeTagText}>
                     {activeTab === 'basicas' ? 'BÁSICA' : 'OPCIONAL'}
                   </Text>
@@ -223,7 +224,7 @@ export default function ActivityCenterScreen({ navigation }: any) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = liveStyles(() => StyleSheet.create({
   container: { flex: 1 },
   header: { padding: 18, borderBottomWidth: 1 },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },
@@ -243,10 +244,10 @@ const styles = StyleSheet.create({
   },
   
   tabsWrapper: { flexDirection: 'row', borderRadius: 12, padding: 4, marginBottom: 10 },
-  tabBtn: { flex: 1, paddingVertical: 10, borderRadius: 10, alignItems: 'center' },
+  tabBtn: { flex: 1, paddingVertical: 10, borderRadius: 12, alignItems: 'center' },
   tabBtnActive: { backgroundColor: colors.primary },
   tabText: { fontSize: 14, fontWeight: '600', color: '#64748b' },
-  tabTextActive: { color: '#ffffff', fontWeight: 'bold' },
+  tabTextActive: { color: colors.onPrimary, fontWeight: 'bold' },
 
   searchWrapper: {
     flexDirection: 'row',
@@ -261,7 +262,7 @@ const styles = StyleSheet.create({
   chipText: { fontSize: 12 },
 
   activityCard: {
-    borderRadius: 14,
+    borderRadius: 16,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
@@ -271,13 +272,13 @@ const styles = StyleSheet.create({
     elevation: 2
   },
   cardTopRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8, flexWrap: 'wrap' },
-  badgeTag: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6 },
+  badgeTag: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
   badgeTagText: { color: 'white', fontSize: 12, fontWeight: 'bold' },
   subAreaText: { fontSize: 12 },
   areaText: { fontSize: 12 },
   activityText: { fontSize: 15, fontWeight: '600', lineHeight: 22 },
 
-  emptyCard: { borderRadius: 14, padding: 30, alignItems: 'center', borderWidth: 1, marginTop: 20 },
+  emptyCard: { borderRadius: 16, padding: 30, alignItems: 'center', borderWidth: 1, marginTop: 20 },
   emptyTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 6 },
   emptyDesc: { fontSize: 13, textAlign: 'center' }
-});
+}));

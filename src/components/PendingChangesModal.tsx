@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { colors } from '../theme/colors';
 import { View, Text, StyleSheet, Modal, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
 import { X, RefreshCw, AlertTriangle, Clock, WifiOff, CheckCircle, Trash2 } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
@@ -202,8 +203,8 @@ export default function PendingChangesModal({ visible, onClose }: Props) {
                 style={[styles.primaryBtn, { backgroundColor: theme.primary, opacity: canSend ? 1 : 0.5 }]}
               >
                 {busy || status.syncing
-                  ? <ActivityIndicator size="small" color="#fff" />
-                  : <RefreshCw size={16} color="#fff" />}
+                  ? <ActivityIndicator size="small" color={colors.onPrimary} />
+                  : <RefreshCw size={16} color={colors.onPrimary} />}
                 <Text style={styles.primaryBtnText}>
                   {failed.length > 0 ? 'Reintentar todo' : 'Enviar ahora'}
                 </Text>
@@ -221,7 +222,7 @@ const styles = StyleSheet.create({
   card: { width: '100%', maxWidth: 460, borderRadius: 18, borderWidth: 1, overflow: 'hidden' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 14, borderBottomWidth: 1 },
   title: { fontSize: 17, fontWeight: '800' },
-  statusRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 16, marginTop: 14, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 10 },
+  statusRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 16, marginTop: 14, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 12 },
   statusText: { fontSize: 13, flexShrink: 1 },
   section: { fontSize: 12, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.4 },
   empty: { textAlign: 'center', fontSize: 14, paddingVertical: 24 },

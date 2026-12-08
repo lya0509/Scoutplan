@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
+import { colors } from '../theme/colors';
 import {
   View, Text, StyleSheet, TouchableOpacity, TextInput, ScrollView, Modal, ActivityIndicator, useWindowDimensions,
 } from 'react-native';
@@ -402,7 +403,7 @@ function EditPersonModal({ person, roles, canMove, groups, onClose, onSaved }: {
 
           {editable && (
             <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor, marginTop: 14 }]} onPress={() => save()} disabled={saving} accessibilityRole="button">
-              {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>Guardar cambios</Text>}
+              {saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.primaryText}>Guardar cambios</Text>}
             </TouchableOpacity>
           )}
         </View>
@@ -534,7 +535,7 @@ function GroupsTab({ groups, people, onChanged, onShowPeople, missingTable }: {
     <View style={{ gap: 12 }}>
       {!missingTable && !showForm && (
         <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor }]} onPress={() => setShowForm(true)} accessibilityRole="button">
-          <Plus size={18} color="#fff" />
+          <Plus size={18} color={colors.onPrimary} />
           <Text style={styles.primaryText}>Nuevo grupo</Text>
         </TouchableOpacity>
       )}
@@ -598,7 +599,7 @@ function GroupsTab({ groups, people, onChanged, onShowPeople, missingTable }: {
               <Text style={{ color: theme.subText, fontWeight: '700' }}>Cancelar</Text>
             </TouchableOpacity>
             <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor, flex: 2 }]} onPress={create} disabled={saving}>
-              {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>Crear grupo</Text>}
+              {saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.primaryText}>Crear grupo</Text>}
             </TouchableOpacity>
           </View>
         </View>
@@ -658,13 +659,13 @@ function GroupsTab({ groups, people, onChanged, onShowPeople, missingTable }: {
 
 const styles = StyleSheet.create({
   container: { padding: 16, gap: 12, paddingBottom: 48, maxWidth: 760, width: '100%', alignSelf: 'center' },
-  scope: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 14, padding: 14 },
+  scope: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 16, padding: 14 },
   scopeTitle: { fontSize: 15, fontWeight: '800' },
   scopeSub: { fontSize: 13, marginTop: 1 },
   warn: { flexDirection: 'row', gap: 10, borderWidth: 1, borderRadius: 12, padding: 12, alignItems: 'flex-start' },
   warnText: { flex: 1, fontSize: 13, lineHeight: 18 },
   tabs: { flexDirection: 'row', borderRadius: 12, padding: 4, gap: 4 },
-  tab: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderRadius: 9, minHeight: 40 },
+  tab: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderRadius: 12, minHeight: 40 },
   tabText: { fontSize: 14, fontWeight: '700' },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, minHeight: 46 },
   searchInput: { flex: 1, fontSize: 15, paddingVertical: 10 },
@@ -685,16 +686,16 @@ const styles = StyleSheet.create({
   sheetHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginBottom: 14 },
   sheetTitle: { fontSize: 17, fontWeight: '800' },
   close: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  note: { fontSize: 13, lineHeight: 18, borderRadius: 10, padding: 10 },
+  note: { fontSize: 13, lineHeight: 18, borderRadius: 12, padding: 10 },
   label: { fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.4, marginBottom: 6 },
   hint: { fontSize: 12.5, marginTop: 6, lineHeight: 17 },
   primary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, minHeight: 46, paddingHorizontal: 14 },
   primaryText: { color: '#fff', fontWeight: '700', fontSize: 15 },
   secondary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderRadius: 12, borderWidth: 1, minHeight: 46, paddingHorizontal: 14 },
-  card: { borderWidth: 1, borderRadius: 14, padding: 14 },
+  card: { borderWidth: 1, borderRadius: 16, padding: 14 },
   section: { fontSize: 12, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.4, marginTop: 4 },
-  input: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, minHeight: 44, fontSize: 15 },
+  input: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, minHeight: 44, fontSize: 15 },
   fixed: { fontSize: 15, fontWeight: '600' },
-  small: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, minHeight: 38 },
+  small: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, minHeight: 38 },
   smallText: { fontSize: 13, fontWeight: '600' },
 });

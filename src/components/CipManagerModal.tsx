@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { colors } from '../theme/colors';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, ScrollView, Modal, ActivityIndicator } from 'react-native';
 import { X, Plus, Flag, ChevronLeft, CheckSquare, Square, ShieldCheck } from 'lucide-react-native';
 import { useAuth } from '../context/AuthContext';
@@ -159,7 +160,7 @@ export default function CipManagerModal({ visible, onClose, members }: Props) {
         <NewCipForm onCancel={() => setShowForm(false)} onCreated={() => { setShowForm(false); load(); }} />
       ) : (
         <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor }]} onPress={() => setShowForm(true)} accessibilityRole="button">
-          <Plus size={18} color="#fff" />
+          <Plus size={18} color={colors.onPrimary} />
           <Text style={styles.primaryText}>Nuevo CIP</Text>
         </TouchableOpacity>
       )}
@@ -281,7 +282,7 @@ function NewCipForm({ onCancel, onCreated }: { onCancel: () => void; onCreated: 
           <Text style={{ color: theme.subText, fontWeight: '700' }}>Cancelar</Text>
         </TouchableOpacity>
         <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor, flex: 2 }]} onPress={save} disabled={saving}>
-          {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>Crear CIP</Text>}
+          {saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.primaryText}>Crear CIP</Text>}
         </TouchableOpacity>
       </View>
     </View>
@@ -345,15 +346,15 @@ const styles = StyleSheet.create({
   title: { flex: 1, fontSize: 18, fontWeight: '800' },
   close: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   tabs: { flexDirection: 'row', borderRadius: 12, padding: 4, gap: 4, margin: 16, marginBottom: 0 },
-  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 9, minHeight: 40 },
+  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 12, minHeight: 40 },
   tabText: { fontSize: 14, fontWeight: '700' },
   body: { padding: 16, paddingBottom: 48, maxWidth: 720, width: '100%', alignSelf: 'center' },
-  card: { borderWidth: 1, borderRadius: 14, padding: 14 },
+  card: { borderWidth: 1, borderRadius: 16, padding: 14 },
   cipName: { fontSize: 15, fontWeight: '800' },
   meta: { fontSize: 12.5, marginTop: 2, lineHeight: 17 },
   hint: { fontSize: 12.5, lineHeight: 17 },
   empty: { textAlign: 'center', marginTop: 20, fontSize: 14 },
-  warn: { fontSize: 13, lineHeight: 18, borderRadius: 10, padding: 12 },
+  warn: { fontSize: 13, lineHeight: 18, borderRadius: 12, padding: 12 },
   badge: { borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 },
   badgeText: { fontSize: 12, fontWeight: '700' },
   back: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 36 },
@@ -363,10 +364,10 @@ const styles = StyleSheet.create({
   primaryText: { color: '#fff', fontWeight: '700', fontSize: 15 },
   secondary: { alignItems: 'center', justifyContent: 'center', borderRadius: 12, borderWidth: 1, minHeight: 46, paddingHorizontal: 14 },
   label: { fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.4, marginTop: 8 },
-  input: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, minHeight: 44, fontSize: 15 },
+  input: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, minHeight: 44, fontSize: 15 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 13, minHeight: 36, justifyContent: 'center' },
   chipText: { fontSize: 13, fontWeight: '600' },
-  law: { flexDirection: 'row', gap: 8, alignItems: 'flex-start', borderWidth: 1, borderRadius: 10, padding: 10, marginTop: 6 },
+  law: { flexDirection: 'row', gap: 8, alignItems: 'flex-start', borderWidth: 1, borderRadius: 12, padding: 10, marginTop: 6 },
   lawText: { flex: 1, fontSize: 12.5, lineHeight: 17, fontStyle: 'italic' },
 });

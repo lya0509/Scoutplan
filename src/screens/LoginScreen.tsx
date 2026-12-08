@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { Btn, Enter, Notice, Shake } from '../components/ui';
+import { liveStyles } from '../theme/liveStyles';
 import {
   View,
   Text,
@@ -41,16 +43,22 @@ export default function LoginScreen({ navigation }: any) {
   const { width } = useWindowDimensions();
   const isWebLarge = width > 768;
 
+  // Error al ingresar: se muestra dentro del formulario, con una sacudida y los campos en rojo
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [shake, setShake] = useState(0);
+  const failLogin = (msg: string) => { setLoginError(msg); setShake(n => n + 1); };
+
   const handleLogin = async () => {
     const cleanEmail = (email || '').trim().toLowerCase();
     const cleanPassword = (password || '').trim();
 
     if (!cleanEmail || !cleanPassword) {
-      showAlert('Campos Requeridos', 'Por favor ingresa tu correo electrónico y tu contraseña.');
+      failLogin('Escribe tu correo y tu contraseña.');
       return;
     }
 
     setLoading(true);
+    setLoginError(null);
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
         email: cleanEmail,
@@ -60,9 +68,9 @@ export default function LoginScreen({ navigation }: any) {
       if (error) {
         setLoading(false);
         if (error.message.includes('Invalid login credentials')) {
-          showAlert('Credenciales Incorrectas', 'El correo o la contraseña ingresados no son válidos. Verifica tus datos o usa "¿Olvidaste tu contraseña?".');
+          failLogin('El correo o la contraseña no coinciden. Revísalos o usa «¿Olvidaste tu contraseña?».');
         } else {
-          showAlert('Error de Inicio de Sesión', error.message);
+          failLogin(error.message);
         }
         return;
       }
@@ -109,7 +117,7 @@ export default function LoginScreen({ navigation }: any) {
       borderColor: isDarkMode ? '#27272a' : '#e4e4e7',
     },
     title: {
-      color: isDarkMode ? '#ffffff' : '#1e1b4b',
+      color: isDarkMode ? '#ffffff' : colors.accentText,
     },
     inputBg: {
       backgroundColor: isDarkMode ? '#27272a' : '#f4f4f5',
@@ -135,7 +143,7 @@ export default function LoginScreen({ navigation }: any) {
         )}
       </TouchableOpacity>
 
-      <View style={[styles.container, dynamicStyles.container, isWebLarge && styles.webCard]}>
+      <Enter style={[styles.container, dynamicStyles.container, isWebLarge && styles.webCard]}>
         
         {/* LOGO VECTORIAL EXTRAÍDO DE TU IMAGEN */}
         <View style={styles.logoContainer}>
@@ -156,9 +164,9 @@ export default function LoginScreen({ navigation }: any) {
             onPress={clearRecoveryError}
             accessibilityRole="button"
             accessibilityLabel="Cerrar aviso"
-            style={[styles.verifyNotice, { backgroundColor: isDarkMode ? '#2a1215' : '#fef2f2', borderColor: isDarkMode ? '#7f1d1d' : '#fecaca' }]}
+            style={[styles.verifyNotice, { backgroundColor: theme.errSoft, borderColor: theme.errLine }]}
           >
-            <Text style={{ color: isDarkMode ? '#fca5a5' : '#991b1b', fontSize: 13, lineHeight: 19 }}>{recoveryError}</Text>
+            <Text style={{ color: theme.err, fontSize: 13, lineHeight: 19 }}>{recoveryError}</Text>
           </TouchableOpacity>
         )}
 
@@ -168,8 +176,8 @@ export default function LoginScreen({ navigation }: any) {
           try { pending = typeof window !== 'undefined' && !!window.sessionStorage.getItem('@pending_verify_id'); } catch {}
           if (!pending) return null;
           return (
-            <View style={[styles.verifyNotice, { backgroundColor: isDarkMode ? '#1e1b4b' : '#eff6ff', borderColor: isDarkMode ? '#3730a3' : '#bfdbfe' }]}>
-              <Text style={{ color: isDarkMode ? '#c7d2fe' : '#1e3a8a', fontSize: 13, lineHeight: 19 }}>
+            <View style={[styles.verifyNotice, { backgroundColor: theme.accentSoft, borderColor: theme.accentSoft }]}>
+              <Text style={{ color: theme.text, fontSize: 13, lineHeight: 19 }}>
                 Para verificar un carnet tienes que iniciar sesión con tu cuenta de la app. Al entrar verás el resultado.
               </Text>
             </View>
@@ -177,18 +185,19 @@ export default function LoginScreen({ navigation }: any) {
         })()}
 
         {/* FORMULARIO */}
-        <View style={styles.formContainer}>
+        <Shake trigger={shake} style={styles.formContainer}>
+          {loginError ? <Notice tone="err" style={{ marginBottom: 12 }}>{loginError}</Notice> : null}
           
           {/* Email Input */}
           <Text style={[styles.label, { color: isDarkMode ? '#e4e4e7' : '#4b5563' }]}>Correo Electrónico</Text>
-          <View style={[styles.inputWrapper, dynamicStyles.inputBg]}>
+          <View style={[styles.inputWrapper, dynamicStyles.inputBg, loginError ? { borderColor: theme.err } : null]}>
             <Mail size={18} color={isDarkMode ? '#a1a1aa' : '#71717a'} style={styles.inputIcon} />
             <TextInput
               style={[styles.input, { color: dynamicStyles.inputBg.color }]}
               placeholder="correo@ejemplo.com"
               placeholderTextColor={isDarkMode ? '#71717a' : '#a1a1aa'}
               value={email}
-              onChangeText={setEmail}
+              onChangeText={(t) => { setEmail(t); setLoginError(null); }}
               keyboardType="email-address"
               autoCapitalize="none"
             />
@@ -196,14 +205,14 @@ export default function LoginScreen({ navigation }: any) {
 
           {/* Password Input */}
           <Text style={[styles.label, { color: isDarkMode ? '#e4e4e7' : '#4b5563' }]}>Contraseña</Text>
-          <View style={[styles.inputWrapper, dynamicStyles.inputBg]}>
+          <View style={[styles.inputWrapper, dynamicStyles.inputBg, loginError ? { borderColor: theme.err } : null]}>
             <Lock size={18} color={isDarkMode ? '#a1a1aa' : '#71717a'} style={styles.inputIcon} />
             <TextInput
               style={[styles.input, { color: dynamicStyles.inputBg.color }]}
               placeholder="••••••••••••"
               placeholderTextColor={isDarkMode ? '#71717a' : '#a1a1aa'}
               value={password}
-              onChangeText={setPassword}
+              onChangeText={(t) => { setPassword(t); setLoginError(null); }}
               secureTextEntry={!showPassword}
             />
             <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={styles.eyeBtn}>
@@ -224,28 +233,22 @@ export default function LoginScreen({ navigation }: any) {
               setShowForgotModal(true);
             }}
           >
-            <Text style={[styles.forgotText, { color: theme.primary }]}>¿Olvidaste tu contraseña?</Text>
+            <Text style={[styles.forgotText, { color: theme.accentText }]}>¿Olvidaste tu contraseña?</Text>
           </TouchableOpacity>
 
           {/* Botón de Ingreso */}
-          <TouchableOpacity style={[styles.loginButton, { backgroundColor: theme.primary }]} onPress={handleLogin} disabled={loading}>
-            {loading ? (
-              <ActivityIndicator color="white" />
-            ) : (
-              <Text style={styles.loginButtonText}>Ingresar</Text>
-            )}
-          </TouchableOpacity>
-        </View>
+          <Btn label="Ingresar" block loading={loading} onPress={handleLogin} style={{ marginTop: 6 }} />
+        </Shake>
 
         {/* Footer */}
         <View style={styles.footerContainer}>
           <Text style={{ color: isDarkMode ? '#a1a1aa' : '#71717a', fontSize: 14 }}>¿No tienes cuenta? </Text>
           <TouchableOpacity onPress={() => navigation.navigate('Register')}>
-            <Text style={[styles.registerText, { color: theme.primary }]}>Regístrate aquí</Text>
+            <Text style={[styles.registerText, { color: theme.accentText }]}>Regístrate aquí</Text>
           </TouchableOpacity>
         </View>
 
-      </View>
+      </Enter>
 
       {/* MODAL PARA RESTABLECER CONTRASEÑA */}
       <Modal visible={showForgotModal} transparent animationType="fade">
@@ -254,7 +257,7 @@ export default function LoginScreen({ navigation }: any) {
             
             {resetSuccess ? (
               <View style={{ alignItems: 'center' }}>
-                <CheckCircle2 size={52} color="#10b981" />
+                <CheckCircle2 size={52} color={theme.ok} />
                 <Text style={[styles.modalTitle, { color: isDarkMode ? '#FFF' : '#1E293B' }]}>¡Correo Enviado!</Text>
                 <Text style={[styles.modalSub, { color: isDarkMode ? '#A1A1AA' : '#64748B' }]}>
                   Revisa tu bandeja de entrada o spam. Te enviamos las instrucciones para crear tu nueva clave.
@@ -268,7 +271,7 @@ export default function LoginScreen({ navigation }: any) {
               </View>
             ) : (
               <View style={{ width: '100%', alignItems: 'center' }}>
-                <KeyRound size={44} color={colors.primary} />
+                <KeyRound size={44} color={theme.accentText} />
                 <Text style={[styles.modalTitle, { color: isDarkMode ? '#FFF' : '#1E293B' }]}>Restablecer Contraseña</Text>
                 <Text style={[styles.modalSub, { color: isDarkMode ? '#A1A1AA' : '#64748B' }]}>
                   Ingresa tu correo electrónico asociado a tu cuenta para enviarte un enlace de recuperación.
@@ -315,7 +318,7 @@ export default function LoginScreen({ navigation }: any) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = liveStyles(() => StyleSheet.create({
   verifyNotice: { borderWidth: 1, borderRadius: 12, padding: 12, marginBottom: 16 },
   screenWrapper: {
     flex: 1,
@@ -417,7 +420,7 @@ const styles = StyleSheet.create({
     marginTop: -4
   },
   forgotText: {
-    color: colors.primary,
+    color: colors.accentText,
     fontSize: 13,
     fontWeight: '600'
   },
@@ -440,7 +443,7 @@ const styles = StyleSheet.create({
     marginTop: 24,
   },
   registerText: {
-    color: colors.primary,
+    color: colors.accentText,
     fontSize: 14,
     fontWeight: 'bold',
   },
@@ -494,7 +497,7 @@ const styles = StyleSheet.create({
   modalCancelBtn: {
     flex: 1,
     paddingVertical: 12,
-    borderRadius: 10,
+    borderRadius: 12,
     backgroundColor: '#E2E8F0',
     alignItems: 'center',
     marginRight: 8
@@ -507,7 +510,7 @@ const styles = StyleSheet.create({
   modalSendBtn: {
     flex: 1,
     paddingVertical: 12,
-    borderRadius: 10,
+    borderRadius: 12,
     backgroundColor: colors.primary,
     alignItems: 'center'
   },
@@ -520,7 +523,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     paddingVertical: 12,
     paddingHorizontal: 28,
-    borderRadius: 10,
+    borderRadius: 12,
     marginTop: 16
   },
   modalConfirmText: {
@@ -543,4 +546,4 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '700'
   }
-});
+}));

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { colors } from '../theme/colors';
 import {
   View,
   Text,
@@ -202,7 +203,7 @@ export function ActividadesPersonalesModal({
               <View style={{ marginTop: 14 }}>
                 {!showForm ? (
                   <TouchableOpacity style={[styles.addBtn, { backgroundColor: primaryColor }]} onPress={() => setShowForm(true)} activeOpacity={0.85}>
-                    <Plus size={18} color="#fff" />
+                    <Plus size={18} color={colors.onPrimary} />
                     <Text style={styles.addBtnText}>Agregar actividad</Text>
                   </TouchableOpacity>
                 ) : (
@@ -330,9 +331,9 @@ const styles = StyleSheet.create({
   bar: { height: '100%', borderRadius: 4 },
   addBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 12, borderRadius: 12, minHeight: 44 },
   addBtnText: { color: '#fff', fontWeight: '700', fontSize: 15 },
-  form: { borderRadius: 14, borderWidth: 1, padding: 14 },
+  form: { borderRadius: 16, borderWidth: 1, padding: 14 },
   label: { fontSize: 12, fontWeight: '800', letterSpacing: 0.3, marginBottom: 6 },
-  input: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14 },
+  input: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14 },
   textArea: { minHeight: 80, textAlignVertical: 'top' },
   formActions: { flexDirection: 'row', gap: 10, marginTop: 14 },
   secondaryBtn: { flex: 1, borderWidth: 1, borderRadius: 12, alignItems: 'center', justifyContent: 'center', minHeight: 44 },
@@ -340,7 +341,7 @@ const styles = StyleSheet.create({
   saveBtn: { flex: 2, borderRadius: 12, alignItems: 'center', justifyContent: 'center', minHeight: 44 },
   saveBtnText: { color: '#fff', fontWeight: '800', fontSize: 15 },
   sectionTitle: { fontSize: 14, fontWeight: '800', marginTop: 18, marginBottom: 10 },
-  empty: { borderRadius: 14, borderWidth: 1, borderStyle: 'dashed', padding: 22, alignItems: 'center', gap: 6 },
+  empty: { borderRadius: 16, borderWidth: 1, borderStyle: 'dashed', padding: 22, alignItems: 'center', gap: 6 },
   emptyTitle: { fontSize: 15, fontWeight: '700' },
   emptySub: { fontSize: 13, textAlign: 'center' },
   entry: { flexDirection: 'row', alignItems: 'flex-start', borderWidth: 1, borderRadius: 12, padding: 12, marginBottom: 8, gap: 10 },

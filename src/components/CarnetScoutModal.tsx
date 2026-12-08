@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { liveStyles } from '../theme/liveStyles';
 import {
   View,
   Text,
@@ -205,14 +206,14 @@ export const CarnetScoutModal: React.FC<CarnetScoutModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = liveStyles(() => StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'center', alignItems: 'center', padding: 16 },
   card: { width: '100%', maxWidth: 520, borderRadius: 20, maxHeight: '90%', overflow: 'hidden' },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 18, borderBottomWidth: 1 },
   modalTitle: { fontSize: 17, fontWeight: 'bold' },
 
   statusBanner: { flexDirection: 'row', alignItems: 'center', padding: 12, borderRadius: 12, borderWidth: 1, width: '100%', marginBottom: 16 },
-  sideLabel: { fontSize: 11, fontWeight: '900', color: colors.primary, letterSpacing: 1, marginBottom: 8, alignSelf: 'flex-start' },
+  sideLabel: { fontSize: 11, fontWeight: '900', color: colors.accentText, letterSpacing: 1, marginBottom: 8, alignSelf: 'flex-start' },
 
   expiredStampWrap: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
   expiredStamp: { borderWidth: 3, borderColor: '#dc2626', borderRadius: 8, paddingHorizontal: 16, paddingVertical: 4, backgroundColor: 'rgba(255,255,255,0.75)', transform: [{ rotate: '-14deg' }] },
@@ -263,4 +264,4 @@ const styles = StyleSheet.create({
 
   downloadBtn: { backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 14, paddingHorizontal: 24, borderRadius: 14, width: '100%', marginTop: 24 },
   downloadBtnText: { color: 'white', fontWeight: 'bold', fontSize: 14 }
-});
+}));

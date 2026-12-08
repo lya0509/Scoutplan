@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useEffect } from 'react';
+import { liveStyles } from '../theme/liveStyles';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Modal, TextInput, ActivityIndicator, Platform } from 'react-native';
 import { Calendar, DateData } from 'react-native-calendars';
 import { Plus, X, Sun, Moon } from 'lucide-react-native';
@@ -8,6 +9,7 @@ import { outbox } from '../lib/offline/outbox';
 import { newId } from '../lib/offline/net';
 import NotificationHeaderBell from '../components/NotificationHeaderBell';
 import { colors, UNIT_COLORS } from '../theme/colors';
+import { onColor } from '../theme/tokens';
 import { useFocusEffect } from '@react-navigation/native';
 import { useModalBackHandler } from '../hooks/useBackHandler';
 import { showAlert } from '../utils/alert';
@@ -25,7 +27,7 @@ function formatDateWithDayOfWeek(dateStr: string): string {
     const monthName = dateObj.toLocaleDateString('es-ES', { month: 'long' });
     const capitalizedDay = dayName.charAt(0).toUpperCase() + dayName.slice(1);
     const capitalizedMonth = monthName.charAt(0).toUpperCase() + monthName.slice(1);
-    return `📅 ${capitalizedDay}, ${+d} de ${capitalizedMonth} de ${y}`;
+    return `${capitalizedDay}, ${+d} de ${capitalizedMonth} de ${y}`;
   } catch (e) {
     return dateStr;
   }
@@ -112,7 +114,7 @@ export default function CalendarScreen() {
           senderId: user?.id,
           groupName: user?.group_name || undefined,
           unit: newEventUnit === 'grupo' ? undefined : newEventUnit,
-          title: '📅 Nueva Actividad de Calendario',
+          title: 'Nueva Actividad de Calendario',
           message: `${newEventTitle.trim()} programada para el ${newEventDate.trim()} (${newEventUnit.toUpperCase()}).`,
           type: 'calendar'
         },
@@ -183,6 +185,8 @@ export default function CalendarScreen() {
       marked[dateStr] = {
         selected: true,
         selectedColor: circleColor,
+        // Letra que se lee sobre el círculo (oscura sobre el amarillo de Manada o el gris del parpadeo)
+        selectedTextColor: onColor(circleColor === 'transparent' ? '#ffffff' : circleColor),
         dots: dots,
         marked: true,
       };
@@ -192,7 +196,7 @@ export default function CalendarScreen() {
     if (!marked[selectedDate]) {
       marked[selectedDate] = {
         selected: true,
-        selectedColor: colors.primary,
+        selectedColor: colors.primary, selectedTextColor: colors.onPrimary,
       };
     }
 
@@ -284,17 +288,17 @@ export default function CalendarScreen() {
             markedDates={getMarkedDates()}
             theme={{
               calendarBackground: isDarkMode ? '#18181b' : '#ffffff',
-              textSectionTitleColor: isDarkMode ? '#a1a1aa' : '#b6c1cd',
+              textSectionTitleColor: isDarkMode ? '#a1a1aa' : '#64748b',
               selectedDayBackgroundColor: colors.primary,
-              selectedDayTextColor: '#ffffff',
-              todayTextColor: colors.primary,
+              selectedDayTextColor: colors.onPrimary,
+              todayTextColor: colors.accentText,
               dayTextColor: isDarkMode ? '#ffffff' : '#2d4150',
-              textDisabledColor: isDarkMode ? '#71717a' : '#a8b4c0',
+              textDisabledColor: isDarkMode ? '#71717a' : '#7c8794',
               dotColor: colors.primary,
               selectedDotColor: '#ffffff',
               arrowColor: colors.primary,
               disabledArrowColor: '#d9e1e8',
-              monthTextColor: isDarkMode ? '#ffffff' : colors.primary,
+              monthTextColor: isDarkMode ? '#ffffff' : colors.accentText,
               indicatorColor: colors.primary,
               textDayFontWeight: 'bold',
               textMonthFontWeight: 'bold',
@@ -332,7 +336,7 @@ export default function CalendarScreen() {
         {/* Lista de eventos del día seleccionado (SÓLIDA, SIN PARPADEO NI DEGRADADO) */}
         <View style={styles.eventsSection}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingBottom: 12 }}>
-            {([['dia', '📅 Día'], ['trimestre', '🗓️ Trimestre'], ['proximas', '⏭️ Próximas'], ['cip', '🚩 CIP']] as const).map(([k, label]) => (
+            {([['dia', 'Día'], ['trimestre', 'Trimestre'], ['proximas', 'Próximas'], ['cip', 'CIP']] as const).map(([k, label]) => (
               <TouchableOpacity
                 key={k}
                 onPress={() => setViewMode(k)}
@@ -340,7 +344,7 @@ export default function CalendarScreen() {
                 accessibilityRole="tab"
                 accessibilityState={{ selected: viewMode === k }}
               >
-                <Text style={{ color: viewMode === k ? '#fff' : theme.text, fontWeight: '700', fontSize: 13 }}>{label}</Text>
+                <Text style={{ color: viewMode === k ? colors.onPrimary : theme.text, fontWeight: '700', fontSize: 13 }}>{label}</Text>
               </TouchableOpacity>
             ))}
           </ScrollView>
@@ -476,7 +480,7 @@ export default function CalendarScreen() {
                     <Calendar
                       current={newEventDate || selectedDate}
                       markedDates={{
-                        [newEventDate || selectedDate]: { selected: true, selectedColor: colors.primary }
+                        [newEventDate || selectedDate]: { selected: true, selectedColor: colors.primary, selectedTextColor: colors.onPrimary }
                       }}
                       onDayPress={(day: DateData) => {
                         setNewEventDate(day.dateString);
@@ -486,10 +490,11 @@ export default function CalendarScreen() {
                         calendarBackground: isDarkMode ? '#18181b' : '#ffffff',
                         textSectionTitleColor: isDarkMode ? '#a1a1aa' : '#64748b',
                         selectedDayBackgroundColor: colors.primary,
-                        todayTextColor: colors.primary,
+                        selectedDayTextColor: colors.onPrimary,
+                        todayTextColor: colors.accentText,
                         dayTextColor: isDarkMode ? '#ffffff' : '#1e293b',
                         arrowColor: colors.primary,
-                        monthTextColor: isDarkMode ? '#ffffff' : colors.primary,
+                        monthTextColor: isDarkMode ? '#ffffff' : colors.accentText,
                         textDayFontWeight: 'bold',
                         textMonthFontWeight: 'bold',
                       }}
@@ -512,12 +517,12 @@ export default function CalendarScreen() {
               <Text style={[styles.label, { color: theme.subText }]}>DESTINO / RAMA DEL EVENTO *</Text>
               <View style={styles.unitSelectorRow}>
                 {[
-                  { id: 'grupo', label: '⚜️ Todo el Grupo' },
-                  { id: 'scouters', label: '👥 Solo Scouters (Asamblea)' },
-                  { id: 'manada', label: '🟡 Manada' },
-                  { id: 'tropa', label: '🟢 Tropa' },
-                  { id: 'comunidad', label: '🔵 Caminantes' },
-                  { id: 'clan', label: '🔴 Clan' }
+                  { id: 'grupo', label: 'Todo el Grupo' },
+                  { id: 'scouters', label: 'Solo Scouters (Asamblea)' },
+                  { id: 'manada', label: 'Manada' },
+                  { id: 'tropa', label: 'Tropa' },
+                  { id: 'comunidad', label: 'Caminantes' },
+                  { id: 'clan', label: 'Clan' }
                 ].map(item => (
                   <TouchableOpacity
                     key={item.id}
@@ -531,7 +536,7 @@ export default function CalendarScreen() {
                     <Text style={[
                       styles.unitChipText,
                       { color: theme.subText },
-                      newEventUnit === item.id && { color: 'white', fontWeight: 'bold' }
+                      newEventUnit === item.id && { color: colors.onPrimary, fontWeight: 'bold' }
                     ]}>
                       {item.label}
                     </Text>
@@ -540,9 +545,9 @@ export default function CalendarScreen() {
               </View>
 
               {newEventUnit === 'scouters' && (
-                <View style={{ backgroundColor: isDarkMode ? '#27272a' : '#eef2ff', padding: 10, borderRadius: 10, borderWidth: 1, borderColor: '#6366f1', marginTop: 8, marginBottom: 12 }}>
-                  <Text style={{ fontSize: 12, color: '#4f46e5', fontWeight: 'bold' }}>
-                    🔒 Visibilidad Privada: Este evento SOLO lo verán Jefatura y Scouters. Los jóvenes scouts NO lo verán.
+                <View style={{ backgroundColor: isDarkMode ? '#27272a' : colors.accentSoft, padding: 10, borderRadius: 12, borderWidth: 1, borderColor: colors.primary, marginTop: 8, marginBottom: 12 }}>
+                  <Text style={{ fontSize: 12, color: colors.accentText, fontWeight: 'bold' }}>
+                    Visibilidad Privada: Este evento SOLO lo verán Jefatura y Scouters. Los jóvenes scouts NO lo verán.
                   </Text>
                 </View>
               )}
@@ -558,7 +563,7 @@ export default function CalendarScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = liveStyles(() => StyleSheet.create({
   container: { flex: 1 },
   header: { padding: 20, borderBottomWidth: 1 },
   title: { fontSize: 22, fontWeight: 'bold' },
@@ -568,12 +573,12 @@ const styles = StyleSheet.create({
   viewChip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, minHeight: 38, justifyContent: 'center' },
   filterChipActive: { backgroundColor: colors.primary },
   filterChipText: { fontSize: 12, fontWeight: '600', color: '#475569' },
-  filterChipTextActive: { color: 'white', fontWeight: 'bold' },
+  filterChipTextActive: { color: colors.onPrimary, fontWeight: 'bold' },
 
   calendarContainer: { margin: 16, borderRadius: 16, overflow: 'hidden', elevation: 2 },
   legendContainer: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, padding: 14, marginHorizontal: 16, borderRadius: 12, borderWidth: 1, marginBottom: 16 },
   legendItem: { flexDirection: 'row', alignItems: 'center' },
-  legendDot: { width: 10, height: 10, borderRadius: 5, marginRight: 6 },
+  legendDot: { width: 10, height: 10, borderRadius: 8, marginRight: 6 },
   legendText: { fontSize: 12 },
 
   eventsSection: { paddingHorizontal: 16 },
@@ -601,5 +606,5 @@ const styles = StyleSheet.create({
   unitChip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 12, borderWidth: 1 },
   unitChipText: { fontSize: 12 },
   saveBtn: { backgroundColor: colors.primary, paddingVertical: 14, borderRadius: 12, alignItems: 'center', marginTop: 24, marginBottom: 30 },
-  saveBtnText: { color: 'white', fontWeight: 'bold', fontSize: 15 }
-});
+  saveBtnText: { color: colors.onPrimary, fontWeight: 'bold', fontSize: 15 }
+}));

@@ -1,4 +1,6 @@
 import React, { useState, useMemo } from 'react';
+import { liveStyles } from '../theme/liveStyles';
+import { colors } from '../theme/colors';
 import {
   View,
   Text,
@@ -25,6 +27,7 @@ import {
   FileCheck
 } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
+import { accentAsText } from '../theme/tokens';
 import { useAuth } from '../context/AuthContext';
 import { useModalBackHandler } from '../hooks/useBackHandler';
 import {
@@ -112,8 +115,8 @@ export default function EspecialidadesScreen({ navigation }: any) {
               onPress={() => navigateBackOrHome(navigation, user?.role)}
               activeOpacity={0.8}
             >
-              <ArrowLeft size={16} color="#ffffff" />
-              <Text style={{ fontSize: 13, fontWeight: '700', color: '#ffffff' }}>Volver</Text>
+              <ArrowLeft size={16} color={isDarkMode ? '#ffffff' : theme.onPrimary} />
+              <Text style={{ fontSize: 13, fontWeight: '700', color: isDarkMode ? '#ffffff' : theme.onPrimary }}>Volver</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -121,32 +124,32 @@ export default function EspecialidadesScreen({ navigation }: any) {
               onPress={handleOpenExternalASV}
               activeOpacity={0.8}
             >
-              <Globe size={15} color="#ffffff" />
-              <Text style={styles.asvLinkBtnText}>Sitio Oficial ASV</Text>
-              <ExternalLink size={13} color="#ffffff" />
+              <Globe size={15} color={isDarkMode ? '#ffffff' : theme.onPrimary} />
+              <Text style={[styles.asvLinkBtnText, { color: isDarkMode ? '#ffffff' : theme.onPrimary }]}>Sitio Oficial ASV</Text>
+              <ExternalLink size={13} color={isDarkMode ? '#ffffff' : theme.onPrimary} />
             </TouchableOpacity>
           </View>
 
           <View style={styles.headerIconCircle}>
-            <Award size={32} color="#ffffff" />
+            <Award size={32} color={isDarkMode ? '#ffffff' : theme.onPrimary} />
           </View>
-          <Text style={styles.headerTitle}>Catálogo de Especialidades Scout</Text>
-          <Text style={styles.headerSubtitle}>
+          <Text style={[styles.headerTitle, { color: isDarkMode ? '#ffffff' : theme.onPrimary }]}>Catálogo de Especialidades Scout</Text>
+          <Text style={[styles.headerSubtitle, { color: isDarkMode ? 'rgba(255,255,255,0.85)' : theme.onPrimary }]}>
             Guías curriculares oficiales de la Asociación de Scouts de Venezuela (ASV). Explora los requisitos y temas de las 39 especialidades reconocidas.
           </Text>
 
           <View style={styles.headerStatsRow}>
             <View style={styles.headerStatBadge}>
-              <Text style={styles.headerStatNumber}>39</Text>
-              <Text style={styles.headerStatLabel}>Especialidades</Text>
+              <Text style={[styles.headerStatNumber, { color: isDarkMode ? '#ffffff' : theme.onPrimary }]}>39</Text>
+              <Text style={[styles.headerStatLabel, { color: isDarkMode ? 'rgba(255,255,255,0.85)' : theme.onPrimary }]}>Especialidades</Text>
             </View>
             <View style={styles.headerStatBadge}>
-              <Text style={styles.headerStatNumber}>8</Text>
-              <Text style={styles.headerStatLabel}>Áreas Oficiales</Text>
+              <Text style={[styles.headerStatNumber, { color: isDarkMode ? '#ffffff' : theme.onPrimary }]}>8</Text>
+              <Text style={[styles.headerStatLabel, { color: isDarkMode ? 'rgba(255,255,255,0.85)' : theme.onPrimary }]}>Áreas Oficiales</Text>
             </View>
             <View style={styles.headerStatBadge}>
-              <Text style={styles.headerStatNumber}>PDF</Text>
-              <Text style={styles.headerStatLabel}>Guías Oficiales</Text>
+              <Text style={[styles.headerStatNumber, { color: isDarkMode ? '#ffffff' : theme.onPrimary }]}>PDF</Text>
+              <Text style={[styles.headerStatLabel, { color: isDarkMode ? 'rgba(255,255,255,0.85)' : theme.onPrimary }]}>Guías Oficiales</Text>
             </View>
           </View>
         </View>
@@ -204,7 +207,7 @@ export default function EspecialidadesScreen({ navigation }: any) {
                   style={[
                     styles.categoryPillText,
                     {
-                      color: isSelected ? '#ffffff' : theme.text,
+                      color: isSelected ? theme.onPrimary : theme.text,
                       fontWeight: isSelected ? '700' : '500',
                     },
                   ]}
@@ -248,7 +251,7 @@ export default function EspecialidadesScreen({ navigation }: any) {
                   <View style={{ flex: 1, marginLeft: 12 }}>
                     <View style={styles.badgeRow}>
                       <View style={[styles.categoryTag, { backgroundColor: `${spec.color}15`, borderColor: `${spec.color}40` }]}>
-                        <Text style={[styles.categoryTagText, { color: spec.color }]}>
+                        <Text style={[styles.categoryTagText, { color: accentAsText(spec.color, theme.cardBg, isDarkMode) }]}>
                           {spec.categoryIcon} {spec.categoryLabel}
                         </Text>
                       </View>
@@ -325,7 +328,7 @@ export default function EspecialidadesScreen({ navigation }: any) {
                   onPress={() => handleDownloadSpecialty(selectedSpecialty)}
                   activeOpacity={0.8}
                 >
-                  <Download size={16} color="#ffffff" />
+                  <Download size={16} color={colors.onPrimary} />
                   <Text style={styles.modalActionBtnText}>Descargar</Text>
                 </TouchableOpacity>
               )}
@@ -367,7 +370,7 @@ export default function EspecialidadesScreen({ navigation }: any) {
                     style={[styles.openExternalBtn, { backgroundColor: primaryColor }]}
                     onPress={() => handleDownloadSpecialty(selectedSpecialty)}
                   >
-                    <Download size={18} color="#ffffff" />
+                    <Download size={18} color={colors.onPrimary} />
                     <Text style={styles.openExternalBtnText}>Abrir Guía en Navegador</Text>
                   </TouchableOpacity>
                 )}
@@ -380,7 +383,7 @@ export default function EspecialidadesScreen({ navigation }: any) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = liveStyles(() => StyleSheet.create({
   container: {
     flex: 1,
   },
@@ -433,7 +436,7 @@ const styles = StyleSheet.create({
   },
   headerSubtitle: {
     fontSize: 13,
-    color: '#f3e8ff',
+    color: colors.accentText,
     textAlign: 'center',
     lineHeight: 18,
     maxWidth: 580,
@@ -476,7 +479,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderRadius: 14,
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: Platform.OS === 'ios' ? 12 : 8,
     shadowColor: '#000',
@@ -528,7 +531,7 @@ const styles = StyleSheet.create({
   iconWrap: {
     width: 48,
     height: 48,
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
@@ -543,7 +546,7 @@ const styles = StyleSheet.create({
   categoryTag: {
     paddingHorizontal: 8,
     paddingVertical: 2,
-    borderRadius: 6,
+    borderRadius: 8,
     borderWidth: 1,
   },
   categoryTagText: {
@@ -553,7 +556,7 @@ const styles = StyleSheet.create({
   officialTag: {
     paddingHorizontal: 6,
     paddingVertical: 2,
-    borderRadius: 6,
+    borderRadius: 8,
   },
   officialTagText: {
     fontSize: 12,
@@ -580,7 +583,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 9,
-    borderRadius: 10,
+    borderRadius: 12,
     gap: 6,
   },
   viewBtn: {},
@@ -669,7 +672,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
     paddingHorizontal: 18,
-    borderRadius: 10,
+    borderRadius: 12,
     gap: 8,
   },
   openExternalBtnText: {
@@ -677,4 +680,4 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
   },
-});
+}));

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { colors } from '../theme/colors';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, ActivityIndicator, ScrollView } from 'react-native';
 import { KeyRound, Eye, EyeOff, LogOut } from 'lucide-react-native';
 import { supabase } from '../lib/supabaseClient';
@@ -91,7 +92,7 @@ export default function NuevaContrasenaScreen() {
         {error && <Text style={styles.error} accessibilityLiveRegion="polite">{error}</Text>}
 
         <TouchableOpacity style={[styles.primary, { backgroundColor: primaryColor }]} onPress={save} disabled={saving} accessibilityRole="button">
-          {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>Guardar contraseña</Text>}
+          {saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.primaryText}>Guardar contraseña</Text>}
         </TouchableOpacity>
         <TouchableOpacity style={[styles.secondary, { borderColor: theme.border }]} onPress={() => signOut()} accessibilityRole="button">
           <LogOut size={17} color={theme.subText} />
@@ -110,7 +111,7 @@ const styles = StyleSheet.create({
   sub: { fontSize: 14, textAlign: 'center', marginTop: 6, marginBottom: 14, lineHeight: 20 },
   label: { fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.4, marginTop: 10, marginBottom: 6 },
   inputWrap: { position: 'relative', justifyContent: 'center' },
-  input: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, minHeight: 46, fontSize: 16 },
+  input: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, minHeight: 46, fontSize: 16 },
   eye: { position: 'absolute', right: 2, top: 0, bottom: 0, width: 44, alignItems: 'center', justifyContent: 'center' },
   error: { color: '#dc2626', fontSize: 13.5, marginTop: 12, lineHeight: 19 },
   primary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderRadius: 12, minHeight: 48, marginTop: 18 },

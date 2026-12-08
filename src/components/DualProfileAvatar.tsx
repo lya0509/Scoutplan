@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { colors } from '../theme/colors';
 import {
   View,
   Text,
@@ -28,6 +29,10 @@ interface Props {
   onPhotoChange?: (type: 'scout' | 'custom', newUrl: string) => Promise<void>;
   onDeletePhoto?: (type: 'scout' | 'custom') => Promise<void>;
   showTabs?: boolean;
+  /** true cuando es el avatar de quien inició sesión (sigue su color personalizado). */
+  isOwn?: boolean;
+  /** Grupo de la persona (para su pañoleta). Si falta, se usa el de quien inició sesión. */
+  groupName?: string | null;
 }
 
 export function DualProfileAvatar({
@@ -40,8 +45,10 @@ export function DualProfileAvatar({
   onPhotoChange,
   onDeletePhoto,
   showTabs,
+  isOwn = false,
+  groupName,
 }: Props) {
-  const { isDarkMode, primaryColor } = useTheme();
+  const { isDarkMode, primaryColor, theme } = useTheme();
 
   // Siempre empieza en la foto scout (la institucional). La personal solo en su pestaña.
   const [activeTab, setActiveTab] = useState<'scout' | 'custom'>('scout');
@@ -142,10 +149,10 @@ export function DualProfileAvatar({
           >
             <Text style={[
               styles.tabPillText,
-              { color: activeTab === 'scout' ? '#ffffff' : (isDarkMode ? '#a1a1aa' : '#64748b') },
+              { color: activeTab === 'scout' ? theme.onPrimary : (isDarkMode ? '#a1a1aa' : '#64748b') },
               activeTab === 'scout' && styles.tabPillTextActive
             ]}>
-              ⚜️ Foto Scout {scoutAvatarUrl ? '✓' : ''}
+              Foto Scout {scoutAvatarUrl ? '✓' : ''}
             </Text>
           </TouchableOpacity>
 
@@ -162,7 +169,7 @@ export function DualProfileAvatar({
               { color: activeTab === 'custom' ? '#ffffff' : (isDarkMode ? '#a1a1aa' : '#64748b') },
               activeTab === 'custom' && styles.tabPillTextActive
             ]}>
-              ✨ Foto Personal {customAvatarUrl ? '✓' : ''}
+              Foto Personal {customAvatarUrl ? '✓' : ''}
             </Text>
           </TouchableOpacity>
         </View>
@@ -198,7 +205,7 @@ export function DualProfileAvatar({
               onError={() => markFailed(currentPhotoUrl)}
             />
           ) : activeTab === 'scout' ? (
-            <UserScoutAvatar unit={unit} role={role} size={size - 6} />
+            <UserScoutAvatar unit={unit} role={role} size={size - 6} isOwn={isOwn} groupName={groupName} />
           ) : (
             <View style={[styles.customPlaceholder, { width: size - 6, height: size - 6, borderRadius: (size - 6) / 2 }]}>
               <Sparkles size={size * 0.35} color="#10b981" />
@@ -221,7 +228,7 @@ export function DualProfileAvatar({
               onPress={() => handlePickImage(activeTab)}
               activeOpacity={0.85}
             >
-              <Camera size={13} color="#ffffff" />
+              <Camera size={13} color={colors.onPrimary} />
             </TouchableOpacity>
           )}
         </TouchableOpacity>
@@ -265,8 +272,8 @@ export function DualProfileAvatar({
               onPress={() => handlePickImage(activeTab)}
               activeOpacity={0.8}
             >
-              <Upload size={13} color="#ffffff" style={{ marginRight: 6 }} />
-              <Text style={styles.uploadBtnText}>
+              <Upload size={13} color={colors.onPrimary} style={{ marginRight: 6 }} />
+              <Text style={[styles.uploadBtnText, { color: activeTab === 'scout' ? theme.onPrimary : '#ffffff' }]}>
                 {currentPhotoUrl
                   ? (activeTab === 'scout' ? 'Cambiar Foto Scout' : 'Cambiar Foto Personal')
                   : (activeTab === 'scout' ? 'Subir Foto Scout' : 'Subir Foto Personal')}
@@ -306,7 +313,7 @@ export function DualProfileAvatar({
                 activeOpacity={0.8}
               >
                 <Text style={[styles.zoomTabText, activeTab === 'scout' && styles.zoomTabTextActive]}>
-                  ⚜️ Foto Scout {scoutAvatarUrl ? '●' : '(Vacía)'}
+                  Foto Scout {scoutAvatarUrl ? '●' : '(Vacía)'}
                 </Text>
               </TouchableOpacity>
 
@@ -319,7 +326,7 @@ export function DualProfileAvatar({
                 activeOpacity={0.8}
               >
                 <Text style={[styles.zoomTabText, activeTab === 'custom' && styles.zoomTabTextActive]}>
-                  ✨ Foto Personal {customAvatarUrl ? '●' : '(Vacía)'}
+                  Foto Personal {customAvatarUrl ? '●' : '(Vacía)'}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -337,8 +344,8 @@ export function DualProfileAvatar({
           <View style={{ alignItems: 'center', marginVertical: 6 }}>
             <Text style={styles.zoomSubtitle}>
               {activeTab === 'scout'
-                ? '⚜️ Retrato Oficial con Uniforme Scout'
-                : '✨ Fotografía Personal o Avatar Libre'}
+                ? 'Retrato Oficial con Uniforme Scout'
+                : 'Fotografía Personal o Avatar Libre'}
             </Text>
           </View>
 
@@ -377,7 +384,7 @@ export function DualProfileAvatar({
               <View style={[styles.zoomImage, styles.zoomPlaceholderContainer]}>
                 {activeTab === 'scout' ? (
                   <>
-                    <UserScoutAvatar unit={unit} role={role} size={140} />
+                    <UserScoutAvatar unit={unit} role={role} size={140} isOwn={isOwn} groupName={groupName} />
                     <Text style={styles.zoomPlaceholderTitle}>Sin Foto Scout Oficial</Text>
                     <Text style={styles.zoomPlaceholderSub}>No se ha subido aún el retrato oficial con uniforme.</Text>
                   </>
@@ -423,7 +430,7 @@ export function DualProfileAvatar({
               onPress={() => setActiveTab(prev => prev === 'scout' ? 'custom' : 'scout')}
               activeOpacity={0.8}
             >
-              <RefreshCw size={15} color="white" />
+              <RefreshCw size={15} color={colors.onPrimary} />
               <Text style={styles.zoomActionBtnText}>
                 {activeTab === 'scout' ? 'Ver Foto Personal ✨' : 'Ver Foto Scout ⚜️'}
               </Text>
@@ -551,7 +558,7 @@ const styles = StyleSheet.create({
     right: -2,
     width: 22,
     height: 22,
-    borderRadius: 11,
+    borderRadius: 12,
     borderWidth: 1.5,
     justifyContent: 'center',
     alignItems: 'center',
@@ -571,7 +578,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(16, 185, 129, 0.08)',
   },
   customPlaceholderText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: 'bold',
     marginTop: 2,
   },
@@ -610,7 +617,7 @@ const styles = StyleSheet.create({
   deleteMiniBtn: {
     width: 28,
     height: 28,
-    borderRadius: 14,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -740,7 +747,7 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingVertical: 10,
     paddingHorizontal: 16,
-    borderRadius: 14,
+    borderRadius: 16,
   },
   zoomActionBtnText: {
     color: 'white',
