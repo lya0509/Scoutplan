@@ -370,6 +370,13 @@ canJefe === true ? ok('Jefatura puede gestionar cualquier unidad de su grupo') :
 const canJoven = (await rowsAs(U(3), `SELECT public.puede_gestionar_unidad('${U(3)}'::uuid) ok`))[0].ok;
 canJoven === false ? ok('Un joven NO tiene permiso de gestión de unidad') : bad('Un joven tuvo permiso de gestión');
 
+// ───────────────────────── Fase A3 · Manada (Seisenas) ─────────────────────────
+section('supabase_a3_manada_seisenas.sql');
+for (let k = 0; k < 2; k++) await run('supabase_a3_manada_seisenas.sql', sqlFile('supabase_a3_manada_seisenas.sql'));
+await as(U(1), 'Jefatura crea una seisena en su grupo', `INSERT INTO public.manada_seisenas (group_name, name, color_hex, kind) VALUES ('Grupo Orión #84', 'Seisena Blanca', '#ffffff', 'mixta')`, true);
+await as(U(2), 'Scouter de Clan intenta crear seisena de Manada', `INSERT INTO public.manada_seisenas (group_name, name, color_hex, kind) VALUES ('Grupo Orión #84', 'Seisena Roja', '#ef4444', 'ninos')`, false);
+await as(U(3), 'Joven intenta crear seisena', `INSERT INTO public.manada_seisenas (group_name, name, color_hex, kind) VALUES ('Grupo Orión #84', 'Seisena Azul', '#2563eb', 'ninas')`, false);
+
 // ───────────────────────── Respaldo y restauración ─────────────────────────
 // Se arma un respaldo igual al de api/backup.js, se «pierden» y dañan datos, se restaura con
 // la misma lógica que scripts/restore-backup.mjs y se compara con el original.

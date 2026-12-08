@@ -2,7 +2,7 @@
   "metadata": {
     "project": "Plan Progresivo Scout ASV",
     "version": "3.0.0-full-system",
-    "generatedAt": "2026-12-08T15:04:54.244Z",
+    "generatedAt": "2026-12-08T16:15:33.966Z",
     "generator": "scripts/graphify.js (Full-System AST/Regex Analyzer)",
     "summary": {
       "totalCommunities": 8,
@@ -1539,7 +1539,7 @@
       "role": "Territorial hierarchy dashboard (Distrital, Regional, Nacional, Admin) with drill-down metrics by Region -> District -> Group -> Unit.",
       "exists": true,
       "lines": 712,
-      "bytes": 36980,
+      "bytes": 37378,
       "exports": [
         "ComisionadoDashboardScreen"
       ],
@@ -1581,7 +1581,7 @@
       "role": "Lists unit & sinodal Scout Activity Programs with filters by unit, duplicate/delete actions, PDF preview modal, and Word .docx export.",
       "exists": true,
       "lines": 1179,
-      "bytes": 48252,
+      "bytes": 48282,
       "exports": [
         "ProgramaScoutScreen"
       ],
@@ -1665,7 +1665,7 @@
       "role": "Quarterly planner (Trimestres I-IV) supporting individual Rover plans and shared unit plans linked to ProgramaScoutEditor.",
       "exists": true,
       "lines": 2123,
-      "bytes": 104004,
+      "bytes": 103989,
       "exports": [
         "QuarterlyPlanScreen"
       ],
@@ -1902,7 +1902,7 @@
       "role": "Uploads and categorizes Scout certificates/courses to Supabase Storage and syncs them automatically into CurriculumScout.",
       "exists": true,
       "lines": 1366,
-      "bytes": 64670,
+      "bytes": 64681,
       "exports": [
         "CertificateUploadScreen"
       ],
@@ -2322,7 +2322,7 @@
       "role": "Floating action button submitting diagnostic bug reports to bug_reports table.",
       "exists": true,
       "lines": 596,
-      "bytes": 26353,
+      "bytes": 26375,
       "exports": [
         "HelpFloatingFAB"
       ],
@@ -3398,8 +3398,8 @@
       "file": "tests/sql/run.mjs",
       "role": "npm run test:sql — in-memory Postgres (PGlite) with Supabase stubs (auth.uid, roles, storage, realtime); runs every supabase_*.sql twice in production order and ~78 permission checks (cross-group, self-approval, CIP, history, deletion, notifications, private presence).",
       "exists": true,
-      "lines": 445,
-      "bytes": 44732,
+      "lines": 452,
+      "bytes": 45686,
       "exports": [],
       "imports": [
         "@electric-sql/pglite",
