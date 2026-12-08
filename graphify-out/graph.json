@@ -2,15 +2,15 @@
   "metadata": {
     "project": "Plan Progresivo Scout ASV",
     "version": "3.0.0-full-system",
-    "generatedAt": "2026-12-08T16:15:33.966Z",
+    "generatedAt": "2026-12-08T16:23:49.482Z",
     "generator": "scripts/graphify.js (Full-System AST/Regex Analyzer)",
     "summary": {
       "totalCommunities": 8,
-      "totalNodes": 152,
+      "totalNodes": 153,
       "totalEdges": 147,
       "totalHyperedges": 4,
       "totalScreens": 32,
-      "totalComponents": 44,
+      "totalComponents": 45,
       "totalContexts": 3,
       "totalServices": 34,
       "totalCatalogs": 12,
@@ -3295,6 +3295,34 @@
       ],
       "imports": [
         "../data/progressionTemplate"
+      ],
+      "supabaseTables": [],
+      "supabaseBuckets": [],
+      "realtimeChannels": [],
+      "storageKeys": []
+    },
+    {
+      "id": "SeisenasModal.tsx",
+      "label": "SeisenasModal.tsx",
+      "type": "component",
+      "community": "reusable_components",
+      "file": "src/components/SeisenasModal.tsx",
+      "role": "Manada seisenas manager modal (Fase A3): free color palette, mixta/ninos/ninas, flexible >6 overflow toggle.",
+      "exists": true,
+      "lines": 193,
+      "bytes": 8022,
+      "exports": [
+        "SeisenasModal"
+      ],
+      "imports": [
+        "react",
+        "react-native",
+        "lucide-react-native",
+        "../context/AuthContext",
+        "../context/ThemeContext",
+        "../lib/seisenaService",
+        "../theme/tokens",
+        "./ui"
       ],
       "supabaseTables": [],
       "supabaseBuckets": [],

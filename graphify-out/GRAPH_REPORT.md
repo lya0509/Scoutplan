@@ -1,6 +1,6 @@
 # Full-System Graphify Architectural Report — Plan Progresivo Scout ASV (v3.0.0)
 
-> **Generated**: `2026-12-08T16:15:33.966Z` | **Communities**: `8` | **Nodes**: `152` (`32` Screens, `44` Components, `34` Services, `12` Catalogs, `11` DB Tables) | **QA Suites**: `14`
+> **Generated**: `2026-12-08T16:23:49.482Z` | **Communities**: `8` | **Nodes**: `153` (`32` Screens, `45` Components, `34` Services, `12` Catalogs, `11` DB Tables) | **QA Suites**: `14`
 
 ---
 
