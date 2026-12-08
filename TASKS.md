@@ -24,3 +24,21 @@
 - **A4 · Tropa**: Etapas oficiales, patrullas con cargos/migración y formulario de cesión de cuenta.
 - **A5 · Caminantes** & **A6 · Clan completo**: Cargos y Comunidad Activa.
 - **Parte B**: Noticias, eventos con inscripción/cupos, cursos/Insignia de Madera y Red de Jóvenes.
+
+## Hallazgos y Detalles Detectados en QA (Listado Vivo)
+
+| ID | Severidad | Pantalla / Módulo | Hallazgo exacto | Estado |
+|---|---|---|---|---|
+| **QA-H01** | 🟡 Medio (Multi-grupo) | `QuarterlyPlanScreen.tsx` | El subtítulo muestra `GRUPO SCOUT ORIÓN #84` fijo en lugar de `user.group_name` (en `QA Pruebas` debería mostrar `QA Pruebas`). | ✅ Corregido |
+| **QA-H02** | 🟢 Menor (Contraste Manada) | `ProgramaScoutScreen.tsx` | Botón `+ Nuevo Programa` usa texto blanco sobre amarillo de Manada en lugar de `theme.onPrimary`. | ✅ Corregido |
+| **QA-H03** | 🟢 Menor (Contraste Manada) | `QuarterlyPlanScreen.tsx` | Chips activos `Edición` y `MANADA` usan texto blanco sobre amarillo en lugar de `theme.onPrimary`. | ✅ Corregido |
+| **QA-H04** | 🟢 Menor (React DOM) | `PlanProgresivoScreen.tsx` | Warning en consola web: `<button> cannot be a descendant of <button>` en tarjetas de etapa con botones internos (`Ver celebración` / `Descargar video`). | ⏳ Pendiente |
+| **QA-H05** | 🟢 Menor (Accesibilidad) | `RegisterScreen.tsx` | Los botones `role="radio"` de `Sexo` y `Tipo de cuenta` no exponen `aria-checked` en web (`react-native-web`). | ⏳ Pendiente |
+| **QA-H06** | 🟡 Medio (Seguridad Supabase) | Supabase Advisors (Prod) | 3 funciones con `search_path` mutable (ya incluido en `supabase_a1_cimientos.sql`), triggers `SECURITY DEFINER` con `EXECUTE` para `anon` y *Leaked Password Protection* desactivada en Auth. | ⏳ Pendiente de aplicar en BD |
+| **QA-H07** | 🟢 Menor (Contraste Manada) | `HelpFloatingFAB.tsx` | El botón flotante `?` muestra icono blanco sobre amarillo de Manada (claro y oscuro); debe usar `theme.onPrimary`. | ✅ Corregido |
+| **QA-H08** | 🟢 Menor (Contraste Manada) | `CertificateUploadScreen.tsx` | El icono `<UploadCloud>` dentro de `Agregar Acreditación` es blanco sobre amarillo de Manada; debe usar `colors.onPrimary`. | ✅ Corregido |
+| **QA-H09** | 🟢 Menor (UI Duplicada) | `CalendarScreen.tsx` | Botón circular de Luna (modo oscuro) duplicado en el subheader junto a la campanita (ya existe en la barra superior). | ⏳ Pendiente |
+| **QA-H10** | 🟢 Menor (Copy / Icono) | `ProfileScreen.tsx` | Muestra `"Grupo QA Pruebas"` (antepone `"Grupo "` automáticamente) e icono de comprobante en amarillo claro sobre blanco. | ⏳ Pendiente |
+| **QA-H11** | 🟠 Bug Funcional | `ComisionadoDashboardScreen.tsx` | En la lista expandida del grupo, los usuarios `comisionado_distrital` salen etiquetados como `"Scout"` en vez de `"Comisionado Distrital"`. | ✅ Corregido |
+| **QA-H12** | 🟠 Bug Funcional | `ComisionadoDashboardScreen.tsx` | Desfase de conteo de Dirigentes: el KPI muestra `3 Dirigentes` (`5 miembros totales`), pero la cabecera del grupo muestra `2 Scouts • 1 Dirigentes` (y pluralización `"1 Dirigentes"` + `"Qa Pruebas"` en subtítulo + botón `Cerrar Sesión Territorial` duplicado). | ✅ Corregido |
+

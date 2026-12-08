@@ -383,7 +383,7 @@ export default function CertificateUploadScreen({ route, navigation }: any) {
             style={[styles.uploadBtn, { flex: 1 }]}
             onPress={handleOpenCreateModal}
           >
-            <UploadCloud color="white" size={18} style={{ marginRight: 8 }} />
+            <UploadCloud color={colors.onPrimary} size={18} style={{ marginRight: 8 }} />
             <Text style={styles.uploadBtnText}>
               {returnToStage ? 'Subir y Vincular' : 'Agregar Acreditación'}
             </Text>

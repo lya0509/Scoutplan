@@ -397,7 +397,7 @@ export default function ComisionadoDashboardScreen({ navigation }: any) {
               {uniqueGroups.map(grpName => {
                 const groupMembers = filteredProfiles.filter(p => p.group_name === grpName);
                 const scoutsCount = groupMembers.filter(p => p.role === 'scout').length;
-                const scoutersCount = groupMembers.filter(p => p.role === 'scouter' || p.role === 'jefe_grupo').length;
+                const scoutersCount = groupMembers.filter(p => p.role === 'scouter' || p.role === 'jefe_grupo' || p.role.includes('comisionado') || p.role === 'nacional' || p.role === 'admin').length;
                 const jefe = groupMembers.find(p => p.role === 'jefe_grupo');
                 const isExpanded = !!expandedGroups[grpName];
 
@@ -414,7 +414,7 @@ export default function ComisionadoDashboardScreen({ navigation }: any) {
                           <Text style={[styles.groupTitle, { color: theme.text }]}>{grpName}</Text>
                         </View>
                         <Text style={{ fontSize: 12, color: theme.subText, marginTop: 2 }}>
-                          {scoutsCount} Scouts • {scoutersCount} Dirigentes {jefe ? `• Jefe: ${jefe.name}` : ''}
+                          {scoutsCount} {scoutsCount === 1 ? 'Scout' : 'Scouts'} • {scoutersCount} {scoutersCount === 1 ? 'Dirigente' : 'Dirigentes'} {jefe ? `• Jefe: ${jefe.name}` : ''}
                         </Text>
                       </View>
                       {isExpanded ? <ChevronUp size={20} color={theme.subText} /> : <ChevronDown size={20} color={theme.subText} />}
@@ -427,7 +427,7 @@ export default function ComisionadoDashboardScreen({ navigation }: any) {
                             <View style={{ flex: 1 }}>
                               <Text style={[styles.memberName, { color: theme.text }]}>{m.name}</Text>
                               <Text style={{ fontSize: 12, color: theme.subText }}>
-                                {(m.unit || 'General').toUpperCase()} • {m.role === 'jefe_grupo' ? 'Jefe de Grupo' : m.role === 'scouter' ? 'Dirigente' : 'Scout'}
+                                {(m.unit || 'General').toUpperCase()} • {m.role === 'jefe_grupo' ? 'Jefe de Grupo' : m.role === 'scouter' ? 'Dirigente' : m.role === 'comisionado_distrital' ? 'Comisionado Distrital' : m.role === 'comisionado_regional' ? 'Comisionado Regional' : (m.role === 'nacional' || m.role === 'admin') ? 'Dirección Nacional' : m.role === 'representante' ? 'Representante' : 'Scout'}
                                 {m.cedula ? ` • C.I: ${m.cedula}` : ''}
                               </Text>
                             </View>

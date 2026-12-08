@@ -327,7 +327,7 @@ export default function HelpFloatingFAB() {
           onPress={toggleFAB}
           activeOpacity={0.85}
         >
-          {expanded ? <X size={24} color="white" /> : <HelpCircle size={26} color="white" />}
+          {expanded ? <X size={24} color={colors.onPrimary} /> : <HelpCircle size={26} color={colors.onPrimary} />}
         </TouchableOpacity>
       </View>
 
