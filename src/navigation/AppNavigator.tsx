@@ -12,6 +12,7 @@ import LoginScreen from '../screens/LoginScreen';
 import RegisterScreen from '../screens/RegisterScreen';
 
 import ScoutDashboardScreen from '../screens/ScoutDashboardScreen';
+import RepresentanteDashboardScreen from '../screens/RepresentanteDashboardScreen';
 import ScouterDashboardScreen from '../screens/ScouterDashboardScreen';
 import JefeGrupoScreen from '../screens/JefeGrupoScreen';
 import ComisionadoDashboardScreen from '../screens/ComisionadoDashboardScreen';
@@ -259,6 +260,13 @@ export default function AppNavigator() {
               <>
                 <Stack.Screen name="Drawer" component={DrawerNavigator} />
                 <Stack.Screen name="StageDetail" component={StageDetailScreen} options={{ headerShown: true, title: 'Detalle de Etapa' }} />
+              </>
+            )}
+
+            {user.role === 'representante' && (
+              <>
+                <Stack.Screen name="RepresentanteDashboard" component={RepresentanteDashboardScreen} />
+                <Stack.Screen name="CalendarStandalone" component={CalendarScreen} options={{ headerShown: true, title: 'Calendario del Grupo' }} />
               </>
             )}
 

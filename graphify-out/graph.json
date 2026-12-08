@@ -2,14 +2,14 @@
   "metadata": {
     "project": "Plan Progresivo Scout ASV",
     "version": "3.0.0-full-system",
-    "generatedAt": "2026-12-08T14:23:39.856Z",
+    "generatedAt": "2026-12-08T14:42:31.895Z",
     "generator": "scripts/graphify.js (Full-System AST/Regex Analyzer)",
     "summary": {
       "totalCommunities": 8,
-      "totalNodes": 149,
+      "totalNodes": 150,
       "totalEdges": 147,
       "totalHyperedges": 4,
-      "totalScreens": 30,
+      "totalScreens": 31,
       "totalComponents": 43,
       "totalContexts": 3,
       "totalServices": 34,
@@ -135,8 +135,8 @@
       "file": "src/navigation/AppNavigator.tsx",
       "role": "Routes unauthenticated users to Login/Register and authenticated users by role (scout -> DrawerNavigator, scouter -> ScouterDashboard, jefe_grupo -> JefeDashboard, comisionados/nacional/admin -> ComisionadoDashboard) plus shared screens.",
       "exists": true,
-      "lines": 311,
-      "bytes": 14445,
+      "lines": 319,
+      "bytes": 14881,
       "exports": [
         "hasPendingVerify",
         "AppNavigator"
@@ -154,6 +154,7 @@
         "../screens/LoginScreen",
         "../screens/RegisterScreen",
         "../screens/ScoutDashboardScreen",
+        "../screens/RepresentanteDashboardScreen",
         "../screens/ScouterDashboardScreen",
         "../screens/JefeGrupoScreen",
         "../screens/ComisionadoDashboardScreen",
@@ -1068,6 +1069,36 @@
         "scout_programas",
         "quarterly_plans"
       ],
+      "supabaseBuckets": [],
+      "realtimeChannels": [],
+      "storageKeys": []
+    },
+    {
+      "id": "RepresentanteDashboardScreen.tsx",
+      "label": "RepresentanteDashboardScreen.tsx (route: RepresentanteDashboard)",
+      "type": "screen",
+      "community": "scout_progression_screens",
+      "file": "src/screens/RepresentanteDashboardScreen.tsx",
+      "route": "RepresentanteDashboard",
+      "role": "Guardian dashboard (Fase A1): lists linked children via family_links, allows adding Manada/Tropa children without their own login (auth_user_id=null), and opens child profiles.",
+      "exists": true,
+      "lines": 283,
+      "bytes": 13068,
+      "exports": [
+        "RepresentanteDashboardScreen"
+      ],
+      "imports": [
+        "react",
+        "react-native",
+        "lucide-react-native",
+        "../context/AuthContext",
+        "../context/ThemeContext",
+        "../lib/familyService",
+        "../theme/tokens",
+        "../theme/layout",
+        "../components/ui"
+      ],
+      "supabaseTables": [],
       "supabaseBuckets": [],
       "realtimeChannels": [],
       "storageKeys": []
