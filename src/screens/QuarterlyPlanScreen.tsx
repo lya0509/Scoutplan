@@ -560,7 +560,7 @@ export default function QuarterlyPlanScreen({ navigation, route }: any) {
     const qName = activeQuarterObj?.name || 'Primer Trimestre';
 
     let text = `*ASOCIACIÓN DE SCOUTS DE VENEZUELA*\n`;
-    text += `*REGIÓN MIRANDA / DISTRITO GUARENAS-GUATIRE • GRUPO SCOUT ORIÓN #84*\n`;
+    text += `*{(user?.group_name || 'Grupo Scout Orión #84').toUpperCase()}*\n`;
     text += `*TRIMESTRE DE ${unitName} — ${qName.toUpperCase()} (${selectedYear})*\n\n`;
     text += `*Elaborado por:* ${elaboratedBy || scoutPlan?.elaborated_by || '—'}\n`;
     text += `*Meses:* ${activeQuarterObj?.months}\n\n`;
@@ -1088,7 +1088,7 @@ export default function QuarterlyPlanScreen({ navigation, route }: any) {
         {/* BANNER DE ASOCIACIÓN */}
         <View style={styles.asociacionBanner}>
           <Text style={[styles.asociacionText, { color: theme.accentText }]}>ASOCIACIÓN DE SCOUTS DE VENEZUELA</Text>
-          <Text style={[styles.asociacionSub, { color: theme.subText }]}>REGIÓN MIRANDA / DISTRITO GUARENAS-GUATIRE • GRUPO SCOUT ORIÓN #84</Text>
+          <Text style={[styles.asociacionSub, { color: theme.subText }]}>{(user?.group_name || 'Grupo Scout Orión #84').toUpperCase()}</Text>
         </View>
 
         {/* TÍTULO Y SELECTOR DE AÑO / HISTÓRICO */}
@@ -1143,7 +1143,7 @@ export default function QuarterlyPlanScreen({ navigation, route }: any) {
               onPress={() => setViewMode('edit')}
             >
               <Edit3 size={13} color={viewMode === 'edit' ? 'white' : theme.subText} style={{ marginRight: 4 }} />
-              <Text style={[styles.modeToggleText, { color: viewMode === 'edit' ? 'white' : theme.subText, fontWeight: viewMode === 'edit' ? 'bold' : 'normal' }]}>Edición</Text>
+              <Text style={[styles.modeToggleText, { color: viewMode === 'edit' ? colors.onPrimary : theme.subText, fontWeight: viewMode === 'edit' ? 'bold' : 'normal' }]}>Edición</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.modeToggleBtn, viewMode === 'preview' && { backgroundColor: colors.primary }]}
@@ -1629,7 +1629,7 @@ export default function QuarterlyPlanScreen({ navigation, route }: any) {
               
               <View style={styles.previewHeaderBorder}>
                 <Text style={[styles.asociacionText, { color: theme.accentText }]}>ASOCIACIÓN DE SCOUTS DE VENEZUELA</Text>
-                <Text style={[styles.asociacionSub, { color: theme.subText }]}>REGIÓN MIRANDA / DISTRITO GUARENAS-GUATIRE • GRUPO SCOUT ORIÓN #84</Text>
+                <Text style={[styles.asociacionSub, { color: theme.subText }]}>{(user?.group_name || 'Grupo Scout Orión #84').toUpperCase()}</Text>
                 <Text style={[styles.previewTitle, { color: theme.text }]}>
                   TRIMESTRE DE {unitDisplay(getActiveUnit()).toUpperCase()} — {activeQuarterObj?.name?.toUpperCase()} ({selectedYear})
                 </Text>

@@ -395,7 +395,7 @@ export default function ProgramaScoutScreen({ navigation }: any) {
               onPress={handleOpenNewProgramModal}
             >
               <Plus size={16} color={colors.onPrimary} style={{ marginRight: 4 }} />
-              <Text style={styles.createBtnText}>Nuevo Programa</Text>
+              <Text style={[styles.createBtnText, { color: theme.onPrimary }]}>Nuevo Programa</Text>
             </TouchableOpacity>
           )}
         </View>

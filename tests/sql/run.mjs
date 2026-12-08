@@ -358,6 +358,25 @@ det.includes('Base de datos (SQL)|Etapa Expedicionario: se borró su estado (era
 (await rowsAs(U(1), `SELECT count(*)::int n FROM public.audit_log WHERE action='etapa'`))[0].n >= 3 ? ok('La Jefatura del grupo ve esos cambios') : bad('La Jefatura no ve el historial de etapas');
 (await rowsAs(U(3), `SELECT count(*)::int n FROM public.audit_log`))[0].n === 0 ? ok('El joven no ve el historial') : bad('El joven ve el historial');
 
+// ───────────────────────── Fase A1 · Cimientos ─────────────────────────
+section('supabase_a1_cimientos.sql');
+for (let k = 0; k < 2; k++) await run('supabase_a1_cimientos.sql', sqlFile('supabase_a1_cimientos.sql'));
+const trajCount = (await db.query(`SELECT count(*)::int n FROM public.member_trajectories`)).rows[0].n;
+trajCount >= 3 ? ok(`Backfill inicial de trayectorias (${trajCount} registros)`) : bad('Faltó el backfill de trayectorias');
+const canClan = (await rowsAs(U(2), `SELECT public.puede_gestionar_unidad('${U(3)}'::uuid) ok`))[0].ok;
+canClan === true ? ok('Scouter de Clan puede gestionar a un Rover de su misma unidad') : bad('Scouter no pudo gestionar su propia unidad');
+const canJefe = (await rowsAs(U(1), `SELECT public.puede_gestionar_unidad('${U(3)}'::uuid) ok`))[0].ok;
+canJefe === true ? ok('Jefatura puede gestionar cualquier unidad de su grupo') : bad('Jefatura no pudo gestionar unidad de su grupo');
+const canJoven = (await rowsAs(U(3), `SELECT public.puede_gestionar_unidad('${U(3)}'::uuid) ok`))[0].ok;
+canJoven === false ? ok('Un joven NO tiene permiso de gestión de unidad') : bad('Un joven tuvo permiso de gestión');
+
+// ───────────────────────── Fase A3 · Manada (Seisenas) ─────────────────────────
+section('supabase_a3_manada_seisenas.sql');
+for (let k = 0; k < 2; k++) await run('supabase_a3_manada_seisenas.sql', sqlFile('supabase_a3_manada_seisenas.sql'));
+await as(U(1), 'Jefatura crea una seisena en su grupo', `INSERT INTO public.manada_seisenas (group_name, name, color_hex, kind) VALUES ('Grupo Orión #84', 'Seisena Blanca', '#ffffff', 'mixta')`, true);
+await as(U(2), 'Scouter de Clan intenta crear seisena de Manada', `INSERT INTO public.manada_seisenas (group_name, name, color_hex, kind) VALUES ('Grupo Orión #84', 'Seisena Roja', '#ef4444', 'ninos')`, false);
+await as(U(3), 'Joven intenta crear seisena', `INSERT INTO public.manada_seisenas (group_name, name, color_hex, kind) VALUES ('Grupo Orión #84', 'Seisena Azul', '#2563eb', 'ninas')`, false);
+
 // ───────────────────────── Respaldo y restauración ─────────────────────────
 // Se arma un respaldo igual al de api/backup.js, se «pierden» y dañan datos, se restaura con
 // la misma lógica que scripts/restore-backup.mjs y se compara con el original.

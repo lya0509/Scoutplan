@@ -2,15 +2,15 @@
   "metadata": {
     "project": "Plan Progresivo Scout ASV",
     "version": "3.0.0-full-system",
-    "generatedAt": "2026-12-08T02:13:04.613Z",
+    "generatedAt": "2026-12-08T16:23:49.482Z",
     "generator": "scripts/graphify.js (Full-System AST/Regex Analyzer)",
     "summary": {
       "totalCommunities": 8,
-      "totalNodes": 149,
+      "totalNodes": 153,
       "totalEdges": 147,
       "totalHyperedges": 4,
-      "totalScreens": 30,
-      "totalComponents": 43,
+      "totalScreens": 32,
+      "totalComponents": 45,
       "totalContexts": 3,
       "totalServices": 34,
       "totalCatalogs": 12,
@@ -135,8 +135,8 @@
       "file": "src/navigation/AppNavigator.tsx",
       "role": "Routes unauthenticated users to Login/Register and authenticated users by role (scout -> DrawerNavigator, scouter -> ScouterDashboard, jefe_grupo -> JefeDashboard, comisionados/nacional/admin -> ComisionadoDashboard) plus shared screens.",
       "exists": true,
-      "lines": 311,
-      "bytes": 14445,
+      "lines": 323,
+      "bytes": 15151,
       "exports": [
         "hasPendingVerify",
         "AppNavigator"
@@ -154,6 +154,8 @@
         "../screens/LoginScreen",
         "../screens/RegisterScreen",
         "../screens/ScoutDashboardScreen",
+        "../screens/RepresentanteDashboardScreen",
+        "../screens/MisCaminosScreen",
         "../screens/ScouterDashboardScreen",
         "../screens/JefeGrupoScreen",
         "../screens/ComisionadoDashboardScreen",
@@ -332,8 +334,8 @@
       "file": "src/types/progression.ts",
       "role": "Defines Role (7 roles), Unit (6 units), StageStatus, Profile, Requirement, StageTemplate, StageProgress, and RequirementProgress.",
       "exists": true,
-      "lines": 74,
-      "bytes": 2127,
+      "lines": 76,
+      "bytes": 2203,
       "exports": [
         "Role",
         "Unit",
@@ -496,8 +498,8 @@
       "file": "src/lib/offline/outbox.ts",
       "role": "Generic ordered queue of pending operations (@scout_outbox_v1). run() executes now or queues; flush() replays in order when back online, on app focus and every 30 s; network errors wait, other errors retry 5 times then stay as failed. Migrates the old @scout_offline_sync_queue.",
       "exists": true,
-      "lines": 300,
-      "bytes": 9512,
+      "lines": 318,
+      "bytes": 10232,
       "exports": [
         "OutboxOp",
         "OutboxStatus",
@@ -997,8 +999,8 @@
       "route": "Register",
       "role": "Multi-role user registration (Scout, Scouter, Jefe de Grupo, Comisionado) with Region, District, Group, and Unit selectors.",
       "exists": true,
-      "lines": 759,
-      "bytes": 30087,
+      "lines": 823,
+      "bytes": 32926,
       "exports": [
         "RegisterScreen"
       ],
@@ -1068,6 +1070,66 @@
         "scout_programas",
         "quarterly_plans"
       ],
+      "supabaseBuckets": [],
+      "realtimeChannels": [],
+      "storageKeys": []
+    },
+    {
+      "id": "RepresentanteDashboardScreen.tsx",
+      "label": "RepresentanteDashboardScreen.tsx (route: RepresentanteDashboard)",
+      "type": "screen",
+      "community": "scout_progression_screens",
+      "file": "src/screens/RepresentanteDashboardScreen.tsx",
+      "route": "RepresentanteDashboard",
+      "role": "Guardian dashboard (Fase A1): lists linked children via family_links, allows adding Manada/Tropa children without their own login (auth_user_id=null), and opens child profiles.",
+      "exists": true,
+      "lines": 283,
+      "bytes": 13068,
+      "exports": [
+        "RepresentanteDashboardScreen"
+      ],
+      "imports": [
+        "react",
+        "react-native",
+        "lucide-react-native",
+        "../context/AuthContext",
+        "../context/ThemeContext",
+        "../lib/familyService",
+        "../theme/tokens",
+        "../theme/layout",
+        "../components/ui"
+      ],
+      "supabaseTables": [],
+      "supabaseBuckets": [],
+      "realtimeChannels": [],
+      "storageKeys": []
+    },
+    {
+      "id": "MisCaminosScreen.tsx",
+      "label": "MisCaminosScreen.tsx (route: MisCaminos)",
+      "type": "screen",
+      "community": "scout_progression_screens",
+      "file": "src/screens/MisCaminosScreen.tsx",
+      "route": "MisCaminos",
+      "role": "Read-only historical trajectory timeline (Fase A2): displays a Scout journey across Manada, Tropa, Caminantes, Clan, and adult roles from member_trajectories.",
+      "exists": true,
+      "lines": 143,
+      "bytes": 6708,
+      "exports": [
+        "MisCaminosScreen"
+      ],
+      "imports": [
+        "react",
+        "react-native",
+        "lucide-react-native",
+        "../context/AuthContext",
+        "../context/ThemeContext",
+        "../lib/familyService",
+        "../utils/navigationHelper",
+        "../theme/tokens",
+        "../theme/layout"
+      ],
+      "supabaseTables": [],
       "supabaseBuckets": [],
       "realtimeChannels": [],
       "storageKeys": []
@@ -1206,8 +1268,8 @@
       "route": "Especialidades",
       "role": "Interactive catalog of Scout Specialties across 6 categories and 3 levels (Bronce, Plata, Oro).",
       "exists": true,
-      "lines": 683,
-      "bytes": 21204,
+      "lines": 684,
+      "bytes": 22000,
       "exports": [
         "EspecialidadesScreen"
       ],
@@ -1218,6 +1280,7 @@
         "react-native",
         "lucide-react-native",
         "../context/ThemeContext",
+        "../theme/tokens",
         "../context/AuthContext",
         "../hooks/useBackHandler",
         "../data/specialtiesData",
@@ -1239,7 +1302,7 @@
       "role": "Scout & Scouter personal profile editor: dual avatars (Uniformado/Casual), cédula, dates (birth, promise, join), membership expiration proposal, and digital Carnet Scout.",
       "exists": true,
       "lines": 784,
-      "bytes": 35228,
+      "bytes": 35270,
       "exports": [
         "ProfileScreen"
       ],
@@ -1476,7 +1539,7 @@
       "role": "Territorial hierarchy dashboard (Distrital, Regional, Nacional, Admin) with drill-down metrics by Region -> District -> Group -> Unit.",
       "exists": true,
       "lines": 712,
-      "bytes": 36980,
+      "bytes": 37378,
       "exports": [
         "ComisionadoDashboardScreen"
       ],
@@ -1518,7 +1581,7 @@
       "role": "Lists unit & sinodal Scout Activity Programs with filters by unit, duplicate/delete actions, PDF preview modal, and Word .docx export.",
       "exists": true,
       "lines": 1179,
-      "bytes": 48252,
+      "bytes": 48282,
       "exports": [
         "ProgramaScoutScreen"
       ],
@@ -1602,7 +1665,7 @@
       "role": "Quarterly planner (Trimestres I-IV) supporting individual Rover plans and shared unit plans linked to ProgramaScoutEditor.",
       "exists": true,
       "lines": 2123,
-      "bytes": 104004,
+      "bytes": 103989,
       "exports": [
         "QuarterlyPlanScreen"
       ],
@@ -1648,7 +1711,7 @@
       "role": "Interactive calendar (react-native-calendars) for unit, group, district, and CIP events with event creation and reminders.",
       "exists": true,
       "lines": 611,
-      "bytes": 29475,
+      "bytes": 29559,
       "exports": [
         "CalendarScreen"
       ],
@@ -1758,7 +1821,7 @@
       "role": "Two-tab medical record: \"Ficha Médica Scout\" (ASV form, Word .docx export) and \"Ficha Médica Orión 84\" (FichaMedicaOrion84Form, PDF export). Both live in profiles.medical_data (Orión 84 under medical_data.orion84; saves merge, never overwrite each other).",
       "exists": true,
       "lines": 861,
-      "bytes": 42688,
+      "bytes": 42791,
       "exports": [
         "FichaMedicaScreen"
       ],
@@ -1800,7 +1863,7 @@
       "role": "Official Scout Curriculum Vitae form auto-synced with uploaded certificates, awards, and progression stages, with Word .docx export.",
       "exists": true,
       "lines": 1268,
-      "bytes": 64933,
+      "bytes": 65134,
       "exports": [
         "CurriculumScoutScreen"
       ],
@@ -1839,7 +1902,7 @@
       "role": "Uploads and categorizes Scout certificates/courses to Supabase Storage and syncs them automatically into CurriculumScout.",
       "exists": true,
       "lines": 1366,
-      "bytes": 64634,
+      "bytes": 64681,
       "exports": [
         "CertificateUploadScreen"
       ],
@@ -1879,7 +1942,7 @@
       "role": "100% offline interactive manual of Scout knots, lashings (amarres), camping techniques, and visual SVG diagrams (ManualVisualDiagram).",
       "exists": true,
       "lines": 873,
-      "bytes": 42185,
+      "bytes": 42197,
       "exports": [
         "NudosManualScreen"
       ],
@@ -1939,7 +2002,7 @@
       "role": "Digital library of official ASV & WOSM PDF manuals and Mundialito guides stored in public/documentos/.",
       "exists": true,
       "lines": 1048,
-      "bytes": 37901,
+      "bytes": 38104,
       "exports": [
         "DocumentosScreen"
       ],
@@ -2259,7 +2322,7 @@
       "role": "Floating action button submitting diagnostic bug reports to bug_reports table.",
       "exists": true,
       "lines": 596,
-      "bytes": 26353,
+      "bytes": 26375,
       "exports": [
         "HelpFloatingFAB"
       ],
@@ -2297,7 +2360,7 @@
       "role": "Scout (uniform) and personal photo tabs; always opens on «Foto Scout» and each tab shows ONLY its own photo. In lists (Resumen, Rovers, dashboards) only the scout photo or the scout icon is shown — the personal photo never replaces it (fix 2026-11-09). Uploads via onUpload, images through SecureImage (signed URLs).",
       "exists": true,
       "lines": 758,
-      "bytes": 24611,
+      "bytes": 24690,
       "exports": [
         "DualProfileAvatar"
       ],
@@ -3239,6 +3302,63 @@
       "storageKeys": []
     },
     {
+      "id": "SeisenasModal.tsx",
+      "label": "SeisenasModal.tsx",
+      "type": "component",
+      "community": "reusable_components",
+      "file": "src/components/SeisenasModal.tsx",
+      "role": "Manada seisenas manager modal (Fase A3): free color palette, mixta/ninos/ninas, flexible >6 overflow toggle.",
+      "exists": true,
+      "lines": 193,
+      "bytes": 8022,
+      "exports": [
+        "SeisenasModal"
+      ],
+      "imports": [
+        "react",
+        "react-native",
+        "lucide-react-native",
+        "../context/AuthContext",
+        "../context/ThemeContext",
+        "../lib/seisenaService",
+        "../theme/tokens",
+        "./ui"
+      ],
+      "supabaseTables": [],
+      "supabaseBuckets": [],
+      "realtimeChannels": [],
+      "storageKeys": []
+    },
+    {
+      "id": "UnitTransferModal.tsx",
+      "label": "UnitTransferModal.tsx",
+      "type": "component",
+      "community": "reusable_components",
+      "file": "src/components/UnitTransferModal.tsx",
+      "role": "Unit transfer state-machine modal (Fase A2): Jefatura proposes/cancels/annuls, destination Scouter accepts.",
+      "exists": true,
+      "lines": 223,
+      "bytes": 8818,
+      "exports": [
+        "UnitTransferModal"
+      ],
+      "imports": [
+        "react",
+        "react-native",
+        "lucide-react-native",
+        "../context/AuthContext",
+        "../context/ThemeContext",
+        "../lib/transferService",
+        "../types/progression",
+        "../theme/tokens",
+        "./ui"
+      ],
+      "supabaseTables": [],
+      "supabaseBuckets": [],
+      "realtimeChannels": [],
+      "storageKeys": []
+    },
+    {
       "id": "CipManagerModal.tsx",
       "label": "CipManagerModal.tsx (Gestionar CIP)",
       "type": "component",
@@ -3306,8 +3426,8 @@
       "file": "tests/sql/run.mjs",
       "role": "npm run test:sql — in-memory Postgres (PGlite) with Supabase stubs (auth.uid, roles, storage, realtime); runs every supabase_*.sql twice in production order and ~78 permission checks (cross-group, self-approval, CIP, history, deletion, notifications, private presence).",
       "exists": true,
-      "lines": 433,
-      "bytes": 43474,
+      "lines": 452,
+      "bytes": 45686,
       "exports": [],
       "imports": [
         "@electric-sql/pglite",

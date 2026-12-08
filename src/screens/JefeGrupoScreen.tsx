@@ -35,6 +35,8 @@ import CipManagerModal from '../components/CipManagerModal';
 import { styles, modalStyles } from './jefeGrupo/styles';
 import { AppErrorsModal } from '../components/AppErrorsModal';
 import { PanoletaGrupoModal } from '../components/PanoletaGrupoModal';
+import { SeisenasModal } from '../components/SeisenasModal';
+import { UnitTransferModal } from '../components/UnitTransferModal';
 import { SkeletonScreen } from '../components/Skeleton';
 import { PanelHeader } from '../components/PanelHeader';
 import { contentMax, contentWide, WIDE_BREAKPOINT } from '../theme/layout';
@@ -64,6 +66,8 @@ export default function JefeGrupoScreen({ navigation }: any) {
   const subCatDark = { color: theme.subText };
   const [showAppErrors, setShowAppErrors] = useState(false);
   const [showPanoleta, setShowPanoleta] = useState(false);
+  const [showSeisenas, setShowSeisenas] = useState(false);
+  const [showTransfers, setShowTransfers] = useState(false);
   const indigoText = isDarkMode ? colors.accentText : colors.primary;
 
   const [showCustomizer, setShowCustomizer] = useState(false);
@@ -582,6 +586,28 @@ export default function JefeGrupoScreen({ navigation }: any) {
         >
           <Palette size={18} color={colors.primary} />
           <Text style={[styles.quickToolBtnText, { color: theme.text }]}>Pañoleta del grupo</Text>
+        </TouchableOpacity>
+      )}
+      {!!user?.group_name && (
+        <TouchableOpacity
+          style={[styles.quickToolBtn, { backgroundColor: theme.cardBg, borderColor: theme.border }]}
+          onPress={() => setShowSeisenas(true)}
+          activeOpacity={0.8}
+          accessibilityRole="button"
+        >
+          <Users size={18} color="#d97706" />
+          <Text style={[styles.quickToolBtnText, { color: theme.text }]}>Seisenas (Manada)</Text>
+        </TouchableOpacity>
+      )}
+      {!!user?.group_name && (
+        <TouchableOpacity
+          style={[styles.quickToolBtn, { backgroundColor: theme.cardBg, borderColor: theme.border }]}
+          onPress={() => setShowTransfers(true)}
+          activeOpacity={0.8}
+          accessibilityRole="button"
+        >
+          <Award size={18} color={colors.primary} />
+          <Text style={[styles.quickToolBtnText, { color: theme.text }]}>Pasos de Unidad</Text>
         </TouchableOpacity>
       )}
 
@@ -1737,6 +1763,8 @@ export default function JefeGrupoScreen({ navigation }: any) {
       {!!user?.group_name && (
         <PanoletaGrupoModal visible={showPanoleta} onClose={() => setShowPanoleta(false)} groupName={user.group_name} />
       )}
+      <SeisenasModal visible={showSeisenas} onClose={() => setShowSeisenas(false)} />
+      <UnitTransferModal visible={showTransfers} onClose={() => setShowTransfers(false)} />
       <CipManagerModal
         visible={showCipManager}
         onClose={() => setShowCipManager(false)}
