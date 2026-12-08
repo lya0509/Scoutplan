@@ -2,14 +2,14 @@
   "metadata": {
     "project": "Plan Progresivo Scout ASV",
     "version": "3.0.0-full-system",
-    "generatedAt": "2026-12-08T14:42:31.895Z",
+    "generatedAt": "2026-12-08T14:46:53.268Z",
     "generator": "scripts/graphify.js (Full-System AST/Regex Analyzer)",
     "summary": {
       "totalCommunities": 8,
-      "totalNodes": 150,
+      "totalNodes": 151,
       "totalEdges": 147,
       "totalHyperedges": 4,
-      "totalScreens": 31,
+      "totalScreens": 32,
       "totalComponents": 43,
       "totalContexts": 3,
       "totalServices": 34,
@@ -135,8 +135,8 @@
       "file": "src/navigation/AppNavigator.tsx",
       "role": "Routes unauthenticated users to Login/Register and authenticated users by role (scout -> DrawerNavigator, scouter -> ScouterDashboard, jefe_grupo -> JefeDashboard, comisionados/nacional/admin -> ComisionadoDashboard) plus shared screens.",
       "exists": true,
-      "lines": 319,
-      "bytes": 14881,
+      "lines": 321,
+      "bytes": 15071,
       "exports": [
         "hasPendingVerify",
         "AppNavigator"
@@ -155,6 +155,7 @@
         "../screens/RegisterScreen",
         "../screens/ScoutDashboardScreen",
         "../screens/RepresentanteDashboardScreen",
+        "../screens/MisCaminosScreen",
         "../screens/ScouterDashboardScreen",
         "../screens/JefeGrupoScreen",
         "../screens/ComisionadoDashboardScreen",
@@ -1097,6 +1098,35 @@
         "../theme/tokens",
         "../theme/layout",
         "../components/ui"
+      ],
+      "supabaseTables": [],
+      "supabaseBuckets": [],
+      "realtimeChannels": [],
+      "storageKeys": []
+    },
+    {
+      "id": "MisCaminosScreen.tsx",
+      "label": "MisCaminosScreen.tsx (route: MisCaminos)",
+      "type": "screen",
+      "community": "scout_progression_screens",
+      "file": "src/screens/MisCaminosScreen.tsx",
+      "route": "MisCaminos",
+      "role": "Read-only historical trajectory timeline (Fase A2): displays a Scout journey across Manada, Tropa, Caminantes, Clan, and adult roles from member_trajectories.",
+      "exists": true,
+      "lines": 133,
+      "bytes": 6014,
+      "exports": [
+        "MisCaminosScreen"
+      ],
+      "imports": [
+        "react",
+        "react-native",
+        "lucide-react-native",
+        "../context/AuthContext",
+        "../context/ThemeContext",
+        "../lib/familyService",
+        "../theme/tokens",
+        "../theme/layout"
       ],
       "supabaseTables": [],
       "supabaseBuckets": [],

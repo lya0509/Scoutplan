@@ -13,6 +13,7 @@ import RegisterScreen from '../screens/RegisterScreen';
 
 import ScoutDashboardScreen from '../screens/ScoutDashboardScreen';
 import RepresentanteDashboardScreen from '../screens/RepresentanteDashboardScreen';
+import MisCaminosScreen from '../screens/MisCaminosScreen';
 import ScouterDashboardScreen from '../screens/ScouterDashboardScreen';
 import JefeGrupoScreen from '../screens/JefeGrupoScreen';
 import ComisionadoDashboardScreen from '../screens/ComisionadoDashboardScreen';
@@ -298,6 +299,7 @@ export default function AppNavigator() {
             <Stack.Screen name="CatalogSelector" component={CatalogSelectorScreen} options={{ headerShown: false }} />
             <Stack.Screen name="CertificateUpload" component={CertificateUploadScreen} options={{ headerShown: false }} />
             <Stack.Screen name="ScoutFullProfile" component={ScoutFullProfileScreen} options={{ headerShown: true, title: 'Perfil Completo del Scout' }} />
+            <Stack.Screen name="MisCaminos" component={MisCaminosScreen} options={{ headerShown: true, title: 'Mis Caminos' }} />
             <Stack.Screen name="QuarterlyPlan" component={QuarterlyPlanScreen} options={{ headerShown: true, title: 'Plan Trimestral' }} />
             <Stack.Screen name="TemporalDrive" component={TemporalDriveScreen} options={{ headerShown: true, title: 'Drive de Fotos' }} />
             <Stack.Screen name="FichaMedica" component={FichaMedicaScreen} options={{ headerShown: true, title: 'Ficha Médica Scout' }} />
