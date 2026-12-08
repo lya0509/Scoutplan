@@ -1,9 +1,11 @@
-export type Role = 'scout' | 'scouter' | 'jefe_grupo' | 'comisionado_distrital' | 'comisionado_regional' | 'nacional' | 'admin';
+export type Role = 'scout' | 'representante' | 'scouter' | 'jefe_grupo' | 'comisionado_distrital' | 'comisionado_regional' | 'nacional' | 'admin';
 export type Unit = 'clan' | 'tropa' | 'caminantes' | 'manada' | 'comunidad' | 'grupo';
 export type StageStatus = 'En Progreso' | 'En Revision' | 'Aprobada' | 'Bloqueada';
 
 export interface Profile {
   id: string;
+  auth_user_id?: string | null;
+  sex?: 'M' | 'F' | null;
   name: string;
   email?: string | null;
   phone?: string | null;

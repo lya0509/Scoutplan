@@ -13,6 +13,18 @@ const LEGACY_QUEUE_KEY = '@scout_offline_sync_queue';
 const MAX_ATTEMPTS = 5;
 const AUTO_SYNC_INTERVAL_MS = 30_000;
 
+/** Detecta rechazos definitivos de permisos (RLS 42501 / HTTP 403) para poner la operación en cuarentena inmediata sin trabar la cola. */
+function isPermissionDeniedError(err: any): boolean {
+  const code = String(err?.code || '');
+  const status = Number(err?.status || err?.statusCode || 0);
+  const msg = String(err?.message || err || '');
+  return (
+    status === 403 ||
+    code === '42501' ||
+    /row-level security|permission denied|no tienes permiso/i.test(msg)
+  );
+}
+
 export interface OutboxOp {
   id: string;
   type: string;
@@ -211,8 +223,14 @@ export const outbox = {
               break;
             }
             op.attempts += 1;
-            op.lastError = String(err?.message || err);
-            if (op.attempts >= MAX_ATTEMPTS) op.failed = true;
+            const rawMsg = String(err?.message || err);
+            if (isPermissionDeniedError(err)) {
+              op.failed = true;
+              op.lastError = `Sin permiso para sincronizar este cambio: ${rawMsg}`;
+            } else {
+              op.lastError = rawMsg;
+              if (op.attempts >= MAX_ATTEMPTS) op.failed = true;
+            }
             console.warn(`[Outbox] Falló "${op.type}" (intento ${op.attempts}):`, err);
             await persist().catch(() => {});
             emit();

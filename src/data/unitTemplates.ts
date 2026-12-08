@@ -20,9 +20,9 @@ export interface UnitInfo {
 
 export const UNITS: Record<UnitKey, UnitInfo> = {
   manada: { key: 'manada', label: 'Manada', minAge: 7, maxAge: 10, color: '#ca8a04' },
-  tropa: { key: 'tropa', label: 'Tropa', minAge: 10, maxAge: 15, color: '#16a34a' },
-  caminantes: { key: 'caminantes', label: 'Caminantes', minAge: 16, maxAge: 18, color: '#2563eb' },
-  clan: { key: 'clan', label: 'Clan', minAge: 18, maxAge: 21, color: '#dc2626', stages: stagesData },
+  tropa: { key: 'tropa', label: 'Tropa', minAge: 11, maxAge: 15, color: '#16a34a' },
+  caminantes: { key: 'caminantes', label: 'Caminantes', minAge: 16, maxAge: 17, color: '#2563eb' },
+  clan: { key: 'clan', label: 'Clan', minAge: 18, maxAge: 20, color: '#dc2626', stages: stagesData },
 };
 
 const ORDER: UnitKey[] = ['manada', 'tropa', 'caminantes', 'clan'];
