@@ -23,7 +23,8 @@ import { must } from '../lib/offline/net';
 import { cachedQuery } from '../lib/offline/readCache';
 import { notificationService } from '../services/notificationService';
 import { presenceService } from '../services/presenceService';
-import { stagesData } from '../data/progressionTemplate';
+import { stagesFor } from '../data/unitTemplates';
+const stagesData = stagesFor('clan'); // Multi-rama listo: usar stagesFor(unit) al cargar etapas oficiales
 import { colors } from '../theme/colors';
 import { Calendar as RNCalendar, DateData } from 'react-native-calendars';
 import {
@@ -40,6 +41,8 @@ import { PendingAccountsCard } from '../components/PendingAccountsCard';
 import { daysUntil, defaultMembershipDate, formatDateEs, todayLocal } from '../utils/dateLocal';
 import PullToRefreshScrollView from '../components/PullToRefreshScrollView';
 import CipManagerModal from '../components/CipManagerModal';
+import { SeisenasModal } from '../components/SeisenasModal';
+import { UnitTransferModal } from '../components/UnitTransferModal';
 import { SkeletonScreen } from '../components/Skeleton';
 import { PanelHeader } from '../components/PanelHeader';
 import { contentMax, contentWide, WIDE_BREAKPOINT } from '../theme/layout';
@@ -430,6 +433,8 @@ export default function ScouterDashboardScreen({ navigation }: any) {
   const [showCustomizer, setShowCustomizer] = useState(false);
   const [scouts, setScouts] = useState<any[]>([]);
   const [showCipManager, setShowCipManager] = useState(false);
+  const [showSeisenas, setShowSeisenas] = useState(false);
+  const [showTransfers, setShowTransfers] = useState(false);
   const [pendingAccounts, setPendingAccounts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats]   = useState({ total: 0, inReview: 0, approved: 0 });
@@ -1095,6 +1100,8 @@ export default function ScouterDashboardScreen({ navigation }: any) {
         onClose={() => setShowCipManager(false)}
         members={scouts.map((m: any) => ({ id: m.id, name: m.name, unit: m.unit }))}
       />
+      <SeisenasModal visible={showSeisenas} onClose={() => setShowSeisenas(false)} />
+      <UnitTransferModal visible={showTransfers} onClose={() => setShowTransfers(false)} />
     </View>
   );
 }

@@ -2,7 +2,7 @@
   "metadata": {
     "project": "Plan Progresivo Scout ASV",
     "version": "3.0.0-full-system",
-    "generatedAt": "2026-12-08T16:23:49.482Z",
+    "generatedAt": "2026-12-12T01:10:33.040Z",
     "generator": "scripts/graphify.js (Full-System AST/Regex Analyzer)",
     "summary": {
       "totalCommunities": 8,
@@ -197,8 +197,8 @@
       "file": "src/navigation/DrawerNavigator.tsx",
       "role": "15-screen Drawer menu for Scouts with custom header avatar, dark mode toggle, ThemeCustomizerModal trigger, and PWAInstallModal trigger.",
       "exists": true,
-      "lines": 295,
-      "bytes": 14805,
+      "lines": 297,
+      "bytes": 15007,
       "exports": [
         "DrawerNavigator"
       ],
@@ -221,6 +221,7 @@
         "../screens/CalendarScreen",
         "../screens/ScoutDashboardScreen",
         "../screens/CertificateUploadScreen",
+        "../screens/MisCaminosScreen",
         "../screens/QuarterlyPlanScreen",
         "../screens/TemporalDriveScreen",
         "../screens/FichaMedicaScreen",
@@ -1185,8 +1186,8 @@
       "route": "StageDetail",
       "role": "Interactive checklist of stage requirements, linking to CatalogSelectorScreen, NochesAireLibreModal, VidaGrupoModal, CertificateUploadScreen, and stage review submission.",
       "exists": true,
-      "lines": 1267,
-      "bytes": 60348,
+      "lines": 1268,
+      "bytes": 60448,
       "exports": [
         "StageDetailScreen"
       ],
@@ -1202,7 +1203,7 @@
         "../hooks/useBackHandler",
         "../lib/supabaseClient",
         "../lib/dataService",
-        "../data/progressionTemplate",
+        "../data/unitTemplates",
         "../components/StageBadgeIcon",
         "../components/NochesAireLibreModal",
         "../components/VidaGrupoModal",
@@ -1233,8 +1234,8 @@
       "route": "CatalogSelector",
       "role": "Searchable selector for official ASV catalog activities (básicas, opcionales, especialidades, cursos, ciclos) filtered by stage and requirement type.",
       "exists": true,
-      "lines": 506,
-      "bytes": 22813,
+      "lines": 507,
+      "bytes": 22913,
       "exports": [
         "CatalogSelectorScreen"
       ],
@@ -1249,7 +1250,7 @@
         "../lib/supabaseClient",
         "../lib/dataService",
         "../data/activitiesCatalog",
-        "../data/progressionTemplate",
+        "../data/unitTemplates",
         "../theme/colors",
         "../utils/alert",
         "../utils/profileGuard"
@@ -1302,7 +1303,7 @@
       "role": "Scout & Scouter personal profile editor: dual avatars (Uniformado/Casual), cédula, dates (birth, promise, join), membership expiration proposal, and digital Carnet Scout.",
       "exists": true,
       "lines": 784,
-      "bytes": 35270,
+      "bytes": 35173,
       "exports": [
         "ProfileScreen"
       ],
@@ -1345,8 +1346,8 @@
       "route": "ScoutFullProfile",
       "role": "360-degree view of a Scout profile for Scouters/Jefes: progression stages, certificates, medical record summary, curriculum, and membership status.",
       "exists": true,
-      "lines": 583,
-      "bytes": 25926,
+      "lines": 584,
+      "bytes": 26026,
       "exports": [
         "ScoutFullProfileScreen"
       ],
@@ -1359,7 +1360,7 @@
         "../context/AuthContext",
         "../lib/supabaseClient",
         "../lib/dataService",
-        "../data/progressionTemplate",
+        "../data/unitTemplates",
         "../components/UserScoutAvatar",
         "../components/DualProfileAvatar",
         "../components/StageBadgeIcon",
@@ -1389,8 +1390,8 @@
       "route": "ScouterDashboard",
       "role": "Unit leader dashboard: lists unit scouts with online presence, pending stage reviews, quarterly plan feedback, unit programs, and profile photo moderation.",
       "exists": true,
-      "lines": 1200,
-      "bytes": 59275,
+      "lines": 1207,
+      "bytes": 59803,
       "exports": [
         "ScouterDashboardScreen"
       ],
@@ -1410,7 +1411,7 @@
         "../lib/offline/readCache",
         "../services/notificationService",
         "../services/presenceService",
-        "../data/progressionTemplate",
+        "../data/unitTemplates",
         "../theme/colors",
         "react-native-calendars",
         "lucide-react-native",
@@ -1424,6 +1425,8 @@
         "../utils/dateLocal",
         "../components/PullToRefreshScrollView",
         "../components/CipManagerModal",
+        "../components/SeisenasModal",
+        "../components/UnitTransferModal",
         "../components/Skeleton",
         "../components/PanelHeader",
         "../theme/layout"
@@ -1445,8 +1448,8 @@
       "route": "ScouterReview",
       "role": "Detailed requirement-by-requirement verification screen for a Scout with Approve/Reject stage actions and notification dispatch.",
       "exists": true,
-      "lines": 665,
-      "bytes": 36598,
+      "lines": 666,
+      "bytes": 36698,
       "exports": [
         "ScouterReviewScreen"
       ],
@@ -1458,7 +1461,7 @@
         "../components/ui",
         "../lib/dataService",
         "../context/ThemeContext",
-        "../data/progressionTemplate",
+        "../data/unitTemplates",
         "../data/activitiesCatalog",
         "../components/NochesAireLibreModal",
         "../components/VidaGrupoModal",
@@ -1480,8 +1483,8 @@
       "route": "JefeDashboard",
       "role": "Group Chief dashboard: supervises all units (Manada, Tropa, Caminantes, Clan), approves/rejects membership expiration dates, moderates photos, and manages group calendar.",
       "exists": true,
-      "lines": 1748,
-      "bytes": 88366,
+      "lines": 1776,
+      "bytes": 89730,
       "exports": [
         "JefeGrupoScreen"
       ],
@@ -1517,6 +1520,8 @@
         "./jefeGrupo/styles",
         "../components/AppErrorsModal",
         "../components/PanoletaGrupoModal",
+        "../components/SeisenasModal",
+        "../components/UnitTransferModal",
         "../components/Skeleton",
         "../components/PanelHeader",
         "../theme/layout"
@@ -1710,8 +1715,8 @@
       "route": "CalendarStandalone",
       "role": "Interactive calendar (react-native-calendars) for unit, group, district, and CIP events with event creation and reminders.",
       "exists": true,
-      "lines": 611,
-      "bytes": 29559,
+      "lines": 606,
+      "bytes": 29320,
       "exports": [
         "CalendarScreen"
       ],
@@ -2759,8 +2764,8 @@
       "file": "src/data/unitTemplates.ts",
       "role": "Manada 7-10, Tropa 10-15, Caminantes 16-18, Clan 18-21; ageFitForUnit / ageFitLabel for the census age check; getStagesForUnit falls back to the Clan template until the other templates are loaded.",
       "exists": true,
-      "lines": 83,
-      "bytes": 3787,
+      "lines": 88,
+      "bytes": 3992,
       "exports": [
         "UnitKey",
         "UnitInfo",
@@ -2771,7 +2776,8 @@
         "AgeFit",
         "ageFitForUnit",
         "ageFitLabel",
-        "getStagesForUnit"
+        "getStagesForUnit",
+        "stagesFor"
       ],
       "imports": [
         "./progressionTemplate",

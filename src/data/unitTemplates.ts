@@ -80,3 +80,8 @@ export function getStagesForUnit(unit?: string | null): { stages: typeof stagesD
   if (info?.stages) return { stages: info.stages, isFallback: false, unit: info };
   return { stages: stagesData, isFallback: !!info && info.key !== 'clan', unit: info };
 }
+
+/** Atajo directo: devuelve el arreglo de etapas de la rama (con fallback al Clan si aún no está cargada). */
+export function stagesFor(unit?: string | null) {
+  return getStagesForUnit(unit).stages;
+}

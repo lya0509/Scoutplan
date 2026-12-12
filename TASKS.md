@@ -37,8 +37,8 @@
 | **QA-H06** | 🟡 Medio (Seguridad Supabase) | Supabase Advisors (Prod) | 3 funciones con `search_path` mutable (ya incluido en `supabase_a1_cimientos.sql`), triggers `SECURITY DEFINER` con `EXECUTE` para `anon` y *Leaked Password Protection* desactivada en Auth. | ⏳ Pendiente de aplicar en BD |
 | **QA-H07** | 🟢 Menor (Contraste Manada) | `HelpFloatingFAB.tsx` | El botón flotante `?` muestra icono blanco sobre amarillo de Manada (claro y oscuro); debe usar `theme.onPrimary`. | ✅ Corregido |
 | **QA-H08** | 🟢 Menor (Contraste Manada) | `CertificateUploadScreen.tsx` | El icono `<UploadCloud>` dentro de `Agregar Acreditación` es blanco sobre amarillo de Manada; debe usar `colors.onPrimary`. | ✅ Corregido |
-| **QA-H09** | 🟢 Menor (UI Duplicada) | `CalendarScreen.tsx` | Botón circular de Luna (modo oscuro) duplicado en el subheader junto a la campanita (ya existe en la barra superior). | ⏳ Pendiente |
-| **QA-H10** | 🟢 Menor (Copy / Icono) | `ProfileScreen.tsx` | Muestra `"Grupo QA Pruebas"` (antepone `"Grupo "` automáticamente) e icono de comprobante en amarillo claro sobre blanco. | ⏳ Pendiente |
+| **QA-H09** | 🟢 Menor (UI Duplicada) | `CalendarScreen.tsx` | Botón circular de Luna (modo oscuro) duplicado en el subheader junto a la campanita (ya existe en la barra superior). | ✅ Corregido |
+| **QA-H10** | 🟢 Menor (Copy / Icono) | `ProfileScreen.tsx` | Muestra `"Grupo QA Pruebas"` (antepone `"Grupo "` automáticamente) e icono de comprobante en amarillo claro sobre blanco. | ✅ Corregido |
 | **QA-H11** | 🟠 Bug Funcional | `ComisionadoDashboardScreen.tsx` | En la lista expandida del grupo, los usuarios `comisionado_distrital` salen etiquetados como `"Scout"` en vez de `"Comisionado Distrital"`. | ✅ Corregido |
 | **QA-H12** | 🟠 Bug Funcional | `ComisionadoDashboardScreen.tsx` | Desfase de conteo de Dirigentes: el KPI muestra `3 Dirigentes` (`5 miembros totales`), pero la cabecera del grupo muestra `2 Scouts • 1 Dirigentes` (y pluralización `"1 Dirigentes"` + `"Qa Pruebas"` en subtítulo + botón `Cerrar Sesión Territorial` duplicado). | ✅ Corregido |
 

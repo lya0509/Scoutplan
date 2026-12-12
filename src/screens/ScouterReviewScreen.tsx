@@ -5,7 +5,8 @@ import { CheckSquare, Square, CheckCircle, ChevronDown, ChevronUp, BookOpen, Fla
 import { Btn, CheckMark } from '../components/ui';
 import { dataService } from '../lib/dataService';
 import { useTheme } from '../context/ThemeContext';
-import { stagesData } from '../data/progressionTemplate';
+import { stagesFor } from '../data/unitTemplates';
+const stagesData = stagesFor('clan'); // Multi-rama listo: usar stagesFor(unit) al cargar etapas oficiales
 import { activitiesCatalog } from '../data/activitiesCatalog';
 import { NochesAireLibreModal } from '../components/NochesAireLibreModal';
 import { VidaGrupoModal } from '../components/VidaGrupoModal';
