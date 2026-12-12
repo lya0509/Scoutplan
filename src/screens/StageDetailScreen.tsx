@@ -21,7 +21,8 @@ import { useTheme } from '../context/ThemeContext';
 import { useModalBackHandler } from '../hooks/useBackHandler';
 import { supabase } from '../lib/supabaseClient';
 import { dataService } from '../lib/dataService';
-import { stagesData } from '../data/progressionTemplate';
+import { stagesFor } from '../data/unitTemplates';
+const stagesData = stagesFor('clan'); // Multi-rama listo: usar stagesFor(unit) al cargar etapas oficiales
 import { StageBadgeIcon } from '../components/StageBadgeIcon';
 import { NochesAireLibreModal } from '../components/NochesAireLibreModal';
 import { VidaGrupoModal } from '../components/VidaGrupoModal';

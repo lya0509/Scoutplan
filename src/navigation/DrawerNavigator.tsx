@@ -21,6 +21,7 @@ import ActivityCenterScreen from '../screens/ActivityCenterScreen';
 import CalendarScreen from '../screens/CalendarScreen';
 import ScoutDashboardScreen from '../screens/ScoutDashboardScreen';
 import CertificateUploadScreen from '../screens/CertificateUploadScreen';
+import MisCaminosScreen from '../screens/MisCaminosScreen';
 import QuarterlyPlanScreen from '../screens/QuarterlyPlanScreen';
 import TemporalDriveScreen from '../screens/TemporalDriveScreen';
 import FichaMedicaScreen from '../screens/FichaMedicaScreen';
@@ -261,6 +262,7 @@ export default function DrawerNavigator() {
         <Drawer.Screen name="DocumentosDrawer" component={DocumentosScreen} options={{ drawerLabel: 'Documentos y Guías', title: 'Documentos y Guías' }} />
         <Drawer.Screen name="EspecialidadesDrawer" component={EspecialidadesScreen} options={{ drawerLabel: 'Especialidades Scout', title: 'Especialidades Scout' }} />
         <Drawer.Screen name="CertificadosDrawer" component={CertificateUploadScreen} options={{ drawerLabel: 'Mis Certificados', title: 'Mis Certificados' }} />
+        <Drawer.Screen name="MisCaminosDrawer" component={MisCaminosScreen} options={{ drawerLabel: 'Mis Caminos', title: 'Mis Caminos' }} />
         <Drawer.Screen name="CentroActividades" component={ActivityCenterScreen} options={{ drawerLabel: 'Centro de Actividades', title: 'Actividades' }} />
         <Drawer.Screen name="Calendario" component={CalendarScreen} />
       </Drawer.Navigator>

@@ -17,7 +17,8 @@ import { useTheme } from '../context/ThemeContext';
 import { supabase } from '../lib/supabaseClient';
 import { dataService } from '../lib/dataService';
 import { activitiesCatalog } from '../data/activitiesCatalog';
-import { stagesData } from '../data/progressionTemplate';
+import { stagesFor } from '../data/unitTemplates';
+const stagesData = stagesFor('clan'); // Multi-rama listo: usar stagesFor(unit) al cargar etapas oficiales
 import { colors } from '../theme/colors';
 import { showAlert } from '../utils/alert';
 import { checkProfileCompletion } from '../utils/profileGuard';

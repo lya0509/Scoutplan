@@ -245,12 +245,7 @@ export default function CalendarScreen() {
 
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <NotificationHeaderBell />
-              <TouchableOpacity
-                style={[styles.themeBtn, { backgroundColor: isDarkMode ? '#27272a' : '#f1f5f9' }]}
-                onPress={toggleDarkMode}
-              >
-                {isDarkMode ? <Sun color="#f59e0b" size={20} /> : <Moon color="#64748b" size={20} />}
-              </TouchableOpacity>
+              {/* El botón de modo oscuro ya vive en la barra superior (QA-H09) */}
             </View>
           </View>
 

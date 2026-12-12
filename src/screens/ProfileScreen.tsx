@@ -516,7 +516,7 @@ export default function ProfileScreen({ navigation }: any) {
         />
         <EditRow
           label="Grupo Scout"
-          value={user?.group_name ? (user.group_name.trim().toLowerCase().startsWith('grupo') ? user.group_name.trim() : `Grupo ${user.group_name.trim()}`) : ''}
+          value={user?.group_name ? user.group_name.trim() : ''}
           readonly
           isDarkMode={isDarkMode}
         />
