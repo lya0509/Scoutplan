@@ -24,7 +24,6 @@ import { cachedQuery } from '../lib/offline/readCache';
 import { notificationService } from '../services/notificationService';
 import { presenceService } from '../services/presenceService';
 import { stagesFor } from '../data/unitTemplates';
-const stagesData = stagesFor('clan'); // Multi-rama listo: usar stagesFor(unit) al cargar etapas oficiales
 import { colors } from '../theme/colors';
 import { Calendar as RNCalendar, DateData } from 'react-native-calendars';
 import {
@@ -479,7 +478,8 @@ export default function ScouterDashboardScreen({ navigation }: any) {
       stageRows?.forEach(r => { statusMap[r.stage_id] = r.status; });
 
       let previousApproved = true;
-      const stagesWithStatus = stagesData.map(template => {
+      const memberStages = stagesFor(scout.unit || user?.unit);
+      const stagesWithStatus = memberStages.map(template => {
         let status: string;
         if (!previousApproved) {
           status = 'Bloqueada';

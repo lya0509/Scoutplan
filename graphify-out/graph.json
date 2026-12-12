@@ -2,7 +2,7 @@
   "metadata": {
     "project": "Plan Progresivo Scout ASV",
     "version": "3.0.0-full-system",
-    "generatedAt": "2026-12-12T01:10:33.040Z",
+    "generatedAt": "2026-12-12T01:27:09.586Z",
     "generator": "scripts/graphify.js (Full-System AST/Regex Analyzer)",
     "summary": {
       "totalCommunities": 8,
@@ -451,7 +451,7 @@
       "role": "Async data layer on top of the offline outbox (@scout_outbox_v1) with cached reads: stage/requirement progress, stage/requirement progress, stage review/approval, certificates + curriculum auto-sync, quarterly plans, CIP events, nights log, vida de grupo log, and membership dates.",
       "exists": true,
       "lines": 2226,
-      "bytes": 100917,
+      "bytes": 100975,
       "exports": [
         "MembershipReceipt",
         "MembershipHistoryEntry",
@@ -461,7 +461,7 @@
         "@react-native-async-storage/async-storage",
         "./supabaseClient",
         "../types/progression",
-        "../data/progressionTemplate",
+        "../data/unitTemplates",
         "../services/notificationService",
         "../services/presenceService",
         "./storageService",
@@ -670,15 +670,15 @@
       "file": "src/lib/insigniasReport.ts",
       "role": "Bulk-reads stage_progress and requirement_progress (chunks of 80 ids) and builds a ReportTable: summary per member + detail per stage with approval dates.",
       "exists": true,
-      "lines": 138,
-      "bytes": 5475,
+      "lines": 139,
+      "bytes": 5516,
       "exports": [
         "InsigniaMember"
       ],
       "imports": [
         "./supabaseClient",
         "./offline/net",
-        "../data/progressionTemplate",
+        "../data/unitTemplates",
         "../utils/reportTable",
         "../utils/exportHelpers",
         "../utils/dateLocal"
@@ -786,8 +786,8 @@
       "file": "src/lib/graphifyBridge.ts",
       "role": "Mounts window.__SCOUT_GRAPHIFY__ for Claude Code programmatic navigation, state inspection, and diagnostics.",
       "exists": true,
-      "lines": 230,
-      "bytes": 13120,
+      "lines": 231,
+      "bytes": 13270,
       "exports": [
         "GraphifyRuntimeState",
         "registerGraphifyControllers",
@@ -806,7 +806,7 @@
         "../services/presenceService",
         "../services/webPushService",
         "./celebration",
-        "../data/progressionTemplate",
+        "../data/unitTemplates",
         "../theme/stageColors",
         "../components/StageBadgeIcon"
       ],
@@ -1000,8 +1000,8 @@
       "route": "Register",
       "role": "Multi-role user registration (Scout, Scouter, Jefe de Grupo, Comisionado) with Region, District, Group, and Unit selectors.",
       "exists": true,
-      "lines": 823,
-      "bytes": 32926,
+      "lines": 825,
+      "bytes": 33080,
       "exports": [
         "RegisterScreen"
       ],
@@ -1034,7 +1034,7 @@
       "role": "Main Scout home dashboard: ScoutUserIcon greeting badge, progression summary, active stage progress bar, unit Rovers directory (directorio_grupo RPC), quick access cards, CarnetScoutModal, OnboardingGuideModal, and HelpFloatingFAB.",
       "exists": true,
       "lines": 771,
-      "bytes": 37075,
+      "bytes": 37086,
       "exports": [
         "ScoutDashboardScreen"
       ],
@@ -1144,8 +1144,8 @@
       "route": "PlanProgresivo",
       "role": "Displays the 4 Rover/Clan progression stages (Precursor, Expedicionario, Descubridor, Fundador) with completion percentages and lock status.",
       "exists": true,
-      "lines": 188,
-      "bytes": 8785,
+      "lines": 200,
+      "bytes": 9217,
       "exports": [
         "PlanProgresivoScreen"
       ],
@@ -1187,7 +1187,7 @@
       "role": "Interactive checklist of stage requirements, linking to CatalogSelectorScreen, NochesAireLibreModal, VidaGrupoModal, CertificateUploadScreen, and stage review submission.",
       "exists": true,
       "lines": 1268,
-      "bytes": 60448,
+      "bytes": 60385,
       "exports": [
         "StageDetailScreen"
       ],
@@ -1235,7 +1235,7 @@
       "role": "Searchable selector for official ASV catalog activities (básicas, opcionales, especialidades, cursos, ciclos) filtered by stage and requirement type.",
       "exists": true,
       "lines": 507,
-      "bytes": 22913,
+      "bytes": 22850,
       "exports": [
         "CatalogSelectorScreen"
       ],
@@ -1347,7 +1347,7 @@
       "role": "360-degree view of a Scout profile for Scouters/Jefes: progression stages, certificates, medical record summary, curriculum, and membership status.",
       "exists": true,
       "lines": 584,
-      "bytes": 26026,
+      "bytes": 25975,
       "exports": [
         "ScoutFullProfileScreen"
       ],
@@ -1391,7 +1391,7 @@
       "role": "Unit leader dashboard: lists unit scouts with online presence, pending stage reviews, quarterly plan feedback, unit programs, and profile photo moderation.",
       "exists": true,
       "lines": 1207,
-      "bytes": 59803,
+      "bytes": 59762,
       "exports": [
         "ScouterDashboardScreen"
       ],
@@ -1449,7 +1449,7 @@
       "role": "Detailed requirement-by-requirement verification screen for a Scout with Approve/Reject stage actions and notification dispatch.",
       "exists": true,
       "lines": 666,
-      "bytes": 36698,
+      "bytes": 36671,
       "exports": [
         "ScouterReviewScreen"
       ],
@@ -2764,8 +2764,8 @@
       "file": "src/data/unitTemplates.ts",
       "role": "Manada 7-10, Tropa 10-15, Caminantes 16-18, Clan 18-21; ageFitForUnit / ageFitLabel for the census age check; getStagesForUnit falls back to the Clan template until the other templates are loaded.",
       "exists": true,
-      "lines": 88,
-      "bytes": 3992,
+      "lines": 120,
+      "bytes": 5188,
       "exports": [
         "UnitKey",
         "UnitInfo",
@@ -2777,7 +2777,10 @@
         "ageFitForUnit",
         "ageFitLabel",
         "getStagesForUnit",
-        "stagesFor"
+        "stagesFor",
+        "allUniqueStages",
+        "findStageTemplate",
+        "stagesForStageId"
       ],
       "imports": [
         "./progressionTemplate",
@@ -3287,7 +3290,7 @@
       "role": "currentStageId (first non-approved stage), cipRequirement/cipTargetFor (stage + nivel → <x>_cip_<nivel> requirement), stagesWithCip, parseCipMeta, LEY_CONFIANZA text, NIVEL_LABEL.",
       "exists": true,
       "lines": 57,
-      "bytes": 2115,
+      "bytes": 2237,
       "exports": [
         "CipNivel",
         "NIVEL_LABEL",
@@ -3300,7 +3303,7 @@
         "parseCipMeta"
       ],
       "imports": [
-        "../data/progressionTemplate"
+        "../data/unitTemplates"
       ],
       "supabaseTables": [],
       "supabaseBuckets": [],

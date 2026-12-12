@@ -5,8 +5,7 @@ import { CheckSquare, Square, CheckCircle, ChevronDown, ChevronUp, BookOpen, Fla
 import { Btn, CheckMark } from '../components/ui';
 import { dataService } from '../lib/dataService';
 import { useTheme } from '../context/ThemeContext';
-import { stagesFor } from '../data/unitTemplates';
-const stagesData = stagesFor('clan'); // Multi-rama listo: usar stagesFor(unit) al cargar etapas oficiales
+import { stagesForStageId } from '../data/unitTemplates';
 import { activitiesCatalog } from '../data/activitiesCatalog';
 import { NochesAireLibreModal } from '../components/NochesAireLibreModal';
 import { VidaGrupoModal } from '../components/VidaGrupoModal';
@@ -18,6 +17,7 @@ export default function ScouterReviewScreen({ route, navigation }: any) {
   const { scoutId, stageId, scoutName } = route.params;
   const { isDarkMode, theme } = useTheme();
   
+  const stagesData = stagesForStageId(stageId, route.params?.scoutUnit);
   const stageTemplate = stagesData.find(s => s.id === stageId);
   const [checks, setChecks] = useState<Record<string, boolean>>({});
   // Actividades del catálogo hechas EN ESTA ETAPA, separadas en básicas y opcionales

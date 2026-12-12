@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabaseClient';
 import { RequirementProgress, StageStatus } from '../types/progression';
-import { stagesData } from '../data/progressionTemplate';
+import { stagesFor, allUniqueStages, findStageTemplate } from '../data/unitTemplates';
 import { notificationService } from '../services/notificationService';
 import { presenceService } from '../services/presenceService';
 import { storageService } from './storageService';
@@ -293,7 +293,7 @@ export const dataService = {
     return Array.from(set);
   },
 
-  async getProgressForAllStages(scoutId: string) {
+  async getProgressForAllStages(scoutId: string, unit?: string | null) {
     const arr = await cachedQuery<string[]>(`all_completed_${scoutId}`, async () => {
       const data = must(await supabase
         .from('requirement_progress')
@@ -308,7 +308,7 @@ export const dataService = {
       if (completed) completedReqSet.add(key); else completedReqSet.delete(key);
     });
 
-    return stagesData.map(stageTemplate => {
+    return stagesFor(unit).map(stageTemplate => {
       const totalReqs = stageTemplate.requirements.length;
       const completed = stageTemplate.requirements.filter(r => 
         completedReqSet.has(`${stageTemplate.id}:${r.id}`)
@@ -1989,7 +1989,7 @@ export const dataService = {
           result[rawCat] = certObj;
 
           // Separar stageId y reqId para indexado exacto
-          for (const stg of stagesData) {
+          for (const stg of allUniqueStages()) {
             if (rawCat.startsWith(stg.id + '_')) {
               const reqId = rawCat.replace(stg.id + '_', '');
               result[`${stg.id}_${reqId}`] = certObj;
@@ -2005,7 +2005,7 @@ export const dataService = {
     // 2. Cargar fallbacks desde AsyncStorage (vínculos hechos en este teléfono)
     const pendingCats = new Set((await outbox.pending('certificates.replaceCategory'))
       .filter(o => o.payload?.scoutId === scoutId).map(o => o.payload.category));
-    for (const stg of stagesData) {
+    for (const stg of allUniqueStages()) {
       for (const r of stg.requirements) {
         if (r.type === 'cursos' || r.type === 'especialidad') {
           const key = `@scout_req_linked_${scoutId}_${stg.id}_${r.id}`;
@@ -2169,7 +2169,7 @@ outbox.register('stage.setStatus', async ({ scoutId, stageId, status, notify, re
     must(await supabase.from('stage_progress').insert({ scout_id: scoutId, stage_id: stageId, status }));
   }
 
-  const stageTitle = stagesData.find(s => s.id === stageId)?.title || 'Etapa';
+  const stageTitle = findStageTemplate(stageId)?.title || 'Etapa';
   if (notifyPayload) await sendNotify(notifyPayload); // aviso a dirigentes al enviar a revisión
   if (notify === 'approve') {
     await sendNotify({
