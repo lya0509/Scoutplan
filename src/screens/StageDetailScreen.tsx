@@ -22,7 +22,6 @@ import { useModalBackHandler } from '../hooks/useBackHandler';
 import { supabase } from '../lib/supabaseClient';
 import { dataService } from '../lib/dataService';
 import { stagesFor } from '../data/unitTemplates';
-const stagesData = stagesFor('clan'); // Multi-rama listo: usar stagesFor(unit) al cargar etapas oficiales
 import { StageBadgeIcon } from '../components/StageBadgeIcon';
 import { NochesAireLibreModal } from '../components/NochesAireLibreModal';
 import { VidaGrupoModal } from '../components/VidaGrupoModal';
@@ -44,6 +43,7 @@ export default function StageDetailScreen({ route, navigation }: any) {
   const { user } = useAuth();
   const { isDarkMode, theme } = useTheme();
 
+  const stagesData = stagesFor(user?.unit);
   const stageTemplate = stagesData.find(s => s.id === stageId);
 
   const [loading, setLoading] = useState(true);

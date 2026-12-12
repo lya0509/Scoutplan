@@ -450,7 +450,8 @@ export default function RegisterScreen({ navigation }: any) {
                   key={opt.id}
                   onPress={() => setAccountRole(opt.id)}
                   accessibilityRole="radio"
-                  accessibilityState={{ checked: active }}
+                  accessibilityState={{ checked: active, selected: active }}
+                  {...({ 'aria-checked': active } as any)}
                   style={[
                     styles.input,
                     dynamicStyles.input,
@@ -480,7 +481,8 @@ export default function RegisterScreen({ navigation }: any) {
                   key={opt.id}
                   onPress={() => setSex(opt.id)}
                   accessibilityRole="radio"
-                  accessibilityState={{ checked: active }}
+                  accessibilityState={{ checked: active, selected: active }}
+                  {...({ 'aria-checked': active } as any)}
                   style={[
                     styles.input,
                     dynamicStyles.input,

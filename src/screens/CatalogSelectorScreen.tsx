@@ -18,7 +18,6 @@ import { supabase } from '../lib/supabaseClient';
 import { dataService } from '../lib/dataService';
 import { activitiesCatalog } from '../data/activitiesCatalog';
 import { stagesFor } from '../data/unitTemplates';
-const stagesData = stagesFor('clan'); // Multi-rama listo: usar stagesFor(unit) al cargar etapas oficiales
 import { colors } from '../theme/colors';
 import { showAlert } from '../utils/alert';
 import { checkProfileCompletion } from '../utils/profileGuard';
@@ -48,6 +47,7 @@ export default function CatalogSelectorScreen({ route, navigation }: any) {
   const { stageId = 'expedicionario', reqId, reqType = 'basica', requiredCount = 12, stageStatus: paramStageStatus } = route.params || {};
   const { user } = useAuth();
   const { isDarkMode, theme } = useTheme();
+  const stagesData = stagesFor(user?.unit);
 
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');

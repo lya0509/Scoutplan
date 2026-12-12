@@ -18,7 +18,6 @@ import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabaseClient';
 import { dataService } from '../lib/dataService';
 import { stagesFor } from '../data/unitTemplates';
-const stagesData = stagesFor('clan'); // Multi-rama listo: usar stagesFor(unit) al cargar etapas oficiales
 import { UserScoutAvatar } from '../components/UserScoutAvatar';
 import { DualProfileAvatar } from '../components/DualProfileAvatar';
 import { StageBadgeIcon } from '../components/StageBadgeIcon';
@@ -88,7 +87,8 @@ export default function ScoutFullProfileScreen({ route, navigation }: any) {
       stageRows?.forEach(r => { statusMap[r.stage_id] = r.status; });
 
       let previousApproved = true;
-      const enrichedStages = await Promise.all(stagesData.map(async (tmpl) => {
+      const memberStages = stagesFor(profData?.unit);
+      const enrichedStages = await Promise.all(memberStages.map(async (tmpl) => {
         let status: string;
         if (!previousApproved) {
           status = 'Bloqueada';

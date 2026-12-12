@@ -85,3 +85,35 @@ export function getStagesForUnit(unit?: string | null): { stages: typeof stagesD
 export function stagesFor(unit?: string | null) {
   return getStagesForUnit(unit).stages;
 }
+
+/** Unión sin duplicados de todas las plantillas de etapas cargadas en todas las ramas. */
+export function allUniqueStages(): typeof stagesData {
+  const seen = new Set<string>();
+  const out: typeof stagesData = [];
+  for (const k of ORDER) {
+    const list = UNITS[k].stages || [];
+    for (const st of list) {
+      if (!seen.has(st.id)) { seen.add(st.id); out.push(st); }
+    }
+  }
+  for (const st of stagesData) {
+    if (!seen.has(st.id)) { seen.add(st.id); out.push(st); }
+  }
+  return out;
+}
+
+/** Busca una plantilla de etapa por id (priorizando la rama indicada si existe). */
+export function findStageTemplate(stageId: string, unit?: string | null) {
+  return stagesFor(unit).find(s => s.id === stageId) || allUniqueStages().find(s => s.id === stageId);
+}
+
+/** Devuelve el arreglo de etapas de la rama a la que pertenece stageId (o stagesFor(unit)). */
+export function stagesForStageId(stageId: string, unit?: string | null): typeof stagesData {
+  const byUnit = stagesFor(unit);
+  if (byUnit.some(s => s.id === stageId)) return byUnit;
+  for (const k of ORDER) {
+    const list = UNITS[k].stages;
+    if (list && list.some(s => s.id === stageId)) return list;
+  }
+  return byUnit;
+}

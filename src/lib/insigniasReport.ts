@@ -3,7 +3,7 @@
 
 import { supabase } from './supabaseClient';
 import { must } from './offline/net';
-import { stagesData } from '../data/progressionTemplate';
+import { stagesFor } from '../data/unitTemplates';
 import { ReportTable, Cell } from '../utils/reportTable';
 import { ageFrom } from '../utils/exportHelpers';
 import { formatDateEs } from '../utils/dateLocal';
@@ -72,7 +72,8 @@ export async function buildInsigniasReport(members: InsigniaMember[], groupName:
     let approvedCount = 0;
     let lastApproval = '';
 
-    stagesData.forEach(stage => {
+    const memberStages = stagesFor(m.unit);
+    memberStages.forEach(stage => {
       const row = st.get(stage.id);
       const status = !prevApproved ? 'Bloqueada' : (row?.status || 'En Progreso');
       prevApproved = row?.status === 'Aprobada';
@@ -108,7 +109,7 @@ export async function buildInsigniasReport(members: InsigniaMember[], groupName:
       cur ? cur.title : { v: 'Todas aprobadas', color: '#15803d', bold: true },
       cur ? { v: cur.status === 'En Revision' ? 'En revisión' : cur.status, color: STATUS_COLOR[cur.status], bold: true } : '',
       cur ? `${cur.pct}% (${cur.done}/${cur.total})` : '100%',
-      `${approvedCount} de ${stagesData.length}`,
+      `${approvedCount} de ${memberStages.length}`,
       toDate(lastApproval),
     ]);
   });

@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, StyleSheet, ScrollView, Platform } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Platform, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -123,35 +123,47 @@ export default function PlanProgresivoScreen({ navigation }: any) {
         const isCurrent    = !isLocked && !isApproved && !isInReview;
         const stageColor   = STAGE_COLORS[stage.id] || theme.primary;
 
+        const hasInnerBtns = isApproved && canCelebrate;
+        const openStage    = () => navigation.navigate('StageDetail', { stageId: stage.id });
+        const cardLabel    = `${stage.name}: ${isApproved ? 'aprobada' : isInReview ? 'en revisión' : isLocked ? 'bloqueada' : `${stage.progress} % completado`}`;
+
+        const headerRow = (
+          <View style={styles.cardHeader}>
+            <StageBadgeIcon stageId={stage.id} size={48} isLocked={isLocked} />
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={[TYPE.h3, { color: isLocked ? theme.subText : theme.text }]} numberOfLines={1}>{stage.name}</Text>
+              <Text style={[TYPE.tiny, { color: theme.subText, marginTop: 2 }]}>
+                {isApproved ? (stage.approvedAt ? `Aprobada el ${formatDateEs(stage.approvedAt.slice(0, 10))}` : 'Etapa completada y aprobada')
+                 : isInReview ? 'Tu dirigente la está revisando'
+                 : isLocked  ? 'Bloqueada · toca para ver los requisitos'
+                 : stage.total ? `${stage.completed} de ${stage.total} requisitos · etapa actual` : `${stage.progress}% completado`}
+              </Text>
+            </View>
+            {isApproved && <Chip label="Aprobada" tone="ok" Icon={Check} />}
+            {isInReview && <Chip label="En revisión" tone="warn" Icon={Clock} />}
+            {isCurrent && <CountUp value={stage.progress} suffix=" %" style={[TYPE.h3, { color: theme.accentText }]} />}
+            {!isApproved && !isInReview && <ChevronRight size={18} color={isLocked ? theme.subText : theme.accentText} />}
+          </View>
+        );
+
         return (
           <Enter key={stage.id} index={index + 1}>
             <Card
               active={isCurrent}
               muted={isLocked}
-              onPress={() => navigation.navigate('StageDetail', { stageId: stage.id })}
-              accessibilityLabel={`${stage.name}: ${isApproved ? 'aprobada' : isInReview ? 'en revisión' : isLocked ? 'bloqueada' : `${stage.progress} % completado`}`}
+              onPress={hasInnerBtns ? undefined : openStage}
+              accessibilityLabel={hasInnerBtns ? undefined : cardLabel}
               style={{ gap: SPACE.md }}
             >
-              <View style={styles.cardHeader}>
-                <StageBadgeIcon stageId={stage.id} size={48} isLocked={isLocked} />
-                <View style={{ flex: 1, minWidth: 0 }}>
-                  <Text style={[TYPE.h3, { color: isLocked ? theme.subText : theme.text }]} numberOfLines={1}>{stage.name}</Text>
-                  <Text style={[TYPE.tiny, { color: theme.subText, marginTop: 2 }]}>
-                    {isApproved ? (stage.approvedAt ? `Aprobada el ${formatDateEs(stage.approvedAt.slice(0, 10))}` : 'Etapa completada y aprobada')
-                     : isInReview ? 'Tu dirigente la está revisando'
-                     : isLocked  ? 'Bloqueada · toca para ver los requisitos'
-                     : stage.total ? `${stage.completed} de ${stage.total} requisitos · etapa actual` : `${stage.progress}% completado`}
-                  </Text>
-                </View>
-                {isApproved && <Chip label="Aprobada" tone="ok" Icon={Check} />}
-                {isInReview && <Chip label="En revisión" tone="warn" Icon={Clock} />}
-                {isCurrent && <CountUp value={stage.progress} suffix=" %" style={[TYPE.h3, { color: theme.accentText }]} />}
-                {!isApproved && !isInReview && <ChevronRight size={18} color={isLocked ? theme.subText : theme.accentText} />}
-              </View>
+              {hasInnerBtns ? (
+                <TouchableOpacity onPress={openStage} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel={cardLabel}>
+                  {headerRow}
+                </TouchableOpacity>
+              ) : headerRow}
 
               {(isCurrent || isInReview) && <ProgressBar value={stage.progress} />}
 
-              {isApproved && canCelebrate && (
+              {hasInnerBtns && (
                 <View style={styles.celebrateRow}>
                   <Btn
                     variant="secondary" small label="Ver celebración" Icon={PartyPopper} iconColor={stageColor}

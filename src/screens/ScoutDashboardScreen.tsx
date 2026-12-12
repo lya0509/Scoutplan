@@ -148,7 +148,7 @@ export default function ScoutDashboardScreen({ navigation }: any) {
     setRoversList(enrichedRovers);
 
 
-    const progressData = await dataService.getProgressForAllStages(user.id);
+    const progressData = await dataService.getProgressForAllStages(user.id, user.unit);
 
     // Con copia offline: sin red se mantiene la etapa real del scout
     const statusMap: Record<string, string> = await dataService.getAllStageStatuses(user.id);
